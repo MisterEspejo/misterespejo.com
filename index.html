@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mr. Espejo</title>
+<meta name="description" content="Mr. Espejo: Andrés Espejo digitaliza empresas que aún funcionan con papel, Excel y programas que no se hablan entre sí: apps a medida, ERP, automatización e IA, con un caso real en una cocina de catering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0a0a0a,#f2f2f2);--mut:light-dark(#5f5f5f,#a0a0a0);--rule:light-dark(#0a0a0a,#f2f2f2);--pink:#ff2e88;--card:light-dark(#f5f5f5,#161616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,110px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+h1,h2,h3,.serif{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-weight:400;line-height:1.05;margin:0}
+h1 em,h2 em{font-style:italic}
+h2{font-size:clamp(38px,5.4vw,76px);letter-spacing:-.02em}
+h3{font-size:clamp(24px,2.2vw,30px);margin-bottom:8px}
+p{margin:0 0 16px;max-width:62ch}
+.k{font-size:14px;color:var(--mut);margin-bottom:20px}
+.dark{background:#0a0a0a;color:#fff}
+.dark .k,.dark .mut{color:#a8a8a8}
+
+nav{position:sticky;top:0;z-index:5;background:#0a0a0a;color:#fff;border-bottom:1px solid #ffffff22}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px max(5vw,16px);max-width:none}
+nav .logo{font-family:"Bodoni Moda",Didot,serif;font-size:22px;text-decoration:none;white-space:nowrap}
+nav .logo em{font-style:italic}
+nav .links{display:flex;overflow-x:auto;align-items:center}
+nav .links a{flex:none;text-decoration:none;font-size:14px;padding:12px 11px}
+nav .links a:hover,nav .links a:focus-visible{color:var(--pink);outline:none}
+nav .links a.cta{color:var(--pink)}
+
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid currentColor;text-decoration:none;font-weight:500;font-size:15px;transition:background .2s,color .2s}
+.btn.p{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:hover,.btn:focus-visible{background:#fff;color:#0a0a0a;border-color:#fff;outline:none}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+
+.hero{padding-top:clamp(36px,5vw,80px)}
+.brand{font-family:"Bodoni Moda",Didot,serif;font-size:clamp(76px,18vw,260px);letter-spacing:-.035em;line-height:.86;white-space:nowrap;margin:0}
+.brand em{font-style:italic}
+.brand-line{height:1px;background:#fff;opacity:.5;margin:clamp(6px,1vw,12px) 0}
+.brand.reflect{transform:scaleY(-1);opacity:.28;-webkit-mask-image:linear-gradient(to top,#000,transparent 60%);mask-image:linear-gradient(to top,#000,transparent 60%);user-select:none;margin-bottom:clamp(-60px,-4vw,-20px)}
+.claim{font-size:14px;color:#a8a8a8;margin:0 0 clamp(28px,4vw,56px)}
+.claim b{color:#fff;font-weight:500}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(38px,5vw,70px);letter-spacing:-.025em}
+.hero .sub{font-size:clamp(17px,1.6vw,19px);color:#cfcfcf;margin:24px 0 30px;max-width:44ch}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+
+/* esquema antes / después */
+.map{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:center;gap:10px}
+.mess{position:relative;display:flex;flex-direction:column;gap:10px}
+.mess span{display:block;padding:12px 14px;border:1px dashed #ffffff66;color:#bdbdbd;font-size:14.5px;background:#141414}
+.mess span:nth-child(1){transform:rotate(-3deg)}
+.mess span:nth-child(2){transform:rotate(2deg) translateX(10px)}
+.mess span:nth-child(3){transform:rotate(-1.5deg) translateX(-4px)}
+.mess span:nth-child(4){transform:rotate(3deg) translateX(8px)}
+.mess span:nth-child(5){transform:rotate(-2deg)}
+.arrow{height:2px;background:var(--pink);position:relative}
+.arrow::after{content:"";position:absolute;right:-2px;top:-6px;border:7px solid transparent;border-left:10px solid var(--pink)}
+.one{border:1px solid #fff;background:#fff;color:#0a0a0a}
+.one b{display:block;font-family:"Bodoni Moda",Didot,serif;font-weight:400;font-style:italic;font-size:22px;padding:12px 14px;border-bottom:1px solid #0a0a0a}
+.one span{display:block;padding:9px 14px;font-size:14.5px;border-bottom:1px solid #e3e3e3}
+.one span:last-child{border:0}
+.one span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin-right:9px;vertical-align:1px}
+.cap{font-size:13px;color:#8a8a8a;margin-top:14px}
+
+.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid var(--rule);margin-top:36px}
+.pains div{padding:22px 22px 24px 0;border-bottom:1px solid var(--rule)}
+.pains b{display:block;font-family:"Bodoni Moda",Didot,serif;font-weight:400;font-style:italic;font-size:24px;line-height:1.15;margin-bottom:6px}
+.pains span{color:var(--mut);font-size:15.5px}
+
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;margin-top:40px;background:var(--rule);border:1px solid var(--rule)}
+.svc div{background:var(--bg);padding:26px 24px 28px}
+.svc ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:15.5px}
+.svc li{margin-bottom:4px}
+.svc div:hover h3{color:var(--pink)}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,90px)}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.lead{font-family:"Bodoni Moda",Didot,serif;font-size:clamp(22px,2.2vw,28px);line-height:1.3;max-width:30ch}
+.chain{list-style:none;margin:0;padding:0;border-top:1px solid #ffffff55}
+.chain li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid #ffffff55}
+.chain b{font-family:"Bodoni Moda",Didot,serif;font-style:italic;font-weight:400;font-size:24px;line-height:1.1}
+.chain p{margin:0;color:#cfcfcf}
+.chain em{font-style:normal;font-size:13px;padding:3px 10px;border:1px solid #ffffff66;color:#cfcfcf;white-space:nowrap}
+.chain em.on{background:var(--pink);border-color:var(--pink);color:#fff}
+@media(max-width:560px){.chain li{grid-template-columns:minmax(0,1fr);gap:6px}.chain em{justify-self:start}}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;margin-top:40px}
+.steps div{border-top:2px solid var(--rule);padding-top:16px}
+.steps .n{font-family:"Bodoni Moda",Didot,serif;font-style:italic;font-size:44px;line-height:1;color:var(--pink);display:block;margin-bottom:10px}
+.steps p{color:var(--mut);margin:0}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.tools span{padding:10px 16px;border:1px solid var(--rule);font-size:15px}
+
+
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px;margin-top:40px;background:var(--rule);border:1px solid var(--rule)}
+.certs div{background:var(--bg);padding:24px 22px 26px;display:flex;flex-direction:column;gap:6px}
+.certs small{color:var(--pink);font-weight:600;font-size:13px}
+.certs h3{font-size:clamp(22px,2vw,27px)}
+.certs p{margin:0;color:var(--mut);font-size:15px}
+.certs a{margin-top:auto;font-size:14px;padding-top:10px}
+.certs .top{grid-column:1/-1;background:#0a0a0a;color:#fff}
+.certs .top p{color:#cfcfcf;max-width:70ch}
+.certs .top h3{font-size:clamp(28px,3vw,40px)}
+.certs .top ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.certs .top li{border:1px solid #ffffff55;padding:6px 12px;font-size:14px}
+.about .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,90px)}
+@media(max-width:860px){.about .in{grid-template-columns:minmax(0,1fr)}}
+.mono{font-family:"Bodoni Moda",Didot,serif;font-size:clamp(72px,12vw,170px);line-height:.85;letter-spacing:-.04em}
+.mono em{font-style:italic}
+.mirror{transform:scaleY(-1);opacity:.18;-webkit-mask-image:linear-gradient(to top,#000,transparent 65%);mask-image:linear-gradient(to top,#000,transparent 65%);user-select:none}
+
+.contact{text-align:center}
+.contact h2{font-size:clamp(52px,9vw,128px);font-style:italic}
+.contact p{margin:18px auto 30px;color:#bdbdbd}
+footer{background:#0a0a0a;color:#8a8a8a;font-size:13px;padding:20px max(5vw,16px);border-top:1px solid #ffffff22}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Espejo","alternateName":"Mr. Espejo","url":"https://misterespejo.com","jobTitle":"Consultor de digitalización de empresas","address":{"@type":"PostalAddress","addressLocality":"Córdoba","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/andres-espejo/","https://www.instagram.com/misterespejo/"]}</script>
+</head>
+<body>
+
+<nav aria-label="Secciones">
+  <div class="in">
+    <a class="logo" href="#top">Mr. <em>Espejo</em></a>
+    <div class="links">
+      <a href="#servicios">Servicios</a>
+      <a href="#caso">Caso real</a>
+      <a href="#metodo">Método</a>
+      <a href="#formacion">Formación</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a class="cta" href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="hero dark band">
+  <div style="max-width:1240px;margin-inline:auto">
+    <p class="brand" role="img" aria-label="Mr. Espejo">Mr. <em>Espejo</em></p>
+    <div class="brand-line" aria-hidden="true"></div>
+    <p class="brand reflect" aria-hidden="true">Mr. <em>Espejo</em></p>
+    <p class="claim"><b>Andrés Espejo</b> · digitalización de empresas · Córdoba</p>
+  </div>
+  <div class="in">
+    <div>
+      <h1>Tu empresa, <em>en un solo sistema.</em></h1>
+      <p class="sub">Digitalizo empresas que todavía funcionan con papel, hojas de Excel, WhatsApp y programas que no se hablan entre sí. Lo he hecho en una cocina que sirve cada día a cientos de centros, y puedo hacerlo en la tuya.</p>
+      <div class="btns">
+        <a class="btn p" href="#contacto">Cuéntame tu caso</a>
+        <a class="btn" href="#caso">Ver el caso real</a>
+      </div>
+    </div>
+    <div>
+      <div class="map" role="img" aria-label="Esquema: papel, Excel, WhatsApp, correos y un programa antiguo pasan a un solo sistema con pedidos, producción, almacén, reparto y facturas">
+        <div class="mess">
+          <span>Pedidos en papel</span>
+          <span>Diez Excel distintos</span>
+          <span>Avisos por WhatsApp</span>
+          <span>Correos reenviados</span>
+          <span>Un programa que nadie entiende</span>
+        </div>
+        <div class="arrow"></div>
+        <div class="one">
+          <b>Un solo sistema</b>
+          <span>Pedidos</span>
+          <span>Producción</span>
+          <span>Almacén y compras</span>
+          <span>Reparto</span>
+          <span>Albaranes y facturas</span>
+        </div>
+      </div>
+      <p class="cap">Del caos de cada día a un sitio donde está todo.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="in">
+    <p class="k">¿Te suena?</p>
+    <h2>Lo que frena a <em>una empresa que crece</em></h2>
+    <div class="pains">
+      <div><b>Se teclea lo mismo dos veces</b><span>El pedido entra por un lado, se copia en otro y alguien lo vuelve a pasar para facturar.</span></div>
+      <div><b>Todo depende de una persona</b><span>Si falta quien sabe cómo va «lo suyo», el día se complica.</span></div>
+      <div><b>Los errores salen al final</b><span>Un albarán mal, un cliente sin servir o una factura que no cuadra se ven cuando ya no hay arreglo.</span></div>
+      <div><b>No sabes cómo vas hasta fin de mes</b><span>Los datos existen, pero repartidos en sitios que no se cruzan.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios" class="band" style="padding-top:0">
+  <div class="in">
+    <p class="k">Servicios</p>
+    <h2>Qué hago <em>por tu empresa</em></h2>
+    <div class="svc">
+      <div><h3>El espejo <em style="font-size:.7em;color:var(--pink)">diagnóstico</em></h3><p class="mut">Te pongo tu empresa delante tal como funciona hoy: paso por cada departamento, veo cómo se trabaja de verdad y te digo qué cambiar primero y qué puede esperar.</p></div>
+      <div><h3>Apps a medida</h3><p class="mut">Herramientas hechas para tu forma de trabajar, no al revés.</p><ul><li>Pedidos de clientes</li><li>Producción y etiquetas</li><li>Reparto y apps para chóferes</li></ul></div>
+      <div><h3>ERP e integración</h3><p class="mut">Ventas, compras, almacén, producción y facturación en un único sistema, conectado con lo que ya tienes.</p></div>
+      <div><h3>Automatización</h3><p class="mut">Que las tareas repetitivas se hagan solas.</p><ul><li>Albaranes y facturas</li><li>Factura electrónica a la administración</li><li>Correos, avisos e informes</li></ul></div>
+      <div><h3>IA aplicada</h3><p class="mut">Asistentes de IA que leen documentos, cruzan datos y ayudan a tu equipo, con los pies en el suelo.</p></div>
+      <div><h3>Formación y acompañamiento</h3><p class="mut">Que tu equipo use lo nuevo con confianza y no vuelva al Excel a escondidas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="caso" class="dark band">
+  <div class="in split">
+    <div>
+      <p class="k">Caso real</p>
+      <h2>Una cocina <em>que no para</em></h2>
+      <p class="lead" style="margin-top:22px">Una cocina central de Córdoba con más de cuarenta años. Cocina cada día para colegios, escuelas infantiles, centros de día, residencias y hospitales.</p>
+      <p class="mut">Allí dirijo la Administración y la Digitalización. Partíamos de pedidos por correo y teléfono, hojas de cálculo y un programa de gestión que no daba para más.</p>
+    </div>
+    <div>
+      <ol class="chain">
+        <li><b>Pedido</b><p>Cada centro pide desde su propia app y avisa de sus alérgicos.</p><em class="on">Funcionando</em></li>
+        <li><b>Cocina</b><p>Raciones calculadas y etiquetas con alérgenos al cerrar los pedidos.</p><em class="on">Funcionando</em></li>
+        <li><b>Reparto</b><p>Hojas de ruta, montaje y una app para quien reparte.</p><em class="on">Funcionando</em></li>
+        <li><b>Albaranes</b><p>Los albaranes de todo un día se generan en minutos.</p><em class="on">Funcionando</em></li>
+        <li><b>ERP y facturas</b><p>Todo en un único ERP, con factura electrónica automática a la administración.</p><em>En implantación</em></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="metodo" class="band">
+  <div class="in">
+    <p class="k">Método</p>
+    <h2>Cómo <em>trabajo</em></h2>
+    <div class="steps">
+      <div><span class="n">i</span><h3>Escuchar</h3><p>Antes de tocar nada, hablo con quien hace el trabajo: oficina, almacén, producción, reparto.</p></div>
+      <div><span class="n">ii</span><h3>Mejorar, no copiar</h3><p>Si hay una forma más lógica de hacerlo, se cambia la costumbre en lugar de digitalizar el desorden.</p></div>
+      <div><span class="n">iii</span><h3>Probar con días reales</h3><p>Cada cambio se comprueba con datos de días de verdad antes de darlo por bueno.</p></div>
+      <div><span class="n">iv</span><h3>Dejarlo andando</h3><p>Tu equipo aprende a usarlo y la herramienta queda documentada y en tus manos.</p></div>
+    </div>
+    <div class="tools" aria-label="Herramientas con las que trabajo">
+      <span>Odoo</span><span>Microsoft 365 y SharePoint</span><span>Power Automate</span><span>Azure</span><span>Apps propias</span><span>Asistentes de IA</span>
+    </div>
+  </div>
+</section>
+
+<section id="formacion" class="band" style="padding-top:0">
+  <div class="in">
+    <p class="k">Formación</p>
+    <h2>Máster y <em>certificaciones</em></h2>
+    <div class="certs">
+      <div class="top"><small>Grupo IOE · Universidad Americana de Europa · 2026</small><h3>Máster en Digitalización de Empresas con IA</h3><p>600 horas, de marzo a mayo de 2026. Todo lo que hace falta para llevar una empresa de lo analógico a lo digital, con la inteligencia artificial como herramienta.</p>
+        <ul><li>Transformación digital</li><li>ERP y CRM</li><li>Automatización y RPA</li><li>Inteligencia artificial aplicada</li><li>Cloud y ciberseguridad</li><li>Gestión del cambio</li><li>Kit Digital</li></ul></div>
+      <div><small>Google · Coursera · 2024</small><h3>Google AI Essentials</h3><p>Uso práctico de la inteligencia artificial generativa en el trabajo.</p><a href="https://www.coursera.org/account/accomplishments/verify/5HB0ODI9TR7Z">Ver credencial</a></div>
+      <div><small>Google · Coursera · 2024</small><h3>Marketing digital y comercio electrónico</h3><p>Certificado profesional de siete cursos: atracción de clientes, analítica y medición, email marketing y creación y gestión de tiendas online.</p></div>
+      <div><small>Servicio Público de Empleo Estatal · 2025</small><h3>Análisis de datos con Excel y Power BI</h3><p>Power Query, Power Pivot y Power BI para convertir los datos de la empresa en informes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi" class="about dark band">
+  <div class="in">
+    <div aria-hidden="true">
+      <div class="mono">M<em>E</em></div>
+      <div class="mono mirror">M<em>E</em></div>
+    </div>
+    <div>
+      <p class="k">Sobre mí</p>
+      <h2>Mr. <em>Espejo</em></h2>
+      <p class="lead" style="margin-top:20px">Soy Andrés Espejo, director de Administración y Digitalización en una empresa de catering con más de cuarenta años de historia, y máster en Digitalización de Empresas con IA.</p>
+      <p class="mut">No vengo de una consultora: vengo de la oficina, del día a día de una empresa que no puede parar. Por eso propongo soluciones que funcionan el lunes a las seis de la mañana, no solo en una presentación.</p>
+      <p class="mut"><a href="https://www.linkedin.com/in/andres-espejo/">Mi perfil en LinkedIn</a> cuenta mi trayectoria completa.</p>
+      <p class="mut">Mr. Espejo es mi nombre en redes y la idea con la que trabajo: antes de cambiar nada, enseñarte tu empresa como en un espejo, sin maquillaje. En Instagram, <a href="https://www.instagram.com/misterespejo/">@misterespejo</a>, cuento además moda y tecnología.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact dark band" style="border-top:1px solid #ffffff22">
+  <div class="in">
+    <h2>¿Hablamos?</h2>
+    <p class="brand reflect" aria-hidden="true" style="font-size:clamp(52px,9vw,128px);font-style:italic;margin:0 0 -.5em">¿Hablamos?</p>
+    <p>Cuéntame cómo trabaja tu empresa hoy y te digo por dónde empezaría.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+      <a class="btn p" href="https://www.linkedin.com/in/andres-espejo/">Escríbeme en LinkedIn</a>
+      <a class="btn" href="https://www.instagram.com/misterespejo/">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="in"><span>Mr. Espejo · Andrés Espejo · Córdoba</span><span><a href="https://www.linkedin.com/in/andres-espejo/">LinkedIn</a> · <a href="https://www.instagram.com/misterespejo/">Instagram</a> · misterespejo.com</span></div>
+</footer>
+
+</body>
+</html>
