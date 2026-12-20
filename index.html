@@ -168,7 +168,7 @@ html,body{overflow-x:clip}
 .snd{pointer-events:auto;margin-left:auto;font:600 11.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#1b1a1f;background:#efebe3cc;border:1px solid #1b1a1f40;border-radius:999px;padding:8px 12px;cursor:pointer;backdrop-filter:blur(4px)}
 .snd[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
 .snd+.hcta{margin-left:10px}
-@media(max-width:820px){.snd{padding:7px 9px;font-size:10.5px}}
+@media(max-width:820px){.snd{padding:6px 10px;font-size:0;line-height:1}.snd::before{content:'♪';font-size:15px}.snd[aria-pressed=true]::before{content:'♪ ✓'}}
 </style>
 </head>
 <body>
@@ -845,15 +845,25 @@ function collageFoto(k,x,y,w,h,rot,a,pr){const im=CIMG[k];if(!im||!im.complete||
   g.drawImage(im,(w-iw*sc)/2,(h-ih*sc)/2,iw*sc,ih*sc);g.filter='none';g.restore();
   g.save();g.translate(w*.5,-4);g.rotate(-rot*3+.03);g.fillStyle='rgba(250,246,232,.78)';g.strokeStyle='rgba(0,0,0,.07)';g.fillRect(-34,-9,68,18);g.strokeRect(-34,-9,68,18);g.restore();
   g.restore();return true}
-function drawIlus(f){if(MOB)return;
+function drawIlus(f){
   for(const k in IL){const d=f-k;const a=cl(1-Math.abs(d)*2.4,0,1);if(a<=0)continue;
     const pr=reduce?1:io(cl((d+.45)/.42,0,1)),il=IL[k];
-    const tb=steps[k].querySelector('.box').getBoundingClientRect(),top=tb.bottom+34,bx0=tb.left+6;
+    const tb=steps[k].querySelector('.box').getBoundingClientRect();
     const conFoto=!!(CIMG[k]&&CIMG[k].complete&&CIMG[k].naturalWidth);
-    const RW=Math.min(W*.34,460,(H-14-top)/(conFoto?.74:.66));if(RW<170)continue;
-    const fw=RW*.64,fh=fw*.64,rot=(k%2?-1:1)*.035;
-    const hay=collageFoto(k,bx0,top,fw,fh,rot,a,pr);
-    const bw=hay?RW*.6:RW*.9,bh=bw*.62,bx=hay?bx0+RW*.44:bx0,by=hay?top+RW*.74-bh:top+20;
+    let hay,bw,bx,by;
+    if(MOB){ /* móvil: tira de collage justo encima del texto, en la parte baja del plano */
+      const RW=Math.min(W-36,440),CH=Math.min(RW*.36,160),top=tb.top-14-CH,bx0=(W-RW)/2;if(top<H*.3)continue;
+      const fw=RW*.44,fh=Math.min(fw*.66,CH);
+      hay=collageFoto(k,bx0,top+(CH-fh)/2,fw,fh,(k%2?-1:1)*.04,a,pr);
+      bw=hay?RW*.5:RW*.62;bx=hay?bx0+RW*.5:bx0+(RW-bw)/2;by=top+16;
+    }else{
+      const top=tb.bottom+34,bx0=tb.left+6;
+      const RW=Math.min(W*.34,460,(H-14-top)/(conFoto?.74:.66));if(RW<170)continue;
+      const fw=RW*.64,fh=fw*.64;
+      hay=collageFoto(k,bx0,top,fw,fh,(k%2?-1:1)*.035,a,pr);
+      bw=hay?RW*.6:RW*.9;bx=hay?bx0+RW*.44:bx0;by=hay?top+RW*.74-bw*.62:top+20;
+    }
+    const bh=bw*.62;
     let tot=0;const segs=il.s.map(([t,pts])=>{let l=0;for(let i=1;i<pts.length;i++)l+=Math.hypot(pts[i][0]-pts[i-1][0],(pts[i][1]-pts[i-1][1]));tot+=l;return[t,pts,l]});
     let left=pr*tot;g.save();g.globalAlpha=a;g.lineCap='round';g.lineJoin='round';
     for(const [t,pts,l] of segs){if(left<=0)break;const k2=Math.min(1,left/l);left-=l;
@@ -862,9 +872,9 @@ function drawIlus(f){if(MOB)return;
       for(let i=1;i<pts.length&&rem>0;i++){const sl=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]),u=Math.min(1,rem/sl);rem-=sl;
         g.lineTo(bx+L(pts[i-1][0],pts[i][0],u)*bw,by+L(pts[i-1][1],pts[i][1],u)*bw)}g.stroke()}
     g.setLineDash([]);const ta=cl((pr-.8)/.2,0,1);
-    if(ta>0){g.globalAlpha=a*ta;g.font=tfont(9.5,600);g.fillStyle='rgba(43,42,51,.7)';g.textAlign='center';g.textBaseline='middle';
+    if(ta>0){g.globalAlpha=a*ta;g.font=tfont(MOB?7.5:9.5,600);g.fillStyle='rgba(43,42,51,.7)';g.textAlign='center';g.textBaseline='middle';
       il.tags.forEach(([x,y,tx])=>g.fillText(tx,bx+x*bw,by+y*bw));
-      g.save();g.translate(bx+bw*.98,by-6);g.rotate(-.06);g.textAlign='right';g.font='700 '+Math.round(bw*.055)+'px Kalam, cursive';g.fillStyle=PINK;g.fillText(il.note,0,0);g.restore();
+      g.save();g.translate(bx+bw*.98,by-6);g.rotate(-.06);g.textAlign='right';g.font='700 '+Math.max(13,Math.round(bw*.055))+'px Kalam, cursive';g.fillStyle=PINK;g.fillText(il.note,0,0);g.restore();
       g.strokeStyle='rgba(43,42,51,.3)';g.lineWidth=1;g.strokeRect(bx-10.5,by-22.5,bw+20,bh+30);
       g.font=tfont(8.5,600);g.textAlign='left';g.fillStyle='rgba(43,42,51,.55)';g.fillText('FIG. '+k,bx-6,by-14)}
     g.restore()}}
