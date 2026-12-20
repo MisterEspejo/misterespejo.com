@@ -169,6 +169,43 @@ html,body{overflow-x:clip}
 .snd[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
 .snd+.hcta{margin-left:10px}
 @media(max-width:820px){.snd{padding:6px 10px;font-size:0;line-height:1}.snd::before{content:'♪';font-size:15px}.snd[aria-pressed=true]::before{content:'♪ ✓'}}
+/* ---------- tramo horizontal: servicios ---------- */
+.hz{position:relative;z-index:3;background:#efebe3}
+.hzpin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.hztrack{position:relative;display:flex;align-items:center;gap:clamp(18px,3vw,40px);padding:0 clamp(22px,6vw,96px);will-change:transform}
+.hzline{position:absolute;left:0;top:0;height:100%;pointer-events:none;overflow:visible}
+.hzline path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hzintro{position:relative;flex:none;width:min(440px,78vw)}
+.hzintro p{font-size:clamp(15px,1.25vw,18.5px);line-height:1.55;color:#4a4650;margin:0}
+.svc{flex:none;position:relative;width:min(340px,78vw);min-height:300px;background:#fff;border:1px solid #1b1a1f22;border-radius:14px;padding:26px 26px 22px;box-shadow:0 14px 40px -24px #3a2a1a66;display:flex;flex-direction:column}
+.svc:nth-child(odd){transform:translateY(-4vh) rotate(-.6deg)}.svc:nth-child(even){transform:translateY(5vh) rotate(.5deg)}
+.svc small{font:600 11.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#0d5f5b}
+.svc h3{font-size:24px;letter-spacing:-.03em;line-height:1.1;margin:10px 0 10px}
+.svc p{margin:0;color:#4a4650;line-height:1.5;font-size:15.5px}
+.svc .resp{margin-top:auto;padding-top:16px;font-family:Kalam,cursive;font-size:17px;color:#0d5f5b;line-height:1.15}
+.svc.fin{background:#0d5f5b;color:#fff;border-color:#0d5f5b}.svc.fin p{color:#e6f0ef}.svc.fin small{color:#bfe0dc}.svc.fin .btn{background:#fff;color:#0d5f5b;border-color:#fff;align-self:flex-start;margin-top:auto}
+.hzbar{position:absolute;left:clamp(22px,6vw,96px);right:clamp(22px,6vw,96px);bottom:5vh;height:2px;background:#1b1a1f14}.hzbar i{display:block;height:100%;width:0;background:#0d5f5b}
+.foto{margin:0 0 18px;width:clamp(96px,11vw,150px);background:#fff;padding:7px 7px 4px;box-shadow:0 10px 24px -14px #3a2a1a80;transform:rotate(-3deg);position:relative}
+.foto::before{content:"";position:absolute;left:50%;top:-10px;width:54px;height:18px;margin-left:-27px;background:#d9a52166;transform:rotate(2deg)}
+.foto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#e4ded3}
+.foto figcaption{font:700 14px Kalam,cursive;color:#2b2a33;text-align:center;padding-top:2px}
+.foto.vacia img{display:none}.foto.vacia::after{content:"Aquí va tu foto (img/andres.jpg, vertical 4:5)";display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:4/5;border:1.5px dashed #0d5f5b;color:#0d5f5b;font:600 12px "IBM Plex Sans",system-ui,sans-serif;padding:8px}
+.svc{--mk:#0d5f5b;--ink:#0d5f5b}
+.svc small,.svc .resp{color:var(--ink)}
+.svc .mk{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);pointer-events:none;overflow:visible}
+.svc .mk path{fill:none;stroke:var(--mk);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.svc .mk path+path{stroke-width:1.2;opacity:.45}
+.svc.fin{--mk:#ffffff}
+@media (prefers-reduced-motion:reduce){.svc:nth-child(n){transform:none}}
+/* rasgado tipo «pelar un plátano» */
+.svc{overflow:visible}
+.rp{position:absolute;left:-4px;top:-4px;pointer-events:none;z-index:4;overflow:visible;filter:drop-shadow(0 3px 5px rgba(40,25,10,.28))}
+.rp .fr{fill:#ece6da;stroke:#fbf9f5;stroke-width:2;stroke-linejoin:round}
+.rp .bk{fill:#faf7f1;stroke:rgba(120,100,80,.25);stroke-width:1;filter:drop-shadow(0 6px 8px rgba(40,25,10,.25))}
+.svc.fin .rp .fr{fill:#e4ded2}
+@media (prefers-reduced-motion:reduce){.rp{display:none}}
+@media(max-width:820px){.svc{min-height:280px}.svc:nth-child(odd){transform:translateY(-2vh) rotate(-.4deg)}.svc:nth-child(even){transform:translateY(2.5vh) rotate(.3deg)}}
+
 </style>
 </head>
 <body>
@@ -255,6 +292,30 @@ html,body{overflow-x:clip}
     <a class="btn" href="#diagnostico">Quiero el plano de mi pedido</a><a class="btn g" href="https://www.linkedin.com/in/andres-espejo/" target="_blank" rel="noopener">LinkedIn</a>
   </div></section>
 </main>
+
+<section class="hz" id="servicios" aria-labelledby="stit">
+  <div class="hzpin">
+    <div class="hztrack" id="hztrack">
+      <svg class="hzline" id="hzline" aria-hidden="true"><path id="hzp1"/><path id="hzp2"/></svg>
+      <div class="hzintro">
+        <figure class="foto" id="foto"><img src="img/andres.jpg" alt="Andrés Espejo" width="400" height="500" loading="lazy" decoding="async"><figcaption>Andrés</figcaption></figure>
+        <p class="k">Analítico y creativo</p>
+        <h2 id="stit">Números para decidir, <em>ideas para cambiar.</em></h2>
+        <p>No vengo de una consultora: vengo de la oficina y de la tienda. Esto es lo que pongo en cada proyecto. Sigue deslizando →</p>
+      </div>
+      <article class="svc"><small>Procesos y apps</small><h3>Pedidos, rutas y albaranes sin papel</h3><p>Flujos y apps a medida para el día a día (pedidos, reparto, calidad) con Power Automate y Power Apps. Cada dato se escribe una sola vez.</p><p class="resp">+21.000 paradas y +4.700 albaranes firmados, a 19-12-2026</p></article>
+      <article class="svc"><small>Microsoft 365 y ERP</small><h3>Lo que ya pagas, bien usado</h3><p>Microsoft 365 de punta a punta: accesos, Teams y SharePoint. Y te acompaño a elegir y migrar a un ERP como Odoo, ordenando antes los procesos.</p><p class="resp">Administrador global de Microsoft 365</p></article>
+      <article class="svc"><small>IA y datos</small><h3>Números para decidir</h3><p>IA aplicada a tareas reales y cuadros de mando en Excel, Power Query y Power BI: qué se vende, qué se pierde y qué se cobra.</p><p class="resp">Máster en Digitalización de Empresas con IA (600 h, 2026) · certificado en Power BI (2025)</p></article>
+      <article class="svc"><small>Marketing, analítica y programación</small><h3>Webs que traen clientes</h3><p>Webs, formularios y calculadoras programadas por mí, con analítica para saber de dónde viene cada cliente y qué funciona.</p><p class="resp">Certificado en Marketing Digital y E-commerce (2024) · esta web, hecha por mí</p></article>
+      <article class="svc"><small>Personas, ventas y tienda</small><h3>Equipos que lo usan de verdad</h3><p>Más de 20 años en comercio, de vendedor a jefe de área: formar equipos, cuidar clientes con CRM, medir con KPIs y montar escaparates que venden.</p><p class="resp">Formador · más de 10 años de visual merchandising</p></article>
+      <article class="svc"><small>Creatividad</small><h3>Lluvia de ideas con tu equipo</h3><p>Sesiones para encontrar soluciones y nuevas ideas con quien conoce el trabajo, antes de construir nada.</p><p class="resp">De los escaparates a los procesos</p></article>
+      <article class="svc fin"><small>Tu turno</small><h3>¿Por dónde empezamos?</h3><p>Cuéntame cómo funciona hoy tu empresa y te digo qué pieza movería primero.</p><a class="btn" href="#diagnostico">Quiero el plano de mi pedido</a></article>
+    </div>
+    <div class="hzbar" aria-hidden="true"><i id="hzbar"></i></div>
+  </div>
+</section>
+
+<section class="blk" id="metodo" aria-labelledby="mtit">
 
 <section class="blk" id="metodo" aria-labelledby="mtit">
   <div class="dwrap">
@@ -845,7 +906,31 @@ function collageFoto(k,x,y,w,h,rot,a,pr){const im=CIMG[k];if(!im||!im.complete||
   g.drawImage(im,(w-iw*sc)/2,(h-ih*sc)/2,iw*sc,ih*sc);g.filter='none';g.restore();
   g.save();g.translate(w*.5,-4);g.rotate(-rot*3+.03);g.fillStyle='rgba(250,246,232,.78)';g.strokeStyle='rgba(0,0,0,.07)';g.fillRect(-34,-9,68,18);g.strokeRect(-34,-9,68,18);g.restore();
   g.restore();return true}
-function drawIlus(f){
+/* recortes pegados sobre el lienzo: PNG con fondo transparente en img/recortes/ (se generan con recortar.py).
+   [archivo, x, y (fracción de pantalla, centro), ancho (fracción del ancho), giro]; solo se cargan los de REC_HAY */
+const REC_HAY=[];
+const RECORTES={
+ 0:[['r0a',.88,.2,.15,-.12],['r0b',.07,.17,.11,.1]],
+ 1:[['r1a',.9,.2,.14,.09],['r1b',.83,.84,.13,-.07]],
+ 2:[['r2a',.9,.78,.15,-.06],['r2b',.07,.15,.1,.08]],
+ 3:[['r3a',.9,.2,.15,.07],['r3b',.86,.82,.12,-.1]],
+ 4:[['r4a',.9,.8,.13,.11],['r4b',.07,.15,.1,-.06]],
+ 5:[['r5a',.88,.17,.17,-.05],['r5b',.9,.84,.12,.08]],
+ 6:[['r6a',.9,.2,.14,.08],['r6b',.07,.16,.11,-.09]]};
+const RIMG={};REC_HAY.forEach(n=>{const im=new Image();im.src='img/recortes/'+n+'.png';RIMG[n]=im});
+function drawRecortes(f){if(!REC_HAY.length)return;
+  for(const k in RECORTES){const d=f-k,a=cl(1-Math.abs(d)*2.2,0,1);if(a<=0)continue;
+    RECORTES[k].forEach(([n,x,y,w,rot],j)=>{const im=RIMG[n];if(!im||!im.complete||!im.naturalWidth)return;
+      if(MOB&&j)return;
+      const e=reduce?1:io(cl((d+.55-j*.08)/.4,0,1));
+      const ww=MOB?Math.min(W*.34,150):Math.max(130,Math.min(W*w,300)),hh=ww*im.naturalHeight/im.naturalWidth;
+      const cx=MOB?W*.8:W*x,cy=MOB?H*.15:H*y;
+      g.save();g.globalAlpha=a*cl(e*1.6,0,1);g.translate(cx,cy-(1-e)*40);g.rotate(rot+(1-e)*.25);const sc=1+(1-e)*.18;g.scale(sc,sc);
+      g.shadowColor='rgba(40,25,10,.3)';g.shadowBlur=14+(1-e)*24;g.shadowOffsetY=6+(1-e)*18;
+      g.drawImage(im,-ww/2,-hh/2,ww,hh);g.shadowColor='transparent';
+      if(j===0){g.translate(0,-hh/2+2);g.rotate(-rot*2);g.fillStyle='rgba(232,224,200,.72)';g.fillRect(-26,-8,52,16)}
+      g.restore()})}}
+function drawIlus(f){drawRecortes(f);
   for(const k in IL){const d=f-k;const a=cl(1-Math.abs(d)*2.4,0,1);if(a<=0)continue;
     const pr=reduce?1:io(cl((d+.45)/.42,0,1)),il=IL[k];
     const tb=steps[k].querySelector('.box').getBoundingClientRect();
@@ -944,7 +1029,7 @@ function frame(now){
   /* texto y puntos */
   const cur=Math.round(f);SON.paso(cur);steps.forEach((s,k)=>s.classList.toggle('on',k===cur));dl.forEach((d,k)=>d.classList.toggle('on',k===cur));
   hint.style.opacity=pr.f<.2?1:0;
-  {const fuera=document.getElementById('metodo').getBoundingClientRect().top<innerHeight*.7;meter.style.opacity=fuera?0:1;document.getElementById('dots').style.opacity=fuera?0:1;
+  {const fuera=document.getElementById('servicios').getBoundingClientRect().top<innerHeight*.7;meter.style.opacity=fuera?0:1;document.getElementById('dots').style.opacity=fuera?0:1;
    mcta.classList.toggle('on',document.getElementById('diagnostico').getBoundingClientRect().top>innerHeight*.9&&document.getElementById('diagnostico').getBoundingClientRect().bottom>0)}
   requestAnimationFrame(frame);
 }
@@ -955,6 +1040,77 @@ requestAnimationFrame(frame);
   e.target.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n;if(!n)return;const t0=performance.now();
     const tick=t=>{const k=Math.min(1,(t-t0)/1600),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=(b.dataset.pre||'')+v.toLocaleString('es-ES',{useGrouping:'always'});if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}),{threshold:.4});
   document.querySelectorAll('.cifras').forEach(c=>io.observe(c))}
+
+
+
+
+/* ---------- foto de Andrés: si aún no está, fuera (en la web real) o hueco marcado (en pruebas) ---------- */
+{const f=document.getElementById('foto'),im=f.querySelector('img');const sin=()=>{if(location.hostname.endsWith('misterespejo.com'))f.remove();else f.classList.add('vacia')};
+ if(im.complete&&!im.naturalWidth)sin();im.addEventListener('error',sin)}
+/* ---------- tarjetas: cada una con su rotulador y su forma de rasgarse ---------- */
+const TINTAS=[['#0d5f5b','#0d5f5b'],['#d9a521','#7a5a06'],['#2f5d8a','#2f5d8a'],['#7a8f2a','#4d5c14'],['#2a9d8f','#17675d'],['#2b2a33','#2b2a33']];
+const SVC=[...document.querySelectorAll('#hztrack .svc')];
+const hz=n=>{const x=Math.sin(n*91.7)*43758.5453;return x-Math.floor(x)};
+SVC.forEach((c,i)=>{if(!c.classList.contains('fin')){c.style.setProperty('--mk',TINTAS[i%6][0]);c.style.setProperty('--ink',TINTAS[i%6][1])}
+  /* marco a rotulador: rectángulo a mano alzada, dos pasadas */
+  const w=(k,j)=>(hz(i*13+k*7+j)-.5)*1.6;let d1='',d2='';
+  for(const [d,o] of [[0,0],[1,3]]){let q='M '+(1+w(1,o))+' '+(2+w(2,o));
+    [[99,1],[98.5,99],[1.5,98.5],[1.2,3.5]].forEach((pt,k)=>{q+=' L '+(pt[0]+w(k+3,o))+' '+(pt[1]+w(k+9,o))});d?d2=q:d1=q}
+  c.insertAdjacentHTML('afterbegin','<svg class="mk" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+d1+'" pathLength="1" vector-effect="non-scaling-stroke"/><path d="'+d2+'" pathLength="1" vector-effect="non-scaling-stroke"/></svg>');
+  c._mk=[...c.querySelectorAll('.mk path')];c._seed=i*17+3});
+/* rasgado tipo «pelar un plátano»: un lápiz atraviesa la hoja por el centro y los picos se pelan hacia fuera */
+const NS_='http://www.w3.org/2000/svg';
+SVC.forEach((c,i)=>{const sv=document.createElementNS(NS_,'svg');sv.setAttribute('class','rp');sv.setAttribute('aria-hidden','true');
+  c._fl=[];for(let k=0;k<5;k++){const gg=document.createElementNS(NS_,'g'),a=document.createElementNS(NS_,'path'),b=document.createElementNS(NS_,'path');
+    a.setAttribute('class','fr');b.setAttribute('class','bk');gg.append(a,b);sv.append(gg);c._fl.push([a,b])}
+  c.append(sv);c._sv=sv;c._geo=null;c._big=c.classList.contains('fin')?1.15:1});
+function geoTarjeta(c,i){const w=c.offsetWidth+8,h=c.offsetHeight+8;if(c._geo&&c._geo.w===w&&c._geo.h===h)return c._geo;
+  c._sv.setAttribute('viewBox','0 0 '+w+' '+h);c._sv.setAttribute('width',w);c._sv.setAttribute('height',h);
+  const C=[w*(.42+hz(i*3.1)*.16),h*(.42+hz(i*4.7)*.16)];
+  const P=[[0,0],[w*(.4+hz(i*2.3)*.25),0],[w,0],[w,h],[0,h]];
+  if(i%2){P.splice(1,1);P.splice(3,0,[w*(.35+hz(i*6.1)*.3),h])}
+  /* cada corte del centro a un pico, con dientes */
+  const E=P.map((pt,k)=>{const n=9,dx=pt[0]-C[0],dy=pt[1]-C[1],L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,R=[];
+    for(let q=0;q<=n;q++){const t=q/n,j=(q===0||q===n)?0:(hz(i*31+k*7+q*1.9)-.5)*Math.min(14,L*.06);R.push([C[0]+dx*t+nx*j,C[1]+dy*t+ny*j,t])}return R});
+  return c._geo={w,h,C,P,E}}
+function trozo(E,p){/* puntos del corte con t>=p, empezando por el punto en p */const r=[];for(let q=1;q<E.length;q++){const a=E[q-1],b=E[q];
+    if(b[2]>=p&&a[2]<=p){const u=(p-a[2])/(b[2]-a[2]||1);r.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u])}if(b[2]>p)r.push([b[0],b[1]])}return r}
+function punta(E,p){const r=[];for(const e of E){if(e[2]<=p)r.push([e[0],e[1]]);else{const k=r.length,a=E[k-1];if(a){const u=(p-a[2])/(e[2]-a[2]||1);r.push([a[0]+(e[0]-a[0])*u,a[1]+(e[1]-a[1])*u])}break}}return r}
+const refl=(X,A,B)=>{const dx=B[0]-A[0],dy=B[1]-A[1],L=dx*dx+dy*dy||1,t=((X[0]-A[0])*dx+(X[1]-A[1])*dy)/L,px=A[0]+dx*t,py=A[1]+dy*t;return[2*px-X[0],2*py-X[1]]};
+const poly=a=>a.length?'M'+a.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z':'';
+function rasgar(){const W=innerWidth;
+  SVC.forEach((c,i)=>{const r=c.getBoundingClientRect();const t=reduce?1:Math.min(1,Math.max(0,(W*.95-r.left)/(W*.45)));
+    const G=geoTarjeta(c,i),n=G.P.length;
+    c._sv.style.display=t>=.995?'none':'block';
+    for(let k=0;k<5;k++){const [fa,fb]=c._fl[k];if(k>=n){fa.setAttribute('d','');fb.setAttribute('d','');continue}
+      const k2=(k+1)%n,p=t<=0?0:Math.min(1,Math.max(.04,io(Math.min(1,Math.max(0,(t*c._big-k*.06)/.7)))));
+      if(p>=.999){fa.setAttribute('d','');fb.setAttribute('d','');continue}
+      const e1=G.E[k],e2=G.E[k2];
+      const A=trozo(e1,p),B=trozo(e2,p).reverse();
+      fa.setAttribute('d',poly(A.concat(B)));
+      if(p<=.04){fb.setAttribute('d','');continue}
+      /* la punta pelada, doblada hacia fuera sobre la línea del pliegue */
+      const F1=A[0],F2=B[B.length-1],tip=punta(e1,p).reverse().concat(punta(e2,p).slice(1));
+      fb.setAttribute('d',poly(tip.map(q=>refl(q,F1,F2))));const fo=1-sm(cl((p-.62)/.36,0,1));fb.style.opacity=fo;fa.style.opacity=Math.min(1,fo+.35)}
+    const m=reduce?1:Math.min(1,Math.max(0,(t-.55)/.45));c._mk.forEach(q=>{q.style.strokeDasharray='1';q.style.strokeDashoffset=1-m})})}
+
+/* ---------- tramo horizontal: la página se desliza de lado y el rotulador sigue ---------- */
+{const sec=document.getElementById('servicios'),tr=document.getElementById('hztrack'),sv=document.getElementById('hzline'),p1=document.getElementById('hzp1'),p2=document.getElementById('hzp2'),bar=document.getElementById('hzbar');
+ let dist=0,len=0;
+ function lay(){const w=tr.scrollWidth,h=innerHeight;dist=Math.max(0,w-innerWidth);sec.style.height=(h+dist)+'px';
+   sv.setAttribute('width',w);sv.setAttribute('height',h);sv.style.top=(-tr.getBoundingClientRect().top+sec.querySelector('.hzpin').getBoundingClientRect().top)+'px';
+   /* línea a mano alzada que cruza todas las tarjetas */
+   let d='M -40 '+(h*.5);const n=Math.ceil(w/260);for(let i=1;i<=n;i++){const x=i*260,y=h*(.5+(i%2?-.07:.08))+Math.sin(i*1.7)*h*.03;d+=' Q '+(x-130)+' '+(y+(i%2?-h*.05:h*.05))+' '+x+' '+y}
+   p1.setAttribute('d',d);p2.setAttribute('d',d);len=p1.getTotalLength();
+   for(const [q,c,wd,o] of [[p1,'#0d5f5b',10,.55],[p2,'#08403d',2.2,.35]]){q.style.stroke=c;q.style.strokeWidth=wd;q.style.opacity=o;q.style.strokeDasharray=len}
+   go()}
+ function go(){const r=sec.getBoundingClientRect();const k=dist?Math.min(1,Math.max(0,-r.top/dist)):0;
+   tr.style.transform='translateX('+(-k*dist)+'px)';const seen=(k*dist+innerWidth*.6)/(dist+innerWidth);
+   p1.style.strokeDashoffset=p2.style.strokeDashoffset=len*(1-Math.min(1,Math.max(0,seen)));bar.style.width=(k*100)+'%';rasgar()}
+ addEventListener('scroll',go,{passive:true});addEventListener('resize',lay);
+ document.fonts&&document.fonts.ready.then(lay);lay()}
+
+/* ---------- calculadora de horas perdidas ---------- */
 
 /* ---------- calculadora de horas perdidas ---------- */
 const CALC={euros:0,horas:0,toque:false};
