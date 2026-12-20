@@ -909,15 +909,23 @@ function collageFoto(k,x,y,w,h,rot,a,pr){const im=CIMG[k];if(!im||!im.complete||
 /* recortes pegados sobre el lienzo: PNG con fondo transparente en img/recortes/ (se generan con recortar.py).
    [archivo, x, y (fracción de pantalla, centro), ancho (fracción del ancho), giro]; solo se cargan los de REC_HAY */
 const REC_HAY=[];
+const RATON={x:-9999,y:-9999},HV={},TACTIL=matchMedia('(hover:none)').matches;
+addEventListener('mousemove',e=>{RATON.x=e.clientX;RATON.y=e.clientY},{passive:true});
+/* trazo de rotulador alrededor del recorte: se dibuja al pasar el ratón (en el móvil, solo al aparecer) */
+function trazoRecorte(sd,ww,hh,pr,col){if(pr<=.01)return;const N=70,P=[];
+  for(let q=0;q<=N;q++){const t=q/N,an=-2.2+t*Math.PI*2*1.12,r=1.18+Math.sin(t*9+sd)*.025+t*.05;
+    P.push([Math.cos(an)*ww/2*r+(hash(sd+q)-.5)*2,Math.sin(an)*hh/2*r*1.02+(hash(sd*2+q)-.5)*2])}
+  const m=Math.max(2,Math.floor(pr*N));g.lineCap='round';g.lineJoin='round';
+  for(const [lw,al] of [[7,.82],[2,.45]]){g.beginPath();g.moveTo(P[0][0],P[0][1]);for(let q=1;q<=m;q++){const a=P[q-1],b=P[q];g.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2)}
+    g.strokeStyle=col;g.globalAlpha*=al;g.lineWidth=lw;g.stroke();g.globalAlpha/=al}}
 const PAPELES=['#e3a92b','#0d5f5b','#e3a92b','#2f5d8a','#7a8f2a'];
-const RECORTES={
- 0:[['r0a',.88,.3,.15,-.12],['r0b',.07,.17,.11,.1]],
- 1:[['r1a',.9,.32,.14,.09],['r1b',.83,.84,.13,-.07]],
- 2:[['r2a',.9,.78,.15,-.06],['r2b',.07,.15,.1,.08]],
- 3:[['r3a',.9,.32,.15,.07],['r3b',.86,.82,.12,-.1]],
- 4:[['r4a',.9,.8,.13,.11],['r4b',.07,.15,.1,-.06]],
- 5:[['r5a',.88,.3,.17,-.05],['r5b',.9,.84,.12,.08]],
- 6:[['r6a',.9,.32,.14,.08],['r6b',.07,.16,.11,-.09]]};
+const RECORTES={ /* uno por paso: el objeto que cuenta ese momento del recorrido */
+ 1:[['r1',.88,.32,.14,.09]],
+ 2:[['r2',.9,.76,.15,-.06]],
+ 3:[['r3',.9,.32,.15,.07]],
+ 4:[['r4',.9,.78,.13,.1]],
+ 5:[['r5',.88,.3,.17,-.05]],
+ 6:[['r6',.9,.32,.14,.08]]};
 const RIMG={};REC_HAY.forEach(n=>{const im=new Image();im.src='img/recortes/'+n+'.png';RIMG[n]=im});
 function drawRecortes(f){if(!REC_HAY.length)return;
   for(const k in RECORTES){const d=f-k,a=cl(1-Math.abs(d)*2.2,0,1);if(a<=0)continue;
@@ -934,6 +942,10 @@ function drawRecortes(f){if(!REC_HAY.length)return;
       g.shadowColor='rgba(40,25,10,.28)';g.shadowBlur=12+(1-e)*24;g.shadowOffsetY=5+(1-e)*18;
       g.fillStyle=PAPELES[(sd)%PAPELES.length];g.fill();g.shadowColor='transparent';
       g.filter='grayscale(1) contrast(1.12) brightness(1.04)';g.drawImage(im,-ww/2,-hh/2,ww,hh);g.filter='none';
+      {const dx=RATON.x-cx,dy=RATON.y-cy,c=Math.cos(-rot),s_=Math.sin(-rot),lx=dx*c-dy*s_,ly=dx*s_+dy*c;
+       const dentro=Math.abs(lx)<ww*.62&&Math.abs(ly)<hh*.62,obj=(TACTIL||MOB)?(e>.98?1:0):(dentro&&a>.6?1:0);
+       HV[n]=(HV[n]||0)+(obj-(HV[n]||0))*(obj?.09:.06);
+       trazoRecorte(sd,ww,hh,io(cl(HV[n],0,1)),sd%2?'#2b2a33':'#0d5f5b')}
       g.restore()})}}
 function drawIlus(f){drawRecortes(f);
   for(const k in IL){const d=f-k;const a=cl(1-Math.abs(d)*2.4,0,1);if(a<=0)continue;
