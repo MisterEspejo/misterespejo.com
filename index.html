@@ -11,7 +11,19 @@
 <meta property="og:url" content="https://misterespejo.com/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://misterespejo.com/">
+<meta name="theme-color" content="#efebe3">
 <link rel="stylesheet" href="fonts/fonts.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"ProfessionalService","@id":"https://misterespejo.com/#negocio","name":"Mr. Espejo · Digitalización de procesos","url":"https://misterespejo.com/","image":"https://misterespejo.com/img/real-1.jpg","description":"Digitalización de procesos para empresas que crecen: pedidos, producción, etiquetas, reparto y facturación en un solo sitio.","founder":{"@type":"Person","name":"Andrés Espejo","sameAs":["https://www.linkedin.com/in/andres-espejo/"]},"email":"andres.espejo@me.com","address":{"@type":"PostalAddress","addressLocality":"Córdoba","addressCountry":"ES"},"areaServed":{"@type":"Country","name":"España"},"knowsAbout":["Digitalización de procesos","Odoo","Microsoft 365","Trazabilidad","Planificación de rutas","Automatización de facturación"]},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"¿Tengo que tirar los programas que ya uso?","acceptedAnswer":{"@type":"Answer","text":"No de entrada. Primero miramos lo que ya tienes y lo que funciona se queda. Solo se cambia lo que hace perder tiempo o dinero."}},
+  {"@type":"Question","name":"¿Mi empresa es demasiado pequeña para esto?","acceptedAnswer":{"@type":"Answer","text":"Si llegan pedidos, se fabrica o se reparte y alguien copia datos a mano, ya hay algo que ordenar. Se empieza por la parte que más duele, a la medida de tu tamaño."}},
+  {"@type":"Question","name":"¿Mi equipo va a saber usarlo?","acceptedAnswer":{"@type":"Answer","text":"Se diseña con quien lo va a usar cada día y se deja funcionando, no solo instalado. Si un conductor firma un albarán en una tablet, puede usar el resto."}},
+  {"@type":"Question","name":"¿Cuánto cuesta?","acceptedAnswer":{"@type":"Answer","text":"Depende de lo que haya que construir. Por eso primero se hace el boceto: sabrás qué se hace, en qué orden y cuánto cuesta antes de decidir nada."}}
+ ]}
+]}
+</script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#efebe3;color:#1b1a1f;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -103,6 +115,41 @@ html,body{overflow-x:clip}
   .meter b{font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){.box{transition:none}}
+/* ---------- secciones añadidas: método, calculadora, preguntas ---------- */
+.blk{position:relative;z-index:3;background:#efebe3;padding:12vh clamp(22px,6vw,96px) 0}
+.blk .dwrap{max-width:960px}
+.pasos{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:p}
+.pasos li{border-top:1.5px solid #e0156f;padding-top:14px;counter-increment:p}
+.pasos li::before{content:counter(p);display:block;font:800 40px Inter,system-ui,sans-serif;letter-spacing:-.04em;color:#e0156f;line-height:1;margin-bottom:8px}
+.pasos b{display:block;font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
+.pasos p{margin:0;color:#4a4650;line-height:1.5;font-size:15.5px}
+.calc{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,4vw,48px);align-items:center}
+.calc label{display:block;font:600 14px Inter,system-ui,sans-serif;color:#3a3842;margin:0 0 18px}
+.calc label output{float:right;font-weight:800;color:#1b1a1f;font-variant-numeric:tabular-nums}
+.calc input[type=range]{width:100%;margin-top:10px;accent-color:#e0156f}
+.cres{text-align:center;border-left:1.5px solid #e0156f22;padding-left:clamp(0px,3vw,36px)}
+.cres small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6d6862}
+.cres b{display:block;font-weight:800;font-size:clamp(40px,5vw,64px);letter-spacing:-.04em;color:#d6262f;font-variant-numeric:tabular-nums;line-height:1.05;margin:6px 0}
+.cres span{display:block;color:#4a4650;font-size:14.5px;line-height:1.45}
+.cres .btn{margin:18px 0 0}
+.faq details{border-top:1px solid #1b1a1f22;padding:16px 0}
+.faq details:last-child{border-bottom:1px solid #1b1a1f22}
+.faq summary{cursor:pointer;font-weight:700;font-size:clamp(17px,1.5vw,20px);letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#e0156f;font-weight:400;font-size:26px;line-height:.8;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:10px 0 0;color:#4a4650;line-height:1.55;max-width:44em}
+.faq{padding-bottom:12vh}
+.fallback{font-size:14px;color:#6d6862;margin:12px 0 0}.fallback a{color:#e0156f}
+.copiar{font:600 13px Inter,system-ui,sans-serif;border:1px solid #1b1a1f30;background:#fff;border-radius:999px;padding:4px 10px;margin-left:6px;cursor:pointer}
+.mcta{display:none}
+@media (max-width:820px){
+  .pasos{grid-template-columns:1fr}
+  .calc{grid-template-columns:1fr}.cres{border-left:0;border-top:1.5px solid #e0156f22;padding:20px 0 0}
+  .mcta{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;text-align:center;background:#e0156f;color:#fff;text-decoration:none;font:700 16px Inter,system-ui,sans-serif;padding:15px;border-radius:999px;box-shadow:0 10px 30px -10px #e0156f99;transform:translateY(140%);transition:transform .35s}
+  .mcta.on{transform:none}
+  #s0 .btn,.hint{display:none}
+}
 </style>
 </head>
 <body>
@@ -112,6 +159,7 @@ html,body{overflow-x:clip}
   <div class="meter" id="meter"><small id="mlab">Se escapa mientras miras</small><b id="mval">0 €</b><i>importes de ejemplo</i></div>
 </header>
 <nav class="dots" id="dots" aria-label="Pasos"></nav>
+<a class="mcta" id="mcta" href="#diagnostico">Cuéntame tu caso →</a>
 <div class="hint" id="hint">Desliza y sigue el pedido ↓</div>
 
 <main class="story" id="story">
@@ -121,7 +169,9 @@ html,body{overflow-x:clip}
   <section class="step" id="s0"><div class="box">
     <p class="k">Andrés Espejo · Digitalización de procesos · Córdoba</p>
     <h1>Lo que tu empresa necesita <em>todavía no existe.</em></h1>
-    <p>Lo dibujo, lo construyo y lo dejo funcionando. Elige tu sector y sigue un pedido, uno solo, de principio a fin.</p>
+    <p>Pedidos, producción, etiquetas, reparto y facturación en un solo sitio, hecho a la medida de tu empresa. Lo dibujo, lo construyo y lo dejo funcionando.</p>
+    <p style="margin-top:10px">Elige tu sector y sigue un pedido, uno solo, de principio a fin.</p>
+    <a class="btn" href="#diagnostico">Cuéntame tu caso</a><a class="btn g" href="#calculadora">¿Cuánto se te escapa?</a>
     <div class="secs" id="secs" role="radiogroup" aria-label="Tu sector">
       <button data-s="mantecados" aria-pressed="true">Obrador</button><button data-s="alfareria">Alfarería</button><button data-s="forja">Forja</button><button data-s="aceite">Almazara</button><button data-s="bodega">Bodega</button><button data-s="queseria">Quesería</button><button data-s="embutidos">Embutidos</button><button data-s="conservas">Conservas</button><button data-s="muebles">Muebles</button><button data-s="joyeria">Joyería</button><button data-s="textil">Textil</button><button data-s="imprenta">Imprenta</button><button data-s="marmol">Marmolería</button><button data-s="distribucion">Distribución</button>
     </div>
@@ -187,6 +237,39 @@ html,body{overflow-x:clip}
   </div></section>
 </main>
 
+<section class="blk" id="metodo" aria-labelledby="mtit">
+  <div class="dwrap">
+    <p class="k">Cómo trabajo</p>
+    <h2 id="mtit">Tres pasos. <em>Sin sorpresas.</em></h2>
+    <ol class="pasos">
+      <li><b>Me cuentas</b><p>Cómo entra hoy un pedido y por dónde sale. Con cuatro preguntas ya sé por dónde empezaría.</p></li>
+      <li><b>Lo dibujamos</b><p>Hacemos juntos el boceto: dónde se escapa el dinero, qué se construye y en qué orden. Antes de decidir nada, sabes lo que hay.</p></li>
+      <li><b>Lo construyo</b><p>Y lo dejo funcionando con tu equipo, en producción real. No una maqueta: algo que se usa cada día.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="blk" id="calculadora" aria-labelledby="ctit">
+  <div class="dwrap">
+    <p class="k">Haz la cuenta</p>
+    <h2 id="ctit">¿Cuánto te cuesta <em>copiar datos a mano?</em></h2>
+    <p class="dlead">Mueve las barras con tus números. Solo cuenta las horas; los errores, los pedidos perdidos y las facturas que no salen van aparte.</p>
+    <div class="dcard calc">
+      <div>
+        <label>Personas que pasan datos de un sitio a otro <output id="co1">3</output><input type="range" id="ci1" min="1" max="20" value="3"></label>
+        <label>Horas a la semana, cada una <output id="co2">5 h</output><input type="range" id="ci2" min="1" max="20" value="5"></label>
+        <label>Coste de una hora de trabajo <output id="co3">18 €</output><input type="range" id="ci3" min="10" max="50" value="18"></label>
+      </div>
+      <div class="cres" aria-live="polite">
+        <small>Se te escapa al año</small>
+        <b id="cres">−12.420 €</b>
+        <span id="chor">690 horas copiando lo que ya estaba escrito.</span>
+        <a class="btn" href="#diagnostico">Quiero recuperarlo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="diag" id="diagnostico" aria-labelledby="dtit">
   <div class="dwrap">
     <p class="k">Tu primer paso</p>
@@ -216,11 +299,23 @@ html,body{overflow-x:clip}
           <label class="chk"><input type="checkbox" name="acepto" required> Acepto que Andrés Espejo use estos datos solo para responderme. <a href="#" id="privlink" class="abrelegal">Política de privacidad</a></label>
           <p class="err" id="derr" role="alert"></p>
           <button type="submit" class="btn send">Quiero que me escribas</button>
+          <p class="fallback">Sin compromiso. ¿Prefieres escribirme tú? <a href="mailto:andres.espejo@me.com">andres.espejo@me.com</a><button type="button" class="copiar" data-copia="andres.espejo@me.com">Copiar</button></p>
         </fieldset>
-        <fieldset class="dq" data-q="ok"><legend>¡Recibido!</legend><p class="rtext">Gracias. Te escribo yo en cuanto lo lea.</p></fieldset>
+        <fieldset class="dq" data-q="ok"><legend>¡Recibido!</legend><p class="rtext" id="oktext">Gracias. Te escribo yo en cuanto lo lea.</p><p class="fallback" id="okmail" hidden>Se ha abierto tu programa de correo con el mensaje ya escrito: solo falta pulsar «Enviar». ¿No se ha abierto? Escríbeme a <a href="mailto:andres.espejo@me.com">andres.espejo@me.com</a>.</p></fieldset>
       </form>
       <button type="button" class="back" id="dback" hidden>← Atrás</button>
     </div>
+  </div>
+</section>
+<section class="blk faq" id="preguntas" aria-labelledby="ftit">
+  <div class="dwrap" style="max-width:760px">
+    <p class="k">Antes de escribirme</p>
+    <h2 id="ftit">Lo que <em>suelen preguntarme.</em></h2>
+    <details><summary>¿Tengo que tirar los programas que ya uso?</summary><p>No de entrada. Primero miramos lo que ya tienes y lo que funciona se queda. Solo se cambia lo que hace perder tiempo o dinero.</p></details>
+    <details><summary>¿Mi empresa es demasiado pequeña para esto?</summary><p>Si llegan pedidos, se fabrica o se reparte y alguien copia datos a mano, ya hay algo que ordenar. Se empieza por la parte que más duele, a la medida de tu tamaño.</p></details>
+    <details><summary>¿Mi equipo va a saber usarlo?</summary><p>Se diseña con quien lo va a usar cada día y se deja funcionando, no solo instalado. Si un conductor firma un albarán en una tablet, puede usar el resto.</p></details>
+    <details><summary>¿Cuánto cuesta?</summary><p>Depende de lo que haya que construir. Por eso primero se hace el boceto: sabrás qué se hace, en qué orden y cuánto cuesta antes de decidir nada.</p></details>
+    <a class="btn" href="#diagnostico">Cuéntame tu caso</a>
   </div>
 </section>
 <footer class="pie"><span>Mr. <em>Espejo</em> · Andrés Espejo · Córdoba</span><span>Papel cero.</span><a href="#" class="abrelegal">Aviso legal y privacidad</a><a href="https://www.linkedin.com/in/andres-espejo/" target="_blank" rel="noopener">LinkedIn</a></footer>
@@ -230,7 +325,7 @@ html,body{overflow-x:clip}
 const cv=document.getElementById('cv'),g=cv.getContext('2d');
 const steps=[...document.querySelectorAll('.step')],NS=steps.length;
 const meter=document.getElementById('meter'),mval=document.getElementById('mval'),mlab=document.getElementById('mlab'),hint=document.getElementById('hint');
-const dots=document.getElementById('dots');
+const dots=document.getElementById('dots'),mcta=document.getElementById('mcta');
 steps.forEach((s,i)=>{const a=document.createElement('a');a.href='#'+s.id;a.setAttribute('aria-label','Paso '+(i+1));dots.appendChild(a)});
 const dl=[...dots.children];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -637,7 +732,8 @@ function frame(now){
   /* texto y puntos */
   const cur=Math.round(f);steps.forEach((s,k)=>s.classList.toggle('on',k===cur));dl.forEach((d,k)=>d.classList.toggle('on',k===cur));
   hint.style.opacity=pr.f<.2?1:0;
-  {const fuera=document.getElementById('diagnostico').getBoundingClientRect().top<innerHeight*.7;meter.style.opacity=fuera?0:1;document.getElementById('dots').style.opacity=fuera?0:1;}
+  {const fuera=document.getElementById('metodo').getBoundingClientRect().top<innerHeight*.7;meter.style.opacity=fuera?0:1;document.getElementById('dots').style.opacity=fuera?0:1;
+   mcta.classList.toggle('on',document.getElementById('diagnostico').getBoundingClientRect().top>innerHeight*.9&&document.getElementById('diagnostico').getBoundingClientRect().bottom>0)}
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -647,6 +743,15 @@ requestAnimationFrame(frame);
   e.target.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n;if(!n)return;const t0=performance.now();
     const tick=t=>{const k=Math.min(1,(t-t0)/1600),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=(b.dataset.pre||'')+v.toLocaleString('es-ES');if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}),{threshold:.4});
   document.querySelectorAll('.cifras').forEach(c=>io.observe(c))}
+
+/* ---------- calculadora de horas perdidas ---------- */
+const CALC={euros:0,horas:0,toque:false};
+{const i1=document.getElementById('ci1'),i2=document.getElementById('ci2'),i3=document.getElementById('ci3');
+ const calc=()=>{const p=+i1.value,h=+i2.value,c=+i3.value;CALC.horas=p*h*46;CALC.euros=CALC.horas*c;
+   document.getElementById('co1').textContent=p;document.getElementById('co2').textContent=h+' h';document.getElementById('co3').textContent=c+' €';
+   document.getElementById('cres').textContent='−'+CALC.euros.toLocaleString('es-ES')+' €';
+   document.getElementById('chor').textContent=CALC.horas.toLocaleString('es-ES')+' horas copiando lo que ya estaba escrito.'};
+ [i1,i2,i3].forEach(x=>x.addEventListener('input',()=>{CALC.toque=true;calc()}));calc()}
 
 /* ---------- embudo: cuatro preguntas, primer paso y datos ---------- */
 {
@@ -673,10 +778,19 @@ F.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(ne
   if(!d.nombre||!d.empresa||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo||'')){err.textContent='Falta tu nombre, la empresa o un correo válido.';return}
   if(!d.acepto){err.textContent='Marca la casilla de privacidad para poder escribirte.';return}err.textContent='';
   const datos={...A,entrada:A.entrada.join(', '),nombre:d.nombre,empresa:d.empresa,correo:d.correo,telefono:d.telefono||''};
-  /* PENDIENTE: enviar a un servicio de formularios (aún sin elegir). Mientras, se abre un correo ya rellenado. */
+  /* de dónde viene la visita (sin cookies): parámetros utm y web de origen */
+  const q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign'].forEach(k=>{if(q.get(k))datos[k]=q.get(k)});
+  if(document.referrer&&!document.referrer.includes(location.host))datos.origen=document.referrer;
+  if(CALC.toque)datos.calculadora=CALC.euros.toLocaleString('es-ES')+' €/año ('+CALC.horas+' h)';
   const cuerpo=Object.entries(datos).map(([k,v])=>k+': '+v).join('\n');
-  location.href='mailto:andres.espejo@me.com?subject='+encodeURIComponent('Mi primer paso · '+d.empresa)+'&body='+encodeURIComponent(cuerpo);
-  show(5)});
+  const mail=()=>{location.href='mailto:andres.espejo@me.com?subject='+encodeURIComponent('Mi primer paso · '+d.empresa)+'&body='+encodeURIComponent(cuerpo);document.getElementById('okmail').hidden=false;show(5)};
+  /* FORM_ENDPOINT: dirección de un servicio de formularios (p. ej. Formspree o Web3Forms). Vacía = se abre un correo ya rellenado. */
+  const FORM_ENDPOINT='';
+  if(!FORM_ENDPOINT){mail();return}
+  const bt=F.querySelector('.send');bt.disabled=true;bt.textContent='Enviando…';
+  fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({...datos,_subject:'Mi primer paso · '+d.empresa})})
+    .then(r=>{if(!r.ok)throw 0;show(5)}).catch(mail).finally(()=>{bt.disabled=false;bt.textContent='Quiero que me escribas'})});
+document.querySelectorAll('.copiar').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copia).then(()=>{b.textContent='Copiado ✓'})}));
 document.querySelectorAll('.abrelegal').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('legal').showModal()}));
 show(0);
 }
