@@ -172,7 +172,7 @@ html,body{overflow-x:clip}
 /* ---------- tramo horizontal: servicios ---------- */
 .hz{position:relative;z-index:3;background:#efebe3}
 .hzpin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
-.hztrack{position:relative;display:flex;align-items:center;gap:clamp(18px,3vw,40px);padding:0 clamp(22px,6vw,96px);will-change:transform}
+.hztrack{position:relative;display:flex;align-items:center;gap:clamp(56px,8vw,130px);padding:0 clamp(22px,6vw,96px);will-change:transform}
 .hzline{position:absolute;left:0;top:0;height:100%;pointer-events:none;overflow:visible}
 .hzline path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .hzintro{position:relative;flex:none;width:min(440px,78vw)}
@@ -206,6 +206,29 @@ html,body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.rp{display:none}}
 @media(max-width:820px){.svc{min-height:280px}.svc:nth-child(odd){transform:translateY(-2vh) rotate(-.4deg)}.svc:nth-child(even){transform:translateY(2.5vh) rotate(.3deg)}}
 
+
+/* fichas de cada servicio */
+.svc[data-ficha]{cursor:pointer}
+.vermas{pointer-events:auto;position:relative;z-index:5;align-self:flex-start;margin-top:14px;font:600 12.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.vermas:hover{border-bottom-width:3px}
+.ficha{max-width:760px;width:calc(100% - 28px);max-height:88vh;overflow:auto;border:0;border-radius:4px;padding:0;background:#efebe3;color:#1b1a1f;font:400 16px/1.6 "IBM Plex Sans",system-ui,sans-serif;box-shadow:0 30px 80px -30px #000a}
+.ficha::backdrop{background:rgba(20,18,24,.6)}
+.ficha[open]{animation:fichaIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes fichaIn{from{transform:translateY(30px) rotate(-1.2deg);opacity:0}to{transform:none;opacity:1}}
+.ficha .fcab{position:relative;padding:34px 38px 26px;border-bottom:1.5px dashed #1b1a1f33;background-image:linear-gradient(#1b1a1f0d 1px,transparent 1px),linear-gradient(90deg,#1b1a1f0d 1px,transparent 1px);background-size:24px 24px}
+.ficha .fcab small{font:600 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#0d5f5b}
+.ficha h2{font:700 clamp(26px,4vw,38px)/1.08 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:-.02em;margin:10px 0 10px}
+.ficha .fcab p{margin:0;color:#4a4650;font-size:17px;max-width:56ch}
+.ficha .fcuerpo{padding:26px 38px 34px;display:grid;grid-template-columns:1fr 1fr;gap:22px 34px}
+.ficha h3{font:600 12.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#0d5f5b;margin:0 0 8px}
+.ficha ul,.ficha ol{margin:0;padding-left:20px}.ficha li{margin:0 0 6px}
+.ficha .ancho{grid-column:1/-1}
+.ficha .nota{font:700 21px/1.2 Kalam,cursive;color:#0d5f5b;transform:rotate(-1.5deg);margin:4px 0 0}
+.ficha .fpie{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:1.5px dashed #1b1a1f33;padding-top:20px}
+.ficha .fpie .btn{margin:0}
+.ficha .cerrar{position:absolute;top:14px;right:16px;width:40px;height:40px;border-radius:50%;border:1.5px solid #1b1a1f;background:#efebe3;font-size:22px;line-height:1;cursor:pointer}
+.ficha .navf{font:600 12.5px "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;background:none;border:0;color:#1b1a1f;cursor:pointer;padding:8px 4px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.ficha .fcab{padding:30px 22px 20px}.ficha .fcuerpo{grid-template-columns:1fr;padding:22px 22px 28px}}
 </style>
 </head>
 <body>
@@ -303,12 +326,12 @@ html,body{overflow-x:clip}
         <h2 id="stit">Números para decidir, <em>ideas para cambiar.</em></h2>
         <p>No vengo de una consultora: vengo de la oficina y de la tienda. Esto es lo que pongo en cada proyecto. Sigue deslizando →</p>
       </div>
-      <article class="svc"><small>Procesos y apps</small><h3>Pedidos, rutas y albaranes sin papel</h3><p>Flujos y apps a medida para el día a día (pedidos, reparto, calidad) con Power Automate y Power Apps. Cada dato se escribe una sola vez.</p><p class="resp">+21.000 paradas y +4.700 albaranes firmados, a 19-12-2026</p></article>
-      <article class="svc"><small>Microsoft 365 y ERP</small><h3>Lo que ya pagas, bien usado</h3><p>Microsoft 365 de punta a punta: accesos, Teams y SharePoint. Y te acompaño a elegir y migrar a un ERP como Odoo, ordenando antes los procesos.</p><p class="resp">Administrador global de Microsoft 365</p></article>
-      <article class="svc"><small>IA y datos</small><h3>Números para decidir</h3><p>IA aplicada a tareas reales y cuadros de mando en Excel, Power Query y Power BI: qué se vende, qué se pierde y qué se cobra.</p><p class="resp">Máster en Digitalización de Empresas con IA (600 h, 2026) · certificado en Power BI (2025)</p></article>
-      <article class="svc"><small>Marketing, analítica y programación</small><h3>Webs que traen clientes</h3><p>Webs, formularios y calculadoras programadas por mí, con analítica para saber de dónde viene cada cliente y qué funciona.</p><p class="resp">Certificado en Marketing Digital y E-commerce (2024) · esta web, hecha por mí</p></article>
-      <article class="svc"><small>Personas, ventas y tienda</small><h3>Equipos que lo usan de verdad</h3><p>Más de 20 años en comercio, de vendedor a jefe de área: formar equipos, cuidar clientes con CRM, medir con KPIs y montar escaparates que venden.</p><p class="resp">Formador · más de 10 años de visual merchandising</p></article>
-      <article class="svc"><small>Creatividad</small><h3>Lluvia de ideas con tu equipo</h3><p>Sesiones para encontrar soluciones y nuevas ideas con quien conoce el trabajo, antes de construir nada.</p><p class="resp">De los escaparates a los procesos</p></article>
+      <article class="svc" data-ficha="procesos"><small>Procesos y apps</small><h3>Pedidos, rutas y albaranes sin papel</h3><p>Flujos y apps a medida para el día a día (pedidos, reparto, calidad) con Power Automate y Power Apps. Cada dato se escribe una sola vez.</p><p class="resp">+21.000 paradas y +4.700 albaranes firmados, a 19-12-2026</p><a class="vermas" href="#servicio-procesos">Ver cómo lo hago →</a></article>
+      <article class="svc" data-ficha="m365"><small>Microsoft 365 y ERP</small><h3>Lo que ya pagas, bien usado</h3><p>Microsoft 365 de punta a punta: accesos, Teams y SharePoint. Y te acompaño a elegir y migrar a un ERP como Odoo, ordenando antes los procesos.</p><p class="resp">Administrador global de Microsoft 365</p><a class="vermas" href="#servicio-m365">Ver cómo lo hago →</a></article>
+      <article class="svc" data-ficha="datos"><small>IA y datos</small><h3>Números para decidir</h3><p>IA aplicada a tareas reales y cuadros de mando en Excel, Power Query y Power BI: qué se vende, qué se pierde y qué se cobra.</p><p class="resp">Máster en Digitalización de Empresas con IA (600 h, 2026) · certificado en Power BI (2025)</p><a class="vermas" href="#servicio-datos">Ver cómo lo hago →</a></article>
+      <article class="svc" data-ficha="webs"><small>Marketing, analítica y programación</small><h3>Webs que traen clientes</h3><p>Webs, formularios y calculadoras programadas por mí, con analítica para saber de dónde viene cada cliente y qué funciona.</p><p class="resp">Certificado en Marketing Digital y E-commerce (2024) · esta web, hecha por mí</p><a class="vermas" href="#servicio-webs">Ver cómo lo hago →</a></article>
+      <article class="svc" data-ficha="equipos"><small>Personas, ventas y tienda</small><h3>Equipos que lo usan de verdad</h3><p>Más de 20 años en comercio, de vendedor a jefe de área: formar equipos, cuidar clientes con CRM, medir con KPIs y montar escaparates que venden.</p><p class="resp">Formador · más de 10 años de visual merchandising</p><a class="vermas" href="#servicio-equipos">Ver cómo lo hago →</a></article>
+      <article class="svc" data-ficha="ideas"><small>Creatividad</small><h3>Lluvia de ideas con tu equipo</h3><p>Sesiones para encontrar soluciones y nuevas ideas con quien conoce el trabajo, antes de construir nada.</p><p class="resp">De los escaparates a los procesos</p><a class="vermas" href="#servicio-ideas">Ver cómo lo hago →</a></article>
       <article class="svc fin"><small>Tu turno</small><h3>¿Por dónde empezamos?</h3><p>Cuéntame cómo funciona hoy tu empresa y te digo qué pieza movería primero.</p><a class="btn" href="#diagnostico">Quiero el plano de mi pedido</a></article>
     </div>
     <div class="hzbar" aria-hidden="true"><i id="hzbar"></i></div>
@@ -1010,7 +1033,6 @@ function frame(now){
   drawSheet(cl((f-1.2)/.5,0,1)*(.35+.65*tearA));
   bgChaos(chaosA,now);
   bgLanes(w(3),now);
-  drawTrazo();
   const routeProg=f<4.5?0:f<5?0:cl(pr.i===5?pr.fr*1.6:f>5?1:0,0,1);
   bgRoute(w(5),routeProg);
   drawIlus(f);
@@ -1039,6 +1061,7 @@ function frame(now){
   g.globalAlpha=1;
   /* rasgado del papel con imagen real (paso 7) */
   drawTear(1,cl((f-6.55)/.45,0,1)*(f<=7?1:cl(1-(f-7)*1.6,0,1)));
+  drawTrazo(); /* el rotulador va por encima de todo, también de la foto */
   /* marcador */
   if(f<1.7){meter.className='meter';mlab.textContent='Se escapa mientras miras';mval.textContent='−'+lost.toLocaleString('es-ES')+' €'}
   else if(f<5.7){meter.className='meter ok';mlab.textContent='Se escapa ahora';mval.textContent='0 €'}
@@ -1075,40 +1098,62 @@ SVC.forEach((c,i)=>{if(!c.classList.contains('fin')){c.style.setProperty('--mk',
     [[99,1],[98.5,99],[1.5,98.5],[1.2,3.5]].forEach((pt,k)=>{q+=' L '+(pt[0]+w(k+3,o))+' '+(pt[1]+w(k+9,o))});d?d2=q:d1=q}
   c.insertAdjacentHTML('afterbegin','<svg class="mk" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+d1+'" pathLength="1" vector-effect="non-scaling-stroke"/><path d="'+d2+'" pathLength="1" vector-effect="non-scaling-stroke"/></svg>');
   c._mk=[...c.querySelectorAll('.mk path')];c._seed=i*17+3});
-/* rasgado tipo «pelar un plátano»: un lápiz atraviesa la hoja por el centro y los picos se pelan hacia fuera */
+/* rasgados distintos en cada tarjeta: pelar un plátano, esquina doblada, mitades, trozos que caen… */
 const NS_='http://www.w3.org/2000/svg';
+const MODOS=['platano','esquina','mitadesV','trozos','mitadesH','esquina2','platano'];
 SVC.forEach((c,i)=>{const sv=document.createElementNS(NS_,'svg');sv.setAttribute('class','rp');sv.setAttribute('aria-hidden','true');
-  c._fl=[];for(let k=0;k<5;k++){const gg=document.createElementNS(NS_,'g'),a=document.createElementNS(NS_,'path'),b=document.createElementNS(NS_,'path');
-    a.setAttribute('class','fr');b.setAttribute('class','bk');gg.append(a,b);sv.append(gg);c._fl.push([a,b])}
-  c.append(sv);c._sv=sv;c._geo=null;c._big=c.classList.contains('fin')?1.15:1});
+  c._fl=[];for(let k=0;k<6;k++){const gg=document.createElementNS(NS_,'g'),a=document.createElementNS(NS_,'path'),b=document.createElementNS(NS_,'path');
+    a.setAttribute('class','fr');b.setAttribute('class','bk');gg.append(a,b);sv.append(gg);c._fl.push([a,b,gg])}
+  c.append(sv);c._sv=sv;c._geo=null;c._modo=MODOS[i%MODOS.length];c._big=c.classList.contains('fin')?1.15:1});
+const poly=a=>a.length?'M'+a.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z':'';
+const refl=(X,A,B)=>{const dx=B[0]-A[0],dy=B[1]-A[1],L=dx*dx+dy*dy||1,t=((X[0]-A[0])*dx+(X[1]-A[1])*dy)/L,px=A[0]+dx*t,py=A[1]+dy*t;return[2*px-X[0],2*py-X[1]]};
+function jag(x0,y0,x1,y1,n,amp,seed){const r=[],dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+  for(let q=0;q<=n;q++){const t=q/n,j=(q===0||q===n)?0:(hz(seed+q*1.9)-.5)*amp+(q%2?amp*.3:-amp*.3);r.push([x0+dx*t+nx*j,y0+dy*t+ny*j,t])}return r}
+function corta(P,f){const r=[];for(let k=0;k<P.length;k++){const a=P[k],b=P[(k+1)%P.length],fa=f(a),fb=f(b);
+  if(fa>=0)r.push(a);if((fa>=0)!==(fb>=0)){const u=fa/(fa-fb);r.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u])}}return r}
 function geoTarjeta(c,i){const w=c.offsetWidth+8,h=c.offsetHeight+8;if(c._geo&&c._geo.w===w&&c._geo.h===h)return c._geo;
   c._sv.setAttribute('viewBox','0 0 '+w+' '+h);c._sv.setAttribute('width',w);c._sv.setAttribute('height',h);
-  const C=[w*(.42+hz(i*3.1)*.16),h*(.42+hz(i*4.7)*.16)];
-  const P=[[0,0],[w*(.4+hz(i*2.3)*.25),0],[w,0],[w,h],[0,h]];
-  if(i%2){P.splice(1,1);P.splice(3,0,[w*(.35+hz(i*6.1)*.3),h])}
-  /* cada corte del centro a un pico, con dientes */
-  const E=P.map((pt,k)=>{const n=9,dx=pt[0]-C[0],dy=pt[1]-C[1],L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,R=[];
-    for(let q=0;q<=n;q++){const t=q/n,j=(q===0||q===n)?0:(hz(i*31+k*7+q*1.9)-.5)*Math.min(14,L*.06);R.push([C[0]+dx*t+nx*j,C[1]+dy*t+ny*j,t])}return R});
-  return c._geo={w,h,C,P,E}}
-function trozo(E,p){/* puntos del corte con t>=p, empezando por el punto en p */const r=[];for(let q=1;q<E.length;q++){const a=E[q-1],b=E[q];
+  const G={w,h,R:[[0,0],[w,0],[w,h],[0,h]]},m=c._modo;
+  if(m==='platano'){const C=[w*(.42+hz(i*3.1)*.16),h*(.42+hz(i*4.7)*.16)];
+    const P=[[0,0],[w*(.4+hz(i*2.3)*.25),0],[w,0],[w,h],[0,h]];
+    G.C=C;G.P=P;G.E=P.map((pt,k)=>jag(C[0],C[1],pt[0],pt[1],9,Math.min(14,Math.hypot(pt[0]-C[0],pt[1]-C[1])*.06),i*31+k*7))}
+  else if(m==='mitadesH'){const y=h*(.45+hz(i)*.1),d=h*.08*(hz(i*2)-.5);G.L=jag(0,y-d,w,y+d,16,9,i*13)}
+  else if(m==='mitadesV'){const x=w*(.45+hz(i)*.1),d=w*.1*(hz(i*2)-.5);G.L=jag(x-d,0,x+d,h,14,10,i*17)}
+  else if(m==='trozos'){const cols=3,rows=2,V=[];for(let r=0;r<=rows;r++){V.push([]);for(let q=0;q<=cols;q++){
+      const jx=(q>0&&q<cols)?(hz(i*7+r*5+q)-.5)*w*.12:0,jy=(r>0&&r<rows)?(hz(i*9+r*3+q*7)-.5)*h*.16:0;V[r].push([w*q/cols+jx,h*r/rows+jy])}}
+    G.T=[];for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const a=V[r][q],b=V[r][q+1],cc=V[r+1][q+1],d=V[r+1][q];
+      const pts=[...jag(a[0],a[1],b[0],b[1],5,r?6:0,i+r*11+q),...jag(b[0],b[1],cc[0],cc[1],5,q<cols-1?6:0,i+q*13+r).slice(1),...jag(cc[0],cc[1],d[0],d[1],5,r<rows-1?6:0,i+(r+1)*11+q).slice(1),...jag(d[0],d[1],a[0],a[1],5,q?6:0,i+(q-1)*13+r+50).slice(1)];
+      G.T.push({pts,cx:(a[0]+cc[0])/2,cy:(a[1]+cc[1])/2,ord:hz(i*3+r*7+q*5)})}
+    G.T.sort((a,b)=>a.ord-b.ord)}
+  return c._geo=G}
+function trozo(E,p){const r=[];for(let q=1;q<E.length;q++){const a=E[q-1],b=E[q];
     if(b[2]>=p&&a[2]<=p){const u=(p-a[2])/(b[2]-a[2]||1);r.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u])}if(b[2]>p)r.push([b[0],b[1]])}return r}
 function punta(E,p){const r=[];for(const e of E){if(e[2]<=p)r.push([e[0],e[1]]);else{const k=r.length,a=E[k-1];if(a){const u=(p-a[2])/(e[2]-a[2]||1);r.push([a[0]+(e[0]-a[0])*u,a[1]+(e[1]-a[1])*u])}break}}return r}
-const refl=(X,A,B)=>{const dx=B[0]-A[0],dy=B[1]-A[1],L=dx*dx+dy*dy||1,t=((X[0]-A[0])*dx+(X[1]-A[1])*dy)/L,px=A[0]+dx*t,py=A[1]+dy*t;return[2*px-X[0],2*py-X[1]]};
-const poly=a=>a.length?'M'+a.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z':'';
+function pinta(c,i,o){const G=geoTarjeta(c,i),F=c._fl,w=G.w,h=G.h,set=(k,d,db,tr,op)=>{F[k][0].setAttribute('d',d||'');F[k][1].setAttribute('d',db||'');F[k][2].setAttribute('transform',tr||'');F[k][2].style.opacity=op==null?1:op};
+  for(let k=0;k<6;k++)set(k);
+  const m=c._modo;
+  if(m==='platano'){const n=G.P.length;
+    for(let k=0;k<n;k++){const k2=(k+1)%n,p=o<=0?0:Math.min(1,Math.max(.04,io(cl((o-k*.06)/.7,0,1))));if(p>=.999)continue;
+      const A=trozo(G.E[k],p),B=trozo(G.E[k2],p).reverse();let db='',fo=1;
+      if(p>.04){const F1=A[0],F2=B[B.length-1],tip=punta(G.E[k],p).reverse().concat(punta(G.E[k2],p).slice(1));db=poly(tip.map(q=>refl(q,F1,F2)));fo=1-sm(cl((p-.62)/.36,0,1))}
+      set(k,poly(A.concat(B)),db,'',Math.min(1,fo+.35));F[k][1].style.opacity=fo}}
+  else if(m==='esquina'||m==='esquina2'){
+    const Q=m==='esquina'?[w,0]:[0,h],O=m==='esquina'?[0,h]:[w,0],dx=O[0]-Q[0],dy=O[1]-Q[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+    const d=io(cl(o,0,1))*L*1.08,M=[Q[0]+ux*d/2,Q[1]+uy*d/2],f1=q=>(q[0]-M[0])*ux+(q[1]-M[1])*uy;
+    const keep=corta(G.R,f1),gone=corta(G.R,q=>-f1(q)),A=[M[0]-uy*10,M[1]+ux*10],B=[M[0]+uy*10,M[1]-ux*10];
+    const fo=1-sm(cl((o-.7)/.3,0,1));set(0,poly(keep),poly(gone.map(q=>refl(q,A,B))),'',fo)}
+  else if(m==='mitadesH'||m==='mitadesV'){const L=G.L,e=io(cl(o,0,1)),fo=1-sm(cl((o-.75)/.25,0,1));
+    if(m==='mitadesH'){const gap=e*h*.7;
+      set(0,poly([[0,0],[w,0],...L.slice().reverse()]),'','translate(0 '+(-gap).toFixed(1)+') rotate('+(-3*e).toFixed(2)+' '+w/2+' 0)',fo);
+      set(1,poly([...L,[w,h],[0,h]]),'','translate(0 '+gap.toFixed(1)+') rotate('+(2.4*e).toFixed(2)+' '+w/2+' '+h+')',fo)}
+    else{const gap=e*w*.75;
+      set(0,poly([[0,0],...L,[0,h]]),'','translate('+(-gap).toFixed(1)+' 0) rotate('+(-4*e).toFixed(2)+' 0 '+h/2+')',fo);
+      set(1,poly([[w,0],[w,h],...L.slice().reverse()]),'','translate('+gap.toFixed(1)+' 0) rotate('+(3.5*e).toFixed(2)+' '+w+' '+h/2+')',fo)}}
+  else if(m==='trozos'){G.T.forEach((t,k)=>{const u=cl((o-k*.09)/.5,0,1);if(u>=1)return;const e=u*u;
+    set(k,poly(t.pts),'','translate('+((hz(i+k)-.5)*60*e).toFixed(1)+' '+(e*h*1.3).toFixed(1)+') rotate('+((hz(i*2+k)-.5)*70*e).toFixed(1)+' '+t.cx.toFixed(1)+' '+t.cy.toFixed(1)+')',1-sm(cl((u-.55)/.45,0,1)))})}}
 function rasgar(){const W=innerWidth;
   SVC.forEach((c,i)=>{const r=c.getBoundingClientRect();const t=reduce?1:Math.min(1,Math.max(0,(W*.95-r.left)/(W*.45)));
-    const G=geoTarjeta(c,i),n=G.P.length;
-    c._sv.style.display=t>=.995?'none':'block';
-    for(let k=0;k<5;k++){const [fa,fb]=c._fl[k];if(k>=n){fa.setAttribute('d','');fb.setAttribute('d','');continue}
-      const k2=(k+1)%n,p=t<=0?0:Math.min(1,Math.max(.04,io(Math.min(1,Math.max(0,(t*c._big-k*.06)/.7)))));
-      if(p>=.999){fa.setAttribute('d','');fb.setAttribute('d','');continue}
-      const e1=G.E[k],e2=G.E[k2];
-      const A=trozo(e1,p),B=trozo(e2,p).reverse();
-      fa.setAttribute('d',poly(A.concat(B)));
-      if(p<=.04){fb.setAttribute('d','');continue}
-      /* la punta pelada, doblada hacia fuera sobre la línea del pliegue */
-      const F1=A[0],F2=B[B.length-1],tip=punta(e1,p).reverse().concat(punta(e2,p).slice(1));
-      fb.setAttribute('d',poly(tip.map(q=>refl(q,F1,F2))));const fo=1-sm(cl((p-.62)/.36,0,1));fb.style.opacity=fo;fa.style.opacity=Math.min(1,fo+.35)}
+    c._sv.style.display=t>=.995?'none':'block';if(t<.995)pinta(c,i,Math.min(1,t*c._big*1.05));
     const m=reduce?1:Math.min(1,Math.max(0,(t-.55)/.45));c._mk.forEach(q=>{q.style.strokeDasharray='1';q.style.strokeDashoffset=1-m})})}
 
 /* ---------- tramo horizontal: la página se desliza de lado y el rotulador sigue ---------- */
@@ -1184,6 +1229,54 @@ document.querySelectorAll('.abrelegal').forEach(a=>a.addEventListener('click',e=
 show(0);
 }
 })();
+</script>
+
+<dialog id="ficha" class="ficha" aria-labelledby="ftit"><div id="fcont"></div></dialog>
+<script>
+/* fichas: cada tarjeta de servicio abre aquí su desarrollo */
+const FICHAS={
+ procesos:{k:'Procesos y apps',t:'Pedidos, rutas y albaranes sin papel',l:'Para empresas donde un pedido llega por WhatsApp, por correo o en papel y alguien lo vuelve a teclear en otro sitio.',
+  sol:['El mismo pedido se escribe dos o tres veces, por personas distintas.','Nadie sabe a qué hora llega cada reparto sin llamar.','Los albaranes firmados en papel se pierden o llegan tarde a facturación.'],
+  hago:['Dibujo contigo el recorrido real de un pedido, de la entrada a la factura.','Un único punto de entrada: formulario, app o lectura automática del correo.','Flujos que pasan el dato solos a producción, reparto y facturación (Power Automate y Power Apps).','App de reparto con el orden de paradas y el albarán firmado en la tablet.'],
+  como:['Plano del pedido: dónde se copia y dónde se escapa el dinero.','Piloto con un proceso real, no con datos de ejemplo.','Se amplía al resto cuando el piloto funciona cada mañana.'],
+  nota:'El dato se escribe una vez. Lo demás sale de ahí.',prueba:'Montado en una empresa de catering de Córdoba que reparte a más de 200 puntos: +21.000 paradas y +4.700 albaranes firmados en tablet (recuento a 19-12-2026).'},
+ m365:{k:'Microsoft 365 y ERP',t:'Lo que ya pagas, bien usado',l:'Para empresas que pagan Microsoft 365 cada mes y lo usan, sobre todo, para el correo.',
+  sol:['Archivos repartidos entre correos, discos y memorias USB.','Accesos y permisos que nadie controla.','Un programa de gestión que se queda corto, y miedo a cambiarlo.'],
+  hago:['Revisión de licencias: qué pagas y qué no usas.','Teams y SharePoint ordenados por departamentos, con permisos claros.','Automatizaciones con lo que ya tienes, sin comprar nada nuevo.','Acompañamiento para elegir e implantar un ERP como Odoo: primero se ordenan los procesos, luego se migra.'],
+  como:['Inventario de lo que hay y de quién lo usa.','Orden por departamentos, uno a uno.','Migración con los datos cruzados por código, nunca por parecido de nombre.'],
+  nota:'Antes de comprar nada, mira lo que ya pagas.',prueba:'Administrador global de Microsoft 365.'},
+ datos:{k:'IA y datos',t:'Números para decidir',l:'Para quien decide con la intuición porque los números llegan tarde, o en un Excel que solo entiende una persona.',
+  sol:['El cierre de mes tarda días en cuadrar.','Nadie sabe qué producto deja dinero y cuál lo pierde.','Tareas repetitivas que se comen horas: leer pedidos, clasificar correos, pasar datos.'],
+  hago:['Cuadros de mando en Excel, Power Query y Power BI con los datos que ya tienes.','IA aplicada a tareas concretas: leer un pedido escrito a mano, resumir, clasificar.','Indicadores sencillos que se revisan cada semana.'],
+  como:['Elegimos las tres preguntas que más te importan.','Se conectan los datos y se automatiza su actualización.','Se revisa el cuadro con quien decide y se ajusta.'],
+  nota:'Menos informes, mejores preguntas.',prueba:'Máster en Digitalización de Empresas con IA (600 h, 2026) y certificado en Power BI (2025).'},
+ webs:{k:'Marketing, analítica y programación',t:'Webs que traen clientes',l:'Para empresas cuya web es un folleto que no trae a nadie, o que no saben de dónde llegan sus clientes.',
+  sol:['Una web bonita que no genera contactos.','Campañas sin medir: no se sabe qué funciona.','Formularios que llegan a un correo que nadie mira.'],
+  hago:['Webs, formularios y calculadoras programados a medida.','Analítica para saber de dónde viene cada contacto y qué botón funciona.','Formularios conectados a tu correo o a tu CRM.'],
+  como:['Definimos qué tiene que hacer el visitante.','Se construye, se mide y se ajusta con datos reales.'],
+  nota:'Esta web la he hecho yo.',prueba:'Certificado en Marketing Digital y E-commerce (2024).'},
+ equipos:{k:'Personas, ventas y tienda',t:'Equipos que lo usan de verdad',l:'Para empresas que ya han comprado herramientas que su equipo no usa.',
+  sol:['Programas nuevos que el equipo esquiva y sigue con el papel.','Clientes que se atienden de memoria, sin historial.','Objetivos que nadie mide.'],
+  hago:['Formación práctica en el puesto, con los casos reales de cada persona.','CRM para cuidar clientes e indicadores (KPI) para seguir las ventas.','Acompañamiento al cambio hasta que la herramienta es la costumbre.'],
+  como:['Escucho a quien hace el trabajo antes de cambiar nada.','Formación corta y repetida, no un curso de un día.'],
+  nota:'Si el equipo no lo usa, no existe.',prueba:'Más de 20 años en comercio, de vendedor a jefe de área; formador y más de 10 años de visual merchandising.'},
+ ideas:{k:'Creatividad',t:'Lluvia de ideas con tu equipo',l:'Para cuando sabes que algo no funciona, pero no por dónde empezar.',
+  sol:['Problemas que todos conocen y nadie se para a resolver.','Ideas que se quedan en una conversación de pasillo.'],
+  hago:['Sesiones de trabajo con quien conoce el día a día.','Mapa de ideas ordenado por lo que cuesta y lo que aporta.','Las ideas elegidas, convertidas en un primer boceto.'],
+  como:['Una sesión para abrir ideas y otra para elegir.','Lo elegido pasa al plano de tu pedido.'],
+  nota:'De los escaparates a los procesos.',prueba:''}};
+const ORDEN=Object.keys(FICHAS),dlg=document.getElementById('ficha'),fc=document.getElementById('fcont');
+const li=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+function abrirFicha(k,push){const f=FICHAS[k];if(!f)return;const i=ORDEN.indexOf(k),ant=ORDEN[(i+ORDEN.length-1)%ORDEN.length],sig=ORDEN[(i+1)%ORDEN.length];
+  fc.innerHTML='<div class="fcab"><button class="cerrar" aria-label="Cerrar" data-cerrar>×</button><small>'+f.k+'</small><h2 id="ftit">'+f.t+'</h2><p>'+f.l+'</p></div>'+
+   '<div class="fcuerpo"><div><h3>Lo que suele pasar</h3>'+li(f.sol)+'</div><div><h3>Qué hago</h3>'+li(f.hago)+'</div>'+
+   '<div><h3>Cómo trabajamos</h3><ol>'+f.como.map(x=>'<li>'+x+'</li>').join('')+'</ol></div><div><p class="nota">'+f.nota+'</p>'+(f.prueba?'<p style="margin-top:12px;color:#4a4650;font-size:14.5px">'+f.prueba+'</p>':'')+'</div>'+
+   '<div class="fpie"><a class="btn" href="#diagnostico" data-cerrar>Quiero el plano de mi pedido</a><button class="navf" data-ir="'+ant+'">← '+FICHAS[ant].k+'</button><button class="navf" data-ir="'+sig+'">'+FICHAS[sig].k+' →</button></div></div>';
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;if(push!==false)history.replaceState(null,'','#servicio-'+k);window.lbMedir&&lbMedir('ver_servicio',{servicio:k})}
+dlg.addEventListener('click',e=>{const t=e.target;if(t===dlg||t.closest('[data-cerrar]')){dlg.close()}const ir=t.closest('[data-ir]');if(ir)abrirFicha(ir.dataset.ir)});
+dlg.addEventListener('close',()=>{if(location.hash.startsWith('#servicio-'))history.replaceState(null,'',location.pathname+location.search)});
+document.querySelectorAll('.svc[data-ficha]').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('a:not(.vermas)'))return;e.preventDefault();abrirFicha(c.dataset.ficha)}));
+{const m=location.hash.match(/^#servicio-(\w+)/);if(m&&FICHAS[m[1]])addEventListener('load',()=>abrirFicha(m[1],false))}
 </script>
 <dialog id="legal" class="legal"><form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form>
 <h3>Aviso legal</h3>
