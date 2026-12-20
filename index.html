@@ -1044,45 +1044,6 @@ const SON={on:false,ac:null,cur:-1,
 {const b=document.getElementById('snd');b.addEventListener('click',()=>{SON.on=!SON.on;b.setAttribute('aria-pressed',SON.on);b.textContent='♪ Sonido: '+(SON.on?'sí':'no');
   if(SON.on&&SON.ctx()){SON.lapiz();window.lbMedir&&lbMedir('sonido_activado')}})}
 
-/* ---------- la papelera del papel cero: los papeles del caos acaban hechos una bola ---------- */
-const PAP={n:18,vistos:0};
-const BOLAS=Array.from({length:PAP.n},(_,i)=>({th:1.45+i*(5.1/PAP.n)+hash(i*7)*.12,sx:.45+hash(i*3)*.5,sy:.08+hash(i*5)*.55,r:8+hash(i*11)*5,
-  col:['#f3dc74','#fbf9f5','#f3dc74','#dfe8f0','#fbf9f5','#f6c9a8'][i%6],spin:(hash(i*13)-.5)*14}));
-function bola(x,y,r,col,rot,sd){g.save();g.translate(x,y);g.rotate(rot);g.beginPath();
-  for(let k=0;k<9;k++){const an=k/9*6.2832,rr=r*(.78+hash(sd*17+k)*.32);k?g.lineTo(Math.cos(an)*rr,Math.sin(an)*rr):g.moveTo(Math.cos(an)*rr,Math.sin(an)*rr)}g.closePath();
-  g.fillStyle=col;g.shadowColor='rgba(40,25,10,.25)';g.shadowBlur=5;g.shadowOffsetY=2;g.fill();g.shadowColor='transparent';
-  g.strokeStyle='rgba(90,75,55,.45)';g.lineWidth=1;g.stroke();g.beginPath();g.moveTo(-r*.5,-r*.1);g.lineTo(r*.1,r*.2);g.lineTo(r*.45,-r*.3);g.moveTo(-r*.2,r*.5);g.lineTo(0,r*.1);g.stroke();g.restore()}
-function drawPapelera(f){const a=cl((f-1.15)/.3,0,1)*cl((7.1-f)/.35,0,1);if(a<=0){return}
-  const bw=MOB?40:66,bh=MOB?46:76,bx=MOB?30:W-470,by=MOB?H*.6:H-bh-40;
-  g.save();g.globalAlpha=a;
-  /* bolas en el aire */
-  let dentro=0;
-  BOLAS.forEach((b,i)=>{const sc=MOB?.7:1;
-    if(i===7&&!reduce){/* la que falla: da en el borde, rebota y se queda al lado… hasta que alguien la recoge */
-      const u1=cl((f-b.th)/.32,0,1),u2=cl((f-b.th-.32)/.2,0,1),u3=cl((f-b.th-1.5)/.3,0,1);if(u1<=0)return;if(u3>=1){dentro++;return}
-      const rx=bx+bw+2,ry=by,fx=bx+bw+(MOB?18:30),fy=by+bh-b.r*sc;let x,y;
-      if(u1<1){const x0=W*b.sx,y0=H*b.sy;x=x0+(rx-x0)*u1;y=y0+(ry-y0)*u1-Math.sin(u1*Math.PI)*H*.18}
-      else if(u3<=0){x=rx+(fx-rx)*u2;y=ry+(fy-ry)*u2-Math.sin(u2*Math.PI)*bh*.6;
-        if(u2>=1&&!MOB){g.save();g.font='700 16px Kalam, cursive';g.fillStyle='#2b2a33';g.translate(fx+14,fy-16);g.rotate(-.12);g.fillText('casi…',0,0);g.restore()}}
-      else{x=fx+(bx+bw/2-fx)*u3;y=fy+(by+4-fy)*u3-Math.sin(u3*Math.PI)*bh*.9}
-      bola(x,y,sc*b.r,b.col,(u1+u2+u3)*b.spin,i);return}
-    const u=reduce?(f>b.th+.3?1:0):cl((f-b.th)/.32,0,1);if(u>=1){dentro++;return}if(u<=0)return;
-    const x0=W*b.sx,y0=H*b.sy,x1=bx+bw/2+(hash(i)-.5)*bw*.3,y1=by+6,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u-Math.sin(u*Math.PI)*H*.18;
-    bola(x,y,sc*b.r*(1-u*.25),b.col,u*b.spin,i)});
-  /* bolas que asoman por arriba */
-  for(let k=0;k<Math.min(dentro,6);k++){const b=BOLAS[k];bola(bx+bw*(.2+((k*37)%60)/100),by+4-(k%3)*4,(MOB?.6:.85)*b.r,b.col,k,k)}
-  /* la papelera, dibujada a rotulador */
-  g.lineCap='round';g.lineJoin='round';g.strokeStyle='#2b2a33';g.lineWidth=MOB?2:2.6;g.fillStyle='rgba(239,235,227,.92)';
-  g.beginPath();g.moveTo(bx-3,by+2);g.lineTo(bx+bw+3,by);g.lineTo(bx+bw-bw*.12,by+bh);g.lineTo(bx+bw*.12,by+bh+1);g.closePath();g.fill();g.stroke();
-  g.lineWidth=1.2;for(let k=1;k<5;k++){const t=k/5;g.beginPath();g.moveTo(bx+bw*t,by+6);g.lineTo(bx+bw*.12+(bw*.76)*t,by+bh-5);g.stroke()}
-  g.lineWidth=MOB?2:3;g.beginPath();g.moveTo(bx-6,by+1);g.lineTo(bx+bw+6,by-1);g.stroke();
-  if(!MOB){g.textAlign='center';g.font='700 17px Kalam, cursive';g.fillStyle='#0d5f5b';g.fillText('papel cero',bx+bw/2,by+bh+24);
-    g.font='600 11px "IBM Plex Mono", monospace';g.fillStyle='#4a4650';g.fillText(dentro+(dentro===1?' papel':' papeles')+' a la papelera',bx+bw/2,by-14);
-    if(dentro===PAP.n){g.save();g.font='700 17px Kalam, cursive';g.fillStyle='#0d5f5b';g.translate(bx-12,by-40);g.rotate(-.06);g.textAlign='right';g.fillText('y el Excel_v7_FINAL(2), también ✓',0,0);g.restore()}
-    g.textAlign='left'}
-  else{g.font='600 10px "IBM Plex Mono", monospace';g.fillStyle='#4a4650';g.fillText(String(dentro),bx+bw/2-4,by-8)}
-  if(dentro>PAP.vistos&&typeof SON!=='undefined'&&SON.on&&SON.ctx()){const t=SON.ac.currentTime;SON.ruido(t,.09,420,220,.09,1.1)}
-  PAP.vistos=dentro;g.restore()}
 function frame(now){
   const pr=progress();F=pr.f;FS=L(FS,F,reduce?1:.14);
   const f=FS,i=Math.min(NS-2,Math.floor(f)),t=f-i,w=weights(f);
@@ -1122,7 +1083,6 @@ function frame(now){
   g.globalAlpha=1;
   /* rasgado del papel con imagen real (paso 7) */
   drawTear(1,cl((f-6.55)/.45,0,1)*(f<=7?1:cl(1-(f-7)*1.6,0,1)));
-  drawPapelera(f);
   drawTrazo(); /* el rotulador va por encima de todo, también de la foto */
   /* marcador */
   if(f<1.7){meter.className='meter';mlab.textContent='Se escapa mientras miras';mval.textContent='−'+lost.toLocaleString('es-ES')+' €'}
