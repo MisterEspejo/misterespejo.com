@@ -285,7 +285,6 @@ html,body{overflow-x:clip}
 .menu+.hcta{margin-left:10px}
 .atajos{pointer-events:auto;display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px}.atajos a{font:600 14px "IBM Plex Sans",system-ui,sans-serif;color:#0d5f5b;padding:12px 0;text-decoration:underline;text-underline-offset:3px}
 .ckb{max-width:760px;padding:10px 14px;display:flex;align-items:center;gap:14px;font-size:13.5px}.ckb p{margin:0;flex:1}.ckbtn{flex:none}.ckbtn button{padding:10px 14px;min-height:44px;font-size:14px}
-body.ck-on .mcta{display:none!important}
 .cres small,.fields small{font-size:13px!important}
 .atajos a,.pie a,.directo a{display:inline-flex;align-items:center;min-height:44px;padding-top:0;padding-bottom:0}
 .directo{margin:-10px 0 24px;font-size:16px;color:#4a4650}.directo a{color:#0d5f5b;font-weight:600}
@@ -317,6 +316,7 @@ body.ck-on .mcta{display:none!important}
 .conf .ya{display:block;font:500 11px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#6b6760;margin-bottom:4px}
 .conf b{color:#0d5f5b}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="1ef771e4-18ea-47f7-b4ab-fd2af482c1be"></script>
 </head>
 <body>
 <header class="top">
@@ -521,11 +521,7 @@ body.ck-on .mcta{display:none!important}
   </div>
 </section>
 <svg class="tzfin" id="tzfin" aria-hidden="true"><path id="tzf1"/><path id="tzf2"/><circle id="tzfp" r="7"/><text id="tzft">y aquí empieza el tuyo</text></svg>
-<footer class="pie"><span>Mr. <em>Espejo</em> · Andrés Espejo · Digitalización de procesos para pymes · Córdoba y toda España</span><span>Papel cero.</span><a href="#" class="abrelegal">Aviso legal y privacidad</a><a href="#" class="abrecookies">Cookies</a><a href="https://www.linkedin.com/in/andres-espejo/" target="_blank" rel="noopener">LinkedIn</a></footer>
-<div class="ckb" id="ckb" role="dialog" aria-label="Cookies" hidden>
-  <p>Uso Google Analytics para saber cuántas visitas llegan y qué botones funcionan. Solo si lo aceptas. <a href="#" class="abrelegal">Más información</a></p>
-  <div class="ckbtn"><button type="button" data-ck="no">Rechazar</button><button type="button" data-ck="si">Aceptar</button></div>
-</div>
+<footer class="pie"><span>Mr. <em>Espejo</em> · Andrés Espejo · Digitalización de procesos para pymes · Córdoba y toda España</span><span>Papel cero.</span><a href="#" class="abrelegal">Aviso legal y privacidad</a><a href="https://www.linkedin.com/in/andres-espejo/" target="_blank" rel="noopener">LinkedIn</a></footer>
 
 <script>
 (()=>{
@@ -1401,29 +1397,13 @@ document.querySelectorAll('.svc[data-ficha]').forEach(c=>c.addEventListener('cli
 <p><b>Base legal:</b> tu consentimiento al marcar la casilla y, si me pides una propuesta, la aplicación de medidas precontractuales (art. 6.1.a y 6.1.b del RGPD).</p>
 <p><b>Cómo llegan:</b> esta web no guarda nada. Al pulsar «Quiero el plano de mi pedido», tus datos viajan por Web3Forms, un servicio que solo los reenvía a mi correo. Si ese envío falla, se abre tu programa de correo con el mensaje ya escrito y eres tú quien lo envía.</p>
 <p><b>Cuánto tiempo:</b> lo necesario para atenderte; si no llegamos a trabajar juntos, los borro en un plazo máximo de un año.</p>
-<p><b>A quién se ceden:</b> a nadie. Me ayudan, como encargados del tratamiento: Web3Forms, que reenvía el formulario a mi correo; el servicio de correo de Apple (iCloud), donde lo recibo; y GitHub Pages, que aloja la web y registra datos técnicos de la visita como la IP.</p>
+<p><b>A quién se ceden:</b> a nadie. Me ayudan, como encargados del tratamiento: Web3Forms, que reenvía el formulario a mi correo; el servicio de correo de Apple (iCloud), donde lo recibo; GitHub Pages, que aloja la web y registra datos técnicos de la visita como la IP; y Umami Software, que cuenta las visitas de forma anónima, sin cookies.</p>
 <p><b>Tus derechos:</b> puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo al correo de arriba, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
-<p><b>Cookies:</b> solo si las aceptas, uso Google Analytics (de Google Ireland Ltd.) para contar las visitas y saber qué botones se pulsan. Instala las cookies <code>_ga</code> y <code>_ga_…</code> durante un máximo de 13 meses. Google puede tratar esos datos en EE. UU., al amparo del Marco de Privacidad de Datos UE-EE. UU. Si las rechazas, no se carga nada de Google. Puedes cambiar de opinión cuando quieras en «Cookies», al pie de la página. Las tipografías se sirven desde la propia web.</p>
+<p><b>Cookies y medición:</b> esta web no usa cookies. Mido las visitas de forma anónima con Umami (servidores de Umami Software), sin cookies ni datos personales: solo cuento páginas vistas, de qué web llegas y qué botones se pulsan, en total y sin identificarte. Las tipografías se sirven desde la propia web.</p>
 </dialog>
 <script>
-/* Google Analytics 4 solo con consentimiento. GA_ID vacío = no se carga nada ni sale el aviso. */
-(()=>{const GA_ID='G-GRRVY0DTZZ';const K='me_cookies',DIAS=395;
-const ckb=document.getElementById('ckb');
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
-let on=false;
-const cargar=()=>{if(on||!GA_ID)return;on=true;gtag('js',new Date());gtag('config',GA_ID,{cookie_expires:DIAS*86400});
-  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s)};
-window.lbMedir=(ev,p)=>{if(on)gtag('event',ev,p||{})};
-const borrarGA=()=>{const dom=location.hostname.replace(/^www\./,'');document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>/^_ga/.test(n))
-  .forEach(n=>{document.cookie=n+'=;Max-Age=0;path=/';document.cookie=n+'=;Max-Age=0;path=/;domain=.'+dom})};
-const elegir=v=>{try{localStorage.setItem(K,v+'|'+Date.now())}catch(e){}ckb.hidden=true;
-  if(v==='si')cargar();else if(on){borrarGA();location.reload()}else borrarGA()};
-ckb.querySelectorAll('[data-ck]').forEach(b=>b.addEventListener('click',()=>elegir(b.dataset.ck)));
-document.querySelectorAll('.abrecookies').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(GA_ID)ckb.hidden=false;else document.getElementById('legal').showModal()}));
-let g=null;try{g=localStorage.getItem(K)}catch(e){}
-const vigente=!!g&&(Date.now()-(+g.split('|')[1]||0))<DIAS*864e5;
-if(GA_ID){if(vigente&&g.startsWith('si'))cargar();else if(!vigente)ckb.hidden=false}
-new MutationObserver(()=>document.body.classList.toggle('ck-on',!ckb.hidden)).observe(ckb,{attributes:true,attributeFilter:['hidden']});document.body.classList.toggle('ck-on',!ckb.hidden);
+/* Medición anónima con Umami (sin cookies). lbMedir envía los eventos de los botones. */
+(()=>{window.lbMedir=(ev,p)=>{try{if(window.umami&&umami.track)umami.track(ev,p||{})}catch(e){}};
 /* clics que llevan al contacto */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#diagnostico"],a[href^="mailto:"],.copiar');if(!a)return;
   lbMedir('clic_contacto',{donde:a.classList.contains('mcta')?'boton_movil':a.classList.contains('hcta')?'cabecera':a.matches('[href^="mailto:"]')?'correo':a.classList.contains('copiar')?'copiar_correo':'boton'})});
