@@ -790,7 +790,7 @@ F.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(ne
   /* Envío por Web3Forms (web3forms.com). WEB3FORMS_KEY es la clave de acceso pública de Andrés:
      está hecha para ir en la página y solo sirve para enviarle formularios a su correo.
      Vacía = se abre un correo ya rellenado, como antes. */
-  const WEB3FORMS_KEY='';
+  const WEB3FORMS_KEY='f0611280-971c-443c-95c9-9e0516814fae';
   if(d.botcheck)return; /* casilla trampa: solo la rellenan los robots */
   if(!WEB3FORMS_KEY){mail();return}
   const bt=F.querySelector('.send');bt.disabled=true;bt.textContent='Enviando…';
