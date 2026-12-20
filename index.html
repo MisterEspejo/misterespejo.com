@@ -78,7 +78,7 @@ html,body{overflow-x:clip}
 .meter,.dots{transition:opacity .4s}
 .cifras{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;margin-top:20px;max-width:30em}
 .fuente{font:500 12.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em;opacity:.7;margin-top:14px}
-.estim{font:600 11px "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.08em;color:#d6262f;border:1px dashed #d6262f;display:inline-block;padding:4px 8px;margin-top:14px}
+.estim{font:600 11px "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.08em;color:#0d5f5b;border:1px dashed #0d5f5b;display:inline-block;padding:4px 8px;margin-top:14px}
 .cifras div{border-top:1.5px solid #0d5f5b;padding-top:8px}
 .cifras b{display:block;font-weight:700;font-size:clamp(30px,3.2vw,46px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .cifras span{display:block;font-size:13.5px;color:#4a4650;margin-top:5px;line-height:1.3}
@@ -109,7 +109,7 @@ html,body{overflow-x:clip}
 .legal a{color:#0d5f5b}
 .legal .cerrar{position:absolute;right:14px;top:8px;border:0;background:none;font-size:28px;cursor:pointer;color:#1b1a1f}
 .chk{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;font-size:14px;color:#4a4650;line-height:1.4}.chk a{color:#0d5f5b}
-.err{color:#d6262f;font-size:14px;min-height:1em;margin:6px 0 0}
+.err{color:#1b1a1f;font-weight:600;font-size:14px;min-height:1em;margin:6px 0 0}
 .send{margin-top:14px}
 .pie{position:relative;z-index:3;background:#efebe3;border-top:1px solid #1b1a1f18;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;padding:22px clamp(22px,6vw,96px);font-size:14px;color:#6d6862}
 .pie em{font-style:normal}.pie a{color:#1b1a1f}
@@ -271,6 +271,13 @@ html,body{overflow-x:clip}
   .faq,.blk:last-of-type{padding-bottom:110px}
   .ckb{bottom:84px}
 }
+/* testimonio, precio y marcas de pendiente */
+.testi blockquote{margin:0;border-left:3px solid #0d5f5b;padding:4px 0 4px clamp(18px,3vw,32px);max-width:44em}
+.testi blockquote p{margin:0;font-size:clamp(20px,2.1vw,28px);line-height:1.4;letter-spacing:-.02em;color:#1b1a1f}
+.testi footer{margin-top:14px;font-weight:600;color:#0d5f5b}
+.precio{margin:28px 0 0;font-size:17px;color:#4a4650;border-top:1px solid #1b1a1f22;padding-top:16px}.precio b{color:#1b1a1f}
+.pend{background:#fff3b0;outline:2px dashed #b8860b;outline-offset:2px;padding:0 4px;color:#1b1a1f;font-weight:700}
+.aviso-pend{display:inline-block;background:#fff3b0;border:2px dashed #b8860b;color:#5a4300;font:700 12px "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.06em;padding:6px 10px;margin:0 0 18px}
 </style>
 </head>
 <body>
@@ -341,10 +348,10 @@ html,body{overflow-x:clip}
     <h2>Esto <em>no es una maqueta.</em></h2>
     <p>Funciona cada mañana en una empresa de catering de Córdoba que reparte a más de 200 puntos. Lo he montado yo, en producción real:</p>
     <div class="cifras">
-      <div><b data-n="21000" data-pre="+">—</b><span>paradas de reparto gestionadas</span></div>
-      <div><b data-n="9000" data-pre="+">—</b><span>entregas hechas, cada una en su orden</span></div>
-      <div><b data-n="4700" data-pre="+">—</b><span>albaranes firmados en la tablet, sin un papel</span></div>
-      <div><b data-n="222">—</b><span>puntos de entrega, cada mañana</span></div>
+      <div><b data-n="21000" data-pre="+">+21.000</b><span>paradas de reparto gestionadas</span></div>
+      <div><b data-n="9000" data-pre="+">+9.000</b><span>entregas hechas, cada una en su orden</span></div>
+      <div><b data-n="4700" data-pre="+">+4.700</b><span>albaranes firmados en la tablet, sin un papel</span></div>
+      <div><b data-n="222">222</b><span>puntos de entrega, cada mañana</span></div>
     </div>
     <p class="fuente">Recuento a 19-12-2026 · primeros cinco meses de uso</p>
   </div></section>
@@ -380,7 +387,15 @@ html,body{overflow-x:clip}
   </div>
 </section>
 
-<section class="blk" id="metodo" aria-labelledby="mtit">
+<section class="blk testi" id="testimonio" aria-label="Testimonio">
+  <div class="dwrap">
+    <p class="aviso-pend">PENDIENTE DE APROBACIÓN · texto propuesto, que Los Billares confirme antes de publicar</p>
+    <blockquote>
+      <p>«En Los Billares repartimos a 222 puntos. Andrés digitalizó el proceso sin comprar programas nuevos: más de 21.000 paradas y 4.700 albaranes firmados en tablet a 19-12-2026. Lo mejor es que lo entiende el equipo, no solo él.»</p>
+      <footer>— Dirección, Catering Los Billares</footer>
+    </blockquote>
+  </div>
+</section>
 
 <section class="blk" id="metodo" aria-labelledby="mtit">
   <div class="dwrap">
@@ -391,6 +406,7 @@ html,body{overflow-x:clip}
       <li><b>Lo dibujamos</b><p>Hacemos juntos el boceto: dónde se escapa el dinero, qué se construye y en qué orden. Antes de decidir nada, sabes lo que hay.</p></li>
       <li><b>Lo construyo</b><p>Y lo dejo funcionando con tu equipo, en producción real. No una maqueta: algo que se usa cada día.</p></li>
     </ol>
+    <p class="precio">Precio orientativo: proyectos <b>desde <span class="pend" title="Andrés: pon aquí la cifra">[CIFRA] €</span></b>. Tras el boceto tienes un precio cerrado, antes de decidir nada.</p>
   </div>
 </section>
 
@@ -460,7 +476,7 @@ html,body{overflow-x:clip}
     <details><summary>¿Tengo que tirar los programas que ya uso?</summary><p>No de entrada. Primero miramos lo que ya tienes y lo que funciona se queda. Solo se cambia lo que hace perder tiempo o dinero.</p></details>
     <details><summary>¿Mi empresa es demasiado pequeña para esto?</summary><p>Si llegan pedidos, se fabrica o se reparte y alguien copia datos a mano, ya hay algo que ordenar. Se empieza por la parte que más duele, a la medida de tu tamaño.</p></details>
     <details><summary>¿Mi equipo va a saber usarlo?</summary><p>Se diseña con quien lo va a usar cada día y se deja funcionando, no solo instalado. Si un conductor firma un albarán en una tablet, puede usar el resto.</p></details>
-    <details><summary>¿Cuánto cuesta?</summary><p>Depende de lo que haya que construir. Por eso primero se hace el boceto: sabrás qué se hace, en qué orden y cuánto cuesta antes de decidir nada.</p></details>
+    <details><summary>¿Cuánto cuesta?</summary><p>Los proyectos empiezan desde <span class="pend" title="Andrés: pon aquí la cifra">[CIFRA] €</span>, pero depende de lo que haya que construir. Por eso primero se hace el boceto: sabrás qué se hace, en qué orden y cuánto cuesta antes de decidir nada.</p></details>
     <a class="btn" href="#diagnostico">Quiero el plano de mi pedido</a>
   </div>
 </section>
@@ -669,8 +685,8 @@ function content(kind,w,h,k,sub){
     txt(SEC.note[1],w*.1,h*.33,hf,'#2b2a33');
     txt(SEC.note[2],w*.1,h*.45,hf,'#2b2a33');
     txt(SEC.note[3],w*.1,h*.57,hf,'#2b2a33');
-    txt('llamar para confirmar',w*.1,h*.69,hf,'#b0303a');
-    g.strokeStyle='#b0303a';g.lineWidth=Math.max(1,f*.8);g.beginPath();g.moveTo(w*.09,h*.72);g.quadraticCurveTo(w*.4,h*.76,w*.72,h*.71);g.stroke();
+    txt('llamar para confirmar',w*.1,h*.69,hf,'#2b2a33');
+    g.strokeStyle='#2b2a33';g.lineWidth=Math.max(1,f*.8);g.beginPath();g.moveTo(w*.09,h*.72);g.quadraticCurveTo(w*.4,h*.76,w*.72,h*.71);g.stroke();
     g.fillStyle='#f3d34a';g.save();g.translate(w*.72,h*.78);g.rotate(.18);g.fillRect(0,0,w*.24,h*.18);txt('¡URGENTE!',w*.02,h*.1,`700 ${(Math.max(8,f*6))*.82}px Kalam, cursive`,'#4a3b00');g.restore();
     g.restore();return;
   }
@@ -728,18 +744,9 @@ function drawSketch(st,rev,alpha){
   g.save();g.globalAlpha=alpha;g.translate(cx+st.x*u,cy+st.y*u);g.rotate(st.r);g.translate(-w/2,-h/2);
   pencil(sketchSegs(st.kind,w,h),rev,st.kind.length*13);g.restore();
 }
-function drawReflection(st,alpha,sub){
-  if(alpha<=0||st.kind==='paper')return;const {cx,cy,u}=stage();const w=st.w*u,h=st.h*u;
-  const ox=cx+st.x*u,oy=cy+st.y*u+h/2;
-  g.save();g.beginPath();g.rect(ox-w,oy+4,w*2,h*.5);g.clip();
-  g.globalAlpha=alpha*.1;g.translate(ox,oy+6);g.scale(1,-1);g.translate(0,-h/2);g.rotate(-st.r);
-  const [fill]=bodyStyle(st.kind);rr(-w/2,-h/2,w,h,8);g.fillStyle=fill;g.fill();
-  g.translate(-w/2,-h/2);content(st.kind,w,h,0,sub);g.restore();
-  g.save();const fd=g.createLinearGradient(0,oy+4,0,oy+h*.5);fd.addColorStop(0,'rgba(239,235,227,0)');fd.addColorStop(1,'rgba(239,235,227,1)');g.fillStyle=fd;g.globalAlpha=alpha;g.fillRect(ox-w,oy+4,w*2,h*.5);g.restore();
-}
 function drawBody(st,alpha,sub){
   const {cx,cy,u}=stage();const w=st.w*u,h=st.h*u;
-  if(alpha<=0)return;drawReflection(st,alpha,sub);
+  if(alpha<=0)return;
   g.save();g.globalAlpha=alpha;g.translate(cx+st.x*u,cy+st.y*u);g.rotate(st.r);
   const [fill,stroke]=bodyStyle(st.kind);
   g.shadowColor='#3a2a1a33';g.shadowBlur=22;g.shadowOffsetY=10;
@@ -768,15 +775,6 @@ function bgChaos(a,now){
     g.strokeStyle='rgba(43,42,51,.35)';g.lineWidth=.8;g.strokeRect(-5*p.s,-6*p.s,10*p.s,12*p.s);g.beginPath();g.moveTo(-3*p.s,-2*p.s);g.lineTo(3*p.s,-2*p.s);g.moveTo(-3*p.s,1*p.s);g.lineTo(2*p.s,1*p.s);g.stroke();g.restore()}
   g.font='600 16px Kalam, cursive';g.fillStyle='rgba(43,42,51,.55)';
   for(const p of P)if(p.lab>=0)notaFondo(p,a*fz(p));
-  g.restore();
-}
-function bgMirror(a,scale){
-  if(a<=0)return;const {cx,cy,u}=stage();const rx=u*.36*scale,ry=u*.5*scale;
-  g.save();g.globalAlpha=a;
-  const gr=g.createRadialGradient(cx,cy,0,cx,cy,ry);gr.addColorStop(0,'#1a1820');gr.addColorStop(1,'#0c0b0f');
-  g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,6.2832);g.fillStyle=gr;g.fill();
-  g.shadowColor=PINK;g.shadowBlur=30;g.strokeStyle=PINK;g.lineWidth=2;g.stroke();g.shadowBlur=0;
-  g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=1;g.beginPath();g.ellipse(cx,cy,rx+8,ry+8,0,0,6.2832);g.stroke();
   g.restore();
 }
 function bgLanes(a,now){
