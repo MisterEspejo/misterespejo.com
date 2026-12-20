@@ -1107,7 +1107,7 @@ SVC.forEach((c,i)=>{const sv=document.createElementNS(NS_,'svg');sv.setAttribute
   c.append(sv);c._sv=sv;c._geo=null;c._modo=MODOS[i%MODOS.length];c._big=c.classList.contains('fin')?1.15:1});
 const poly=a=>a.length?'M'+a.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z':'';
 const refl=(X,A,B)=>{const dx=B[0]-A[0],dy=B[1]-A[1],L=dx*dx+dy*dy||1,t=((X[0]-A[0])*dx+(X[1]-A[1])*dy)/L,px=A[0]+dx*t,py=A[1]+dy*t;return[2*px-X[0],2*py-X[1]]};
-function jag(x0,y0,x1,y1,n,amp,seed){const r=[],dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+function jagT(x0,y0,x1,y1,n,amp,seed){const r=[],dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
   for(let q=0;q<=n;q++){const t=q/n,j=(q===0||q===n)?0:(hz(seed+q*1.9)-.5)*amp+(q%2?amp*.3:-amp*.3);r.push([x0+dx*t+nx*j,y0+dy*t+ny*j,t])}return r}
 function corta(P,f){const r=[];for(let k=0;k<P.length;k++){const a=P[k],b=P[(k+1)%P.length],fa=f(a),fb=f(b);
   if(fa>=0)r.push(a);if((fa>=0)!==(fb>=0)){const u=fa/(fa-fb);r.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u])}}return r}
@@ -1116,13 +1116,13 @@ function geoTarjeta(c,i){const w=c.offsetWidth+8,h=c.offsetHeight+8;if(c._geo&&c
   const G={w,h,R:[[0,0],[w,0],[w,h],[0,h]]},m=c._modo;
   if(m==='platano'){const C=[w*(.42+hz(i*3.1)*.16),h*(.42+hz(i*4.7)*.16)];
     const P=[[0,0],[w*(.4+hz(i*2.3)*.25),0],[w,0],[w,h],[0,h]];
-    G.C=C;G.P=P;G.E=P.map((pt,k)=>jag(C[0],C[1],pt[0],pt[1],9,Math.min(14,Math.hypot(pt[0]-C[0],pt[1]-C[1])*.06),i*31+k*7))}
-  else if(m==='mitadesH'){const y=h*(.45+hz(i)*.1),d=h*.08*(hz(i*2)-.5);G.L=jag(0,y-d,w,y+d,16,9,i*13)}
-  else if(m==='mitadesV'){const x=w*(.45+hz(i)*.1),d=w*.1*(hz(i*2)-.5);G.L=jag(x-d,0,x+d,h,14,10,i*17)}
+    G.C=C;G.P=P;G.E=P.map((pt,k)=>jagT(C[0],C[1],pt[0],pt[1],9,Math.min(14,Math.hypot(pt[0]-C[0],pt[1]-C[1])*.06),i*31+k*7))}
+  else if(m==='mitadesH'){const y=h*(.45+hz(i)*.1),d=h*.08*(hz(i*2)-.5);G.L=jagT(0,y-d,w,y+d,16,9,i*13)}
+  else if(m==='mitadesV'){const x=w*(.45+hz(i)*.1),d=w*.1*(hz(i*2)-.5);G.L=jagT(x-d,0,x+d,h,14,10,i*17)}
   else if(m==='trozos'){const cols=3,rows=2,V=[];for(let r=0;r<=rows;r++){V.push([]);for(let q=0;q<=cols;q++){
       const jx=(q>0&&q<cols)?(hz(i*7+r*5+q)-.5)*w*.12:0,jy=(r>0&&r<rows)?(hz(i*9+r*3+q*7)-.5)*h*.16:0;V[r].push([w*q/cols+jx,h*r/rows+jy])}}
     G.T=[];for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const a=V[r][q],b=V[r][q+1],cc=V[r+1][q+1],d=V[r+1][q];
-      const pts=[...jag(a[0],a[1],b[0],b[1],5,r?6:0,i+r*11+q),...jag(b[0],b[1],cc[0],cc[1],5,q<cols-1?6:0,i+q*13+r).slice(1),...jag(cc[0],cc[1],d[0],d[1],5,r<rows-1?6:0,i+(r+1)*11+q).slice(1),...jag(d[0],d[1],a[0],a[1],5,q?6:0,i+(q-1)*13+r+50).slice(1)];
+      const pts=[...jagT(a[0],a[1],b[0],b[1],5,r?6:0,i+r*11+q),...jagT(b[0],b[1],cc[0],cc[1],5,q<cols-1?6:0,i+q*13+r).slice(1),...jagT(cc[0],cc[1],d[0],d[1],5,r<rows-1?6:0,i+(r+1)*11+q).slice(1),...jagT(d[0],d[1],a[0],a[1],5,q?6:0,i+(q-1)*13+r+50).slice(1)];
       G.T.push({pts,cx:(a[0]+cc[0])/2,cy:(a[1]+cc[1])/2,ord:hz(i*3+r*7+q*5)})}
     G.T.sort((a,b)=>a.ord-b.ord)}
   return c._geo=G}
