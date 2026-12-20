@@ -247,6 +247,31 @@ html,body{overflow-x:clip}
 .sello small{display:block;font:600 11px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;color:#4a4650;text-transform:uppercase}
 .sello b{position:absolute;right:-14px;top:12px;transform:rotate(-12deg);font:700 15px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;color:#0d5f5b;border:2.5px solid #0d5f5b;border-radius:6px;padding:4px 9px;background:#fffdf8e6;animation:sellar .45s cubic-bezier(.2,1.6,.4,1) both .15s}
 @keyframes sellar{from{transform:rotate(-12deg) scale(2.2);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+
+/* ---------- móvil cuidado ---------- */
+@media (max-width:820px){
+  header.top{padding:12px 14px;background:linear-gradient(#efebe3 55%,#efebe300);pointer-events:none}
+  .logo{white-space:nowrap;font-size:18px}
+  .hcta{display:none}
+  .snd{margin-left:auto}
+  .dots{display:none}
+  #s0{padding-bottom:88px}
+  #s0 .box{background:linear-gradient(#efebe300,#efebe3 34px);padding-top:44px}
+  #s0 .k{letter-spacing:.12em}
+  #s0 h1{font-size:clamp(31px,8.6vw,38px);line-height:1.06}
+  #s0 .secs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-22px;padding-right:22px;-webkit-mask:linear-gradient(90deg,#000 85%,transparent)}
+  #s0 .secs::-webkit-scrollbar{display:none}
+  #s0 .secs button{flex:none;padding:8px 13px;font-size:13.5px}
+  .step .box h2{font-size:clamp(28px,8vw,34px);line-height:1.08}
+  .step .box p{font-size:15.5px;line-height:1.5}
+  .cifras{gap:14px 18px}.cifras b{font-size:27px}.cifras span{font-size:12.5px}
+  .fuente{font-size:12px!important;line-height:1.4;margin-top:10px}
+  .svc{width:84vw;min-height:0}
+  .hzintro{width:84vw}
+  .blk{padding-top:9vh}
+  .faq,.blk:last-of-type{padding-bottom:110px}
+  .ckb{bottom:84px}
+}
 </style>
 </head>
 <body>
@@ -771,7 +796,7 @@ function bgRoute(a,prog){
   g.strokeStyle=PINK;g.lineWidth=1.6;g.beginPath();const n=40;for(let i=0;i<=n;i++){const t=prog*i/n,q=routeAt(t);const x=cx+q[0]*u,y=cy+q[1]*u;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
   ROUTE.forEach((p,i)=>{const x=cx+p[0]*u,y=cy+p[1]*u;const done=prog*(ROUTE.length-1)>=i-.02;
     g.beginPath();g.arc(x,y,7,0,6.2832);g.fillStyle='#fff';g.fill();g.strokeStyle=done?PINK:PEN;g.lineWidth=done?2:1.2;g.stroke();
-    txt(i===0?SEC.start:'Parada '+i,x,y-14,'600 11px "IBM Plex Sans", sans-serif',done?'#1b1a1f':'#8a857e','center')});
+    txt(i===0?SEC.start:(MOB?'P'+i:'Parada '+i),Math.min(Math.max(x,MOB?22:0),W-(MOB?22:0)),y-14,'600 11px "IBM Plex Sans", sans-serif',done?'#1b1a1f':'#8a857e','center')});
   if(!MOB){let tot=0;g.font=tfont(10,700);g.textAlign='center';g.fillStyle='rgba(43,42,51,.62)';
     for(let i=1;i<ROUTE.length;i++){const a0=ROUTE[i-1],a1=ROUTE[i],km=Math.hypot(a1[0]-a0[0],a1[1]-a0[1])*14;tot+=km;g.fillText(fmt(km,1)+' km',cx+(a0[0]+a1[0])/2*u,cy+(a0[1]+a1[1])/2*u+18)}
     const sx=cx-u*.46,sy=cy+u*.42,seg=u/14*5;g.strokeStyle='rgba(43,42,51,.75)';g.fillStyle='rgba(43,42,51,.8)';g.lineWidth=1;
@@ -893,13 +918,13 @@ function drawTrazo(){
   const endY=-top+innerHeight*.62;const i=idxAt(endY);if(i<1)return;
   const i0=Math.max(0,idxAt(-top-innerHeight*.4));
   g.save();g.lineCap='round';g.lineJoin='round';
-  for(const [lw,col,dx,dy] of [[17,'rgba('+ACC_RGB+',.7)',0,0],[3,'rgba('+ACC_DK+',.35)',3,3],[2,'rgba(255,255,255,.25)',-3,-4]]){
+  for(const [lw,col,dx,dy] of (MOB?[[8,'rgba('+ACC_RGB+',.5)',0,0],[2,'rgba('+ACC_DK+',.3)',2,2]]:[[17,'rgba('+ACC_RGB+',.7)',0,0],[3,'rgba('+ACC_DK+',.35)',3,3],[2,'rgba(255,255,255,.25)',-3,-4]])){
     g.beginPath();for(let k=i0;k<=i;k++){const q=TZ.pts[k];k===i0?g.moveTo(q[0]+dx,q[1]+top+dy):g.lineTo(q[0]+dx,q[1]+top+dy)}
     g.lineWidth=lw;g.strokeStyle=col;g.stroke()}
-  const q=TZ.pts[i];if(q[0]>-20&&q[0]<W+20){g.beginPath();g.arc(q[0],q[1]+top,10,0,6.2832);g.fillStyle=PINK;g.fill()}
+  const q=TZ.pts[i];if(q[0]>-20&&q[0]<W+20){g.beginPath();g.arc(q[0],q[1]+top,MOB?6:10,0,6.2832);g.fillStyle=PINK;g.fill()}
   /* notas manuscritas: aparecen cuando el trazo llega */
   for(const n of NOTAS){const ny=n[1]*TZ.vh;const k=cl((endY-ny)/(TZ.vh*.12),0,1);if(k<=0)continue;const y=ny+top;if(y<-60||y>H+60)continue;
-    g.save();g.translate(n[0]*W,y);g.rotate(n[3]);g.globalAlpha=k;g.font='700 25px Kalam, cursive';g.fillStyle='#1b1a1f';
+    g.save();g.translate(n[0]*W,y);g.rotate(n[3]);g.globalAlpha=k;g.font=(MOB?'700 18px':'700 25px')+' Kalam, cursive';g.fillStyle='#1b1a1f';
     const t=n[2].slice(0,Math.ceil(n[2].length*k));g.fillText(t,0,0);g.restore()}
   g.restore();
 }
