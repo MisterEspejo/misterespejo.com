@@ -1,303 +1,699 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mr. Espejo</title>
-<meta name="description" content="Mr. Espejo: Andrés Espejo digitaliza empresas que aún funcionan con papel, Excel y programas que no se hablan entre sí: apps a medida, ERP, automatización e IA, con un caso real en una cocina de catering.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Mr. Espejo · Digitalización de procesos para empresas que crecen</title>
+<meta name="description" content="Andrés Espejo (Mr. Espejo) digitaliza los procesos de empresas medianas que crecen: pedidos, producción, etiquetas, reparto y facturación en un solo sitio. Papel cero.">
+<meta property="og:title" content="Mr. Espejo · Del caos al orden">
+<meta property="og:description" content="Digitalización de procesos para empresas que crecen. Sigue un pedido de principio a fin.">
+<meta property="og:image" content="https://misterespejo.com/img/real-1.jpg">
+<meta property="og:url" content="https://misterespejo.com/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://misterespejo.com/">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0a0a0a,#f2f2f2);--mut:light-dark(#5f5f5f,#a0a0a0);--rule:light-dark(#0a0a0a,#f2f2f2);--pink:#ff2e88;--card:light-dark(#f5f5f5,#161616)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+*{box-sizing:border-box}
+html,body{margin:0;background:#efebe3;color:#1b1a1f;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.band{padding-block:clamp(48px,7vw,110px);padding-inline:max(5vw,16px)}
-.in{max-width:1240px;margin-inline:auto}
-h1,h2,.serif,.steps .n,nav .logo{font-optical-sizing:none;font-variation-settings:"opsz" 18}
-.one b,.pains b,.chain b,.lead,h3{font-optical-sizing:none;font-variation-settings:"opsz" 11}
-.brand,.mono{font-optical-sizing:none;font-variation-settings:"opsz" 30}
-h1,h2,h3,.serif{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-weight:500;line-height:1.05;margin:0}
-h1 em,h2 em{font-style:italic}
-h2{font-size:clamp(38px,5.4vw,76px);letter-spacing:-.02em}
-h3{font-size:clamp(24px,2.2vw,30px);margin-bottom:8px}
-p{margin:0 0 16px;max-width:62ch}
-.k{font-size:14px;color:var(--mut);margin-bottom:20px}
-.dark{background:#0a0a0a;color:#fff}
-.dark .k,.dark .mut{color:#a8a8a8}
-
-nav{position:sticky;top:0;z-index:5;background:#0a0a0a;color:#fff;border-bottom:1px solid #ffffff22}
-nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px max(5vw,16px);max-width:none}
-nav .logo{font-family:"Bodoni Moda",Didot,serif;font-size:22px;text-decoration:none;white-space:nowrap}
-nav .logo em{font-style:italic}
-nav .links{display:flex;overflow-x:auto;align-items:center;scrollbar-width:none}
-nav .links::-webkit-scrollbar{display:none}
-nav .links a{flex:none;text-decoration:none;font-size:14px;padding:12px 11px}
-nav .links a:hover,nav .links a:focus-visible{color:var(--pink);outline:none}
-nav .links a.cta{color:var(--pink)}
-
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid currentColor;text-decoration:none;font-weight:500;font-size:15px;transition:background .2s,color .2s}
-.btn.p{background:var(--pink);border-color:var(--pink);color:#fff}
-.btn:hover,.btn:focus-visible{background:#fff;color:#0a0a0a;border-color:#fff;outline:none}
-@media(prefers-reduced-motion:reduce){.btn{transition:none}}
-
-.hero{padding-top:clamp(36px,5vw,80px)}
-.brand{font-family:"Bodoni Moda",Didot,serif;font-size:clamp(76px,18vw,260px);letter-spacing:-.035em;line-height:.86;white-space:nowrap;margin:0}
-.brand em{font-style:italic}
-.brand-line{height:1px;background:#fff;opacity:.5;margin:clamp(6px,1vw,12px) 0}
-.brand.reflect{transform:scaleY(-1);opacity:.28;-webkit-mask-image:linear-gradient(to top,#000,transparent 60%);mask-image:linear-gradient(to top,#000,transparent 60%);user-select:none;margin-bottom:clamp(-60px,-4vw,-20px)}
-.claim{font-size:14px;color:#a8a8a8;margin:0 0 clamp(28px,4vw,56px)}
-.claim b{color:#fff;font-weight:500}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
-.hero h1{font-size:clamp(38px,5vw,70px);letter-spacing:-.025em}
-.hero .sub{font-size:clamp(17px,1.6vw,19px);color:#cfcfcf;margin:24px 0 30px;max-width:44ch}
-.hero .btns{display:flex;flex-wrap:wrap;gap:12px}
-@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
-
-/* esquema antes / después */
-.map{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:center;gap:10px}
-.mess{position:relative;display:flex;flex-direction:column;gap:10px}
-.mess span{display:block;padding:12px 14px;border:1px dashed #ffffff66;color:#bdbdbd;font-size:14.5px;background:#141414}
-.mess span:nth-child(1){transform:rotate(-3deg)}
-.mess span:nth-child(2){transform:rotate(2deg) translateX(10px)}
-.mess span:nth-child(3){transform:rotate(-1.5deg) translateX(-4px)}
-.mess span:nth-child(4){transform:rotate(3deg) translateX(8px)}
-.mess span:nth-child(5){transform:rotate(-2deg)}
-.arrow{height:2px;background:var(--pink);position:relative}
-.arrow::after{content:"";position:absolute;right:-2px;top:-6px;border:7px solid transparent;border-left:10px solid var(--pink)}
-.one{border:1px solid #fff;background:#fff;color:#0a0a0a}
-.one b{display:block;font-family:"Bodoni Moda",Didot,serif;font-weight:500;font-style:italic;font-size:22px;padding:12px 14px;border-bottom:1px solid #0a0a0a}
-.one span{display:block;padding:9px 14px;font-size:14.5px;border-bottom:1px solid #e3e3e3}
-.one span:last-child{border:0}
-.one span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin-right:9px;vertical-align:1px}
-.cap{font-size:13px;color:#8a8a8a;margin-top:14px}
-
-.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid var(--rule);margin-top:36px}
-.pains div{padding:22px 22px 24px 0;border-bottom:1px solid var(--rule)}
-.pains b{display:block;font-family:"Bodoni Moda",Didot,serif;font-weight:500;font-style:italic;font-size:24px;line-height:1.15;margin-bottom:6px}
-.pains span{color:var(--mut);font-size:15.5px}
-
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;margin-top:40px;background:var(--rule);border:1px solid var(--rule)}
-.svc div{background:var(--bg);padding:26px 24px 28px}
-.svc ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:15.5px}
-.svc li{margin-bottom:4px}
-.svc div:hover h3{color:var(--pink)}
-
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,90px)}
-@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
-.lead{font-family:"Bodoni Moda",Didot,serif;font-size:clamp(22px,2.2vw,28px);line-height:1.3;max-width:30ch}
-.chain{list-style:none;margin:0;padding:0;border-top:1px solid #ffffff55}
-.chain li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid #ffffff55}
-.chain b{font-family:"Bodoni Moda",Didot,serif;font-style:italic;font-weight:500;font-size:24px;line-height:1.1}
-.chain p{margin:0;color:#cfcfcf}
-.chain em{font-style:normal;font-size:13px;padding:3px 10px;border:1px solid #ffffff66;color:#cfcfcf;white-space:nowrap}
-.chain em.on{background:var(--pink);border-color:var(--pink);color:#fff}
-@media(max-width:560px){.chain li{grid-template-columns:minmax(0,1fr);gap:6px}.chain em{justify-self:start}}
-
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;margin-top:40px}
-.steps div{border-top:2px solid var(--rule);padding-top:16px}
-.steps .n{font-family:"Bodoni Moda",Didot,serif;font-style:italic;font-size:44px;line-height:1;color:var(--pink);display:block;margin-bottom:10px}
-.steps p{color:var(--mut);margin:0}
-
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.tools span{padding:10px 16px;border:1px solid var(--rule);font-size:15px}
-
-
-.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px;margin-top:40px;background:var(--rule);border:1px solid var(--rule)}
-.certs div{background:var(--bg);padding:24px 22px 26px;display:flex;flex-direction:column;gap:6px}
-.certs small{color:var(--pink);font-weight:600;font-size:13px}
-.certs h3{font-size:clamp(22px,2vw,27px)}
-.certs p{margin:0;color:var(--mut);font-size:15px}
-.certs a{margin-top:auto;font-size:14px;padding-top:10px}
-.certs .top{grid-column:1/-1;background:#0a0a0a;color:#fff}
-.certs .top p{color:#cfcfcf;max-width:70ch}
-.certs .top h3{font-size:clamp(28px,3vw,40px)}
-.certs .top ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.certs .top li{border:1px solid #ffffff55;padding:6px 12px;font-size:14px}
-.about .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,90px)}
-@media(max-width:860px){.about .in{grid-template-columns:minmax(0,1fr)}}
-.mono{font-family:"Bodoni Moda",Didot,serif;font-size:clamp(72px,12vw,170px);line-height:.85;letter-spacing:-.04em}
-.mono em{font-style:italic}
-.mirror{transform:scaleY(-1);opacity:.18;-webkit-mask-image:linear-gradient(to top,#000,transparent 65%);mask-image:linear-gradient(to top,#000,transparent 65%);user-select:none}
-
-.contact{text-align:center}
-.contact h2{font-size:clamp(52px,9vw,128px);font-style:italic}
-.contact p{margin:18px auto 30px;color:#bdbdbd}
-footer{background:#0a0a0a;color:#8a8a8a;font-size:13px;padding:20px max(5vw,16px);border-top:1px solid #ffffff22}
-footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+header.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 28px;pointer-events:none}
+.hcta{pointer-events:auto;margin-left:auto;font:600 14px Inter,system-ui,sans-serif;color:#e0156f;text-decoration:none;border:1.5px solid #e0156f;border-radius:999px;padding:9px 16px;background:#efebe3cc;backdrop-filter:blur(4px)}
+.hcta:hover{background:#e0156f0d}
+.logo{font-family:"Bodoni Moda",serif;font-size:22px;letter-spacing:-.01em;pointer-events:auto;text-decoration:none}
+.logo em{font-style:italic}
+.meter{text-align:right}
+.meter small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#6d6862}
+.meter b{display:block;font-size:clamp(22px,2.4vw,34px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#d6262f;transition:color .5s}
+.meter i{font-size:10.5px;color:#8a857e;font-style:normal}
+.meter.ok b{color:#1b1a1f}
+.meter.win b{color:#14864a}
+.story{position:relative}
+.stage{position:sticky;top:0;height:100svh;margin-bottom:-100svh;z-index:0}
+canvas{display:block;width:100%;height:100%}
+.step{position:relative;z-index:2;min-height:100svh;display:flex;align-items:center;padding:0 clamp(22px,6vw,96px);pointer-events:none}
+.box{max-width:470px;opacity:.12;transform:translateY(18px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.step.on .box{opacity:1;transform:none}
+.k{font-family:Caveat,cursive;font-size:24px;color:#e0156f;margin:0 0 6px;font-weight:700;transform:rotate(-2deg);transform-origin:left}
+h1,h2{font-weight:700;letter-spacing:-.045em;line-height:1.02;margin:0 0 16px}
+h1{font-size:clamp(36px,4.3vw,66px)}
+h2{font-size:clamp(32px,4.2vw,62px)}
+h1 em,h2 em{font-style:normal;color:#1b1a1f;background:linear-gradient(#e0156f,#e0156f) 0 92%/100% 2px no-repeat;padding-bottom:.04em}
+.box p{font-size:clamp(15px,1.25vw,18.5px);line-height:1.55;color:#4a4650;margin:0}
+.wink{margin-top:12px!important;font-family:Caveat,cursive;font-size:22px!important;color:#e0156f!important;transform:rotate(-1.5deg)}
+.btn{pointer-events:auto;display:inline-block;margin:26px 12px 0 0;background:transparent;color:#e0156f;border:1.5px solid #e0156f;text-decoration:none;font-weight:600;font-size:15px;padding:14px 24px;border-radius:999px}
+.btn.g{background:transparent;border:1.5px solid #1b1a1f;color:#1b1a1f}
+.btn:hover{background:#e0156f0d}
+.secs{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;max-width:640px;pointer-events:auto}
+.secs button{font:600 13px Inter,system-ui,sans-serif;padding:7px 13px;border-radius:999px;border:1px solid #1b1a1f40;background:transparent;color:#1b1a1f;cursor:pointer;transition:border-color .2s,color .2s}
+.secs button[aria-pressed=true]{border:1.5px solid #e0156f;color:#e0156f}
+.secs button:hover{border-color:#1b1a1f}
+.trazo{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1;overflow:visible}
+html,body{overflow-x:clip}
+.trazo path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#tz1{stroke:#e0156f;stroke-width:10;opacity:.7}
+#tz2{stroke:#a80c50;stroke-width:2.2;opacity:.4;transform:translate(2px,2px)}
+#tzn{fill:#e0156f}
+.meter,.dots{transition:opacity .4s}
+.cifras{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;margin-top:20px;max-width:30em}
+.fuente{font:500 12px Inter,system-ui,sans-serif;letter-spacing:.04em;opacity:.7;margin-top:14px}
+.estim{font:600 11px Inter,system-ui,sans-serif;letter-spacing:.08em;color:#d6262f;border:1px dashed #d6262f;display:inline-block;padding:4px 8px;margin-top:14px}
+.cifras div{border-top:1.5px solid #e0156f;padding-top:8px}
+.cifras b{display:block;font-weight:800;font-size:clamp(30px,3.2vw,46px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.cifras span{display:block;font-size:13.5px;color:#4a4650;margin-top:5px;line-height:1.3}
+.diag{position:relative;z-index:3;background:#efebe3;padding:14vh clamp(22px,6vw,96px) 10vh}
+.dwrap{max-width:760px;margin:0 auto}
+.dlead{font-size:clamp(15px,1.25vw,18.5px);line-height:1.55;color:#4a4650;margin:0 0 26px;max-width:34em}
+.dcard{background:#fff;border:1px solid #1b1a1f22;border-radius:14px;padding:clamp(20px,3vw,36px);box-shadow:0 14px 40px -24px #3a2a1a66;position:relative}
+.dprog{height:2px;background:#1b1a1f12;margin:-4px 0 24px;border-radius:2px;overflow:hidden}.dprog i{display:block;height:100%;width:0;background:#e0156f;transition:width .4s}
+.dq{border:0;margin:0;padding:0;display:none}.dq.on{display:block;animation:dIn .4s ease}
+@keyframes dIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dq legend{font-weight:700;font-size:clamp(20px,2vw,28px);letter-spacing:-.03em;margin-bottom:18px;padding:0}
+.dq legend small{display:block;font-weight:500;font-size:13px;color:#7a7682;letter-spacing:0;margin-top:4px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{font:500 15px Inter,system-ui,sans-serif;padding:11px 16px;border-radius:10px;border:1px solid #1b1a1f30;background:#fff;color:#1b1a1f;cursor:pointer;transition:border-color .2s,color .2s}
+.opts button:hover{border-color:#1b1a1f}.opts button[aria-pressed=true]{border:1.5px solid #e0156f;color:#e0156f}
+.next{margin-top:20px;font:600 15px Inter,system-ui,sans-serif;padding:11px 20px;border-radius:999px;border:1.5px solid #1b1a1f;background:transparent;cursor:pointer}
+.back{position:absolute;left:clamp(20px,3vw,36px);bottom:-44px;border:0;background:none;font:500 14px Inter,system-ui,sans-serif;color:#6d6862;cursor:pointer}
+.rtext{font-size:18px;line-height:1.55;color:#1b1a1f;margin:0 0 14px;border-left:2px solid #e0156f;padding-left:14px}
+.rnote{color:#4a4650;margin:18px 0 14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields label{display:flex;flex-direction:column;gap:6px;font:600 13px Inter,system-ui,sans-serif;color:#3a3842}
+.fields input{font:400 16px Inter,system-ui,sans-serif;padding:11px 12px;border:1px solid #1b1a1f30;border-radius:8px;background:#fff}
+.fields input:focus{outline:none;border-color:#e0156f}
+.legal{max-width:620px;width:calc(100% - 32px);max-height:85vh;overflow:auto;border:1px solid #1b1a1f;border-radius:6px;padding:28px 30px;background:#efebe3;color:#1b1a1f;font:400 15px/1.55 Inter,system-ui,sans-serif}
+.legal::backdrop{background:rgba(20,18,24,.55)}
+.legal h3{font:700 18px Inter,system-ui,sans-serif;margin:16px 0 6px}
+.legal p{margin:0 0 9px}
+.legal a{color:#e0156f}
+.legal .cerrar{position:absolute;right:14px;top:8px;border:0;background:none;font-size:28px;cursor:pointer;color:#1b1a1f}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;font-size:14px;color:#4a4650;line-height:1.4}.chk a{color:#e0156f}
+.err{color:#d6262f;font-size:14px;min-height:1em;margin:6px 0 0}
+.send{margin-top:14px}
+.pie{position:relative;z-index:3;background:#efebe3;border-top:1px solid #1b1a1f18;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;padding:22px clamp(22px,6vw,96px);font-size:14px;color:#6d6862}
+.pie em{font-family:"Bodoni Moda",serif}.pie a{color:#1b1a1f}
+@media (max-width:820px){.fields{grid-template-columns:1fr}.hcta{padding:7px 12px;font-size:13px}.meter{display:none}}
+.hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6d6862;transition:opacity .4s;pointer-events:none}
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:10px}
+.dots a{width:8px;height:8px;border-radius:50%;background:#1b1a1f30;display:block;transition:background .3s,transform .3s}
+.dots a.on{background:#e0156f;transform:scale(1.4)}
+@media (max-width:820px){
+  .step{align-items:flex-end;padding-bottom:9vh}
+  .box{max-width:none;width:100%;background:linear-gradient(transparent,#efebe3 22%);padding-top:40px}
+  .dots{right:10px}
+  .meter b{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){.box{transition:none}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Espejo","alternateName":"Mr. Espejo","url":"https://misterespejo.com","email":"mailto:andres.espejo@me.com","jobTitle":"Consultor de digitalización de empresas","address":{"@type":"PostalAddress","addressLocality":"Córdoba","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/andres-espejo/","https://www.instagram.com/misterespejo/"]}</script>
 </head>
 <body>
-
-<nav aria-label="Secciones">
-  <div class="in">
-    <a class="logo" href="#top">Mr. <em>Espejo</em></a>
-    <div class="links">
-      <a href="#servicios">Servicios</a>
-      <a href="#caso">Caso real</a>
-      <a href="#metodo">Método</a>
-      <a href="#formacion">Formación</a>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a class="cta" href="#contacto">Contacto</a>
-    </div>
-  </div>
-</nav>
-
-<header id="top" class="hero dark band">
-  <div style="max-width:1240px;margin-inline:auto">
-    <p class="brand" role="img" aria-label="Mr. Espejo">Mr. <em>Espejo</em></p>
-    <div class="brand-line" aria-hidden="true"></div>
-    <p class="brand reflect" aria-hidden="true">Mr. <em>Espejo</em></p>
-    <p class="claim"><b>Andrés Espejo</b> · digitalización de empresas · Córdoba</p>
-  </div>
-  <div class="in">
-    <div>
-      <h1>Tu empresa, <em>en un solo sistema.</em></h1>
-      <p class="sub">Digitalizo empresas que todavía funcionan con papel, hojas de Excel, WhatsApp y programas que no se hablan entre sí. Lo he hecho en una cocina que sirve cada día a cientos de centros, y puedo hacerlo en la tuya.</p>
-      <div class="btns">
-        <a class="btn p" href="#contacto">Cuéntame tu caso</a>
-        <a class="btn" href="#caso">Ver el caso real</a>
-      </div>
-    </div>
-    <div>
-      <div class="map" role="img" aria-label="Esquema: papel, Excel, WhatsApp, correos y un programa antiguo pasan a un solo sistema con pedidos, producción, almacén, reparto y facturas">
-        <div class="mess">
-          <span>Pedidos en papel</span>
-          <span>Diez Excel distintos</span>
-          <span>Avisos por WhatsApp</span>
-          <span>Correos reenviados</span>
-          <span>Un programa que nadie entiende</span>
-        </div>
-        <div class="arrow"></div>
-        <div class="one">
-          <b>Un solo sistema</b>
-          <span>Pedidos</span>
-          <span>Producción</span>
-          <span>Almacén y compras</span>
-          <span>Reparto</span>
-          <span>Albaranes y facturas</span>
-        </div>
-      </div>
-      <p class="cap">Del caos de cada día a un sitio donde está todo.</p>
-    </div>
-  </div>
+<header class="top">
+  <a class="logo" href="#s0">Mr. <em>Espejo</em></a>
+  <a class="hcta" href="#diagnostico">Cuéntame tu caso</a>
+  <div class="meter" id="meter"><small id="mlab">Se escapa mientras miras</small><b id="mval">0 €</b><i>importes de ejemplo</i></div>
 </header>
+<nav class="dots" id="dots" aria-label="Pasos"></nav>
+<div class="hint" id="hint">Desliza y sigue el pedido ↓</div>
 
-<section class="band">
-  <div class="in">
-    <p class="k">¿Te suena?</p>
-    <h2>Lo que frena a <em>una empresa que crece</em></h2>
-    <div class="pains">
-      <div><b>Se teclea lo mismo dos veces</b><span>El pedido entra por un lado, se copia en otro y alguien lo vuelve a pasar para facturar.</span></div>
-      <div><b>Todo depende de una persona</b><span>Si falta quien sabe cómo va «lo suyo», el día se complica.</span></div>
-      <div><b>Los errores salen al final</b><span>Un albarán mal, un cliente sin servir o una factura que no cuadra se ven cuando ya no hay arreglo.</span></div>
-      <div><b>No sabes cómo vas hasta fin de mes</b><span>Los datos existen, pero repartidos en sitios que no se cruzan.</span></div>
+<main class="story" id="story">
+  <div class="stage"><canvas id="cv" aria-hidden="true"></canvas></div>
+  <svg class="trazo" id="trazo" aria-hidden="true" style="display:none"><path id="tz1"/><path id="tz2"/><circle id="tzn" r="8"/></svg>
+
+  <section class="step" id="s0"><div class="box">
+    <p class="k">Andrés Espejo · Digitalización de procesos · Córdoba</p>
+    <h1>Lo que tu empresa necesita <em>todavía no existe.</em></h1>
+    <p>Lo dibujo, lo construyo y lo dejo funcionando. Elige tu sector y sigue un pedido, uno solo, de principio a fin.</p>
+    <div class="secs" id="secs" role="radiogroup" aria-label="Tu sector">
+      <button data-s="mantecados" aria-pressed="true">Obrador</button><button data-s="alfareria">Alfarería</button><button data-s="forja">Forja</button><button data-s="aceite">Almazara</button><button data-s="bodega">Bodega</button><button data-s="queseria">Quesería</button><button data-s="embutidos">Embutidos</button><button data-s="conservas">Conservas</button><button data-s="muebles">Muebles</button><button data-s="joyeria">Joyería</button><button data-s="textil">Textil</button><button data-s="imprenta">Imprenta</button><button data-s="marmol">Marmolería</button><button data-s="distribucion">Distribución</button>
+    </div>
+  </div></section>
+
+  <section class="step" id="s1"><div class="box">
+    <p class="k">Hoy</p>
+    <h2>Llega <em>un pedido.</em></h2>
+    <p>Por WhatsApp, en un papel o en un correo que nadie ha abierto. Alguien lo copia en un Excel. Otro, en otro. Y el dinero se escapa por cada hueco.</p>
+    <p class="wink">Excel_v7_FINAL(2).xlsx, presente.</p>
+  </div></section>
+
+  <section class="step" id="s2"><div class="box">
+    <p class="k">Apps a medida · IA que lee pedidos</p>
+    <h2>Entra <em>una sola vez.</em></h2>
+    <p>El pedido queda registrado una vez, completo y a la vista de quien lo necesita. Si llega escrito a mano, la IA lo lee. Nadie vuelve a copiarlo.</p>
+  </div></section>
+
+  <section class="step" id="s3"><div class="box">
+    <p class="k">ERP · Odoo</p>
+    <h2>Producción <em>sabe qué hacer.</em></h2>
+    <p>Cuánto fabricar, con qué materiales y para cuándo. Calculado a partir de los pedidos y del stock, no adivinado a primera hora.</p>
+  </div></section>
+
+  <section class="step" id="s4"><div class="box">
+    <p class="k">Trazabilidad</p>
+    <h2>Cada pieza, <em>su etiqueta.</em></h2>
+    <p>Lote, referencia, caducidad o instrucciones de montaje: lo que pida tu producto, impreso sin teclear nada. Si te auditan o un cliente reclama, la respuesta está a dos clics.</p>
+  </div></section>
+
+  <section class="step" id="s5"><div class="box">
+    <p class="k">Rutas · Automatización</p>
+    <h2>Cada ruta, <em>en su orden.</em></h2>
+    <p>Qué carga cada furgoneta, en qué orden se para y el albarán firmado en la tablet del conductor. Nadie tiene que llamar para preguntar «¿por dónde va lo mío?».</p>
+  </div></section>
+
+  <section class="step" id="s6"><div class="box">
+    <p class="k">Facturación · Microsoft 365</p>
+    <h2>Y la factura <em>sale sola.</em></h2>
+    <p>Lo entregado se factura, sin imprimir nada. Lo que antes se escapaba, ahora se cobra.</p>
+    <p class="wink">Tu gestor no te mandará flores. Pero casi.</p>
+  </div></section>
+
+  <section class="step" id="s7"><div class="box">
+    <p class="k">Caso real</p>
+    <h2>Esto <em>no es una maqueta.</em></h2>
+    <p>Lo he montado yo y funciona cada día, en producción real. Estas son sus cifras:</p>
+    <div class="cifras">
+      <div><b data-n="21000" data-pre="+">—</b><span>paradas de reparto gestionadas</span></div>
+      <div><b data-n="9000" data-pre="+">—</b><span>entregas hechas, cada una en su orden</span></div>
+      <div><b data-n="4700" data-pre="+">—</b><span>albaranes firmados en la tablet, sin un papel</span></div>
+      <div><b data-n="222">—</b><span>puntos de entrega, cada mañana</span></div>
+    </div>
+    <p class="fuente">Datos reales a 19 de diciembre de 2026, en sus primeros cinco meses de uso.</p>
+  </div></section>
+
+  <section class="step" id="s8"><div class="box">
+    <p class="k">Hablemos</p>
+    <h2>Dibujemos <em>la tuya.</em></h2>
+    <p>Cuéntame cómo funciona hoy tu empresa. Hacemos el boceto juntos: dónde se escapa el dinero y por dónde empezar a ordenarla. Luego lo construimos.</p>
+    <p class="wink">Papel cero. Desde el primer pedido.</p>
+    <a class="btn" href="#diagnostico">Cuéntame tu caso</a><a class="btn g" href="https://www.linkedin.com/in/andres-espejo/" target="_blank" rel="noopener">LinkedIn</a>
+  </div></section>
+</main>
+
+<section class="diag" id="diagnostico" aria-labelledby="dtit">
+  <div class="dwrap">
+    <p class="k">Tu primer paso</p>
+    <h2 id="dtit">Cuatro preguntas. <em>Un primer paso.</em></h2>
+    <p class="dlead">Responde en menos de un minuto y te digo por dónde empezaría yo en tu empresa. Si quieres, después lo vemos con tu caso real.</p>
+    <div class="dcard">
+      <div class="dprog"><i id="dbar"></i></div>
+      <form id="dform" novalidate>
+        <fieldset class="dq on" data-q="sector"><legend>¿A qué se dedica tu empresa?</legend>
+          <div class="opts" data-single><button type="button">Obrador o pastelería</button><button type="button">Alfarería o cerámica</button><button type="button">Forja o metal</button><button type="button">Almazara</button><button type="button">Bodega</button><button type="button">Quesería o lácteos</button><button type="button">Embutidos o cárnicas</button><button type="button">Conservas</button><button type="button">Muebles o carpintería</button><button type="button">Joyería</button><button type="button">Textil o confección</button><button type="button">Imprenta</button><button type="button">Mármol o piedra</button><button type="button">Distribución</button><button type="button">Catering o restauración</button><button type="button">Otro sector</button></div></fieldset>
+        <fieldset class="dq" data-q="tam"><legend>¿Cuántas personas sois?</legend>
+          <div class="opts" data-single><button type="button">Menos de 10</button><button type="button">De 10 a 49</button><button type="button">De 50 a 249</button><button type="button">250 o más</button></div></fieldset>
+        <fieldset class="dq" data-q="entrada"><legend>¿Cómo os llegan hoy los pedidos? <small>Marca todas las que haya</small></legend>
+          <div class="opts" data-multi><button type="button">WhatsApp</button><button type="button">Teléfono</button><button type="button">Correo</button><button type="button">En papel</button><button type="button">Tienda online</button><button type="button">Un programa de gestión</button></div>
+          <button type="button" class="next" data-next>Siguiente</button></fieldset>
+        <fieldset class="dq" data-q="dolor"><legend>¿Qué os quita más tiempo?</legend>
+          <div class="opts" data-single><button type="button">Copiar datos de un sitio a otro</button><button type="button">Saber qué y cuánto fabricar</button><button type="button">Stock y almacén</button><button type="button">Repartos y rutas</button><button type="button">Facturar y cobrar</button></div></fieldset>
+        <fieldset class="dq" data-q="res"><legend id="rtit">Tu primer paso</legend>
+          <p class="rtext" id="rtext"></p>
+          <p class="rnote">¿Lo vemos con tu caso real? Déjame tus datos y te escribo yo.</p>
+          <div class="fields">
+            <label>Nombre<input name="nombre" autocomplete="name" required></label>
+            <label>Empresa<input name="empresa" autocomplete="organization" required></label>
+            <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
+            <label>Teléfono <small>(opcional)</small><input name="telefono" type="tel" autocomplete="tel"></label>
+          </div>
+          <label class="chk"><input type="checkbox" name="acepto" required> Acepto que Andrés Espejo use estos datos solo para responderme. <a href="#" id="privlink" class="abrelegal">Política de privacidad</a></label>
+          <p class="err" id="derr" role="alert"></p>
+          <button type="submit" class="btn send">Quiero que me escribas</button>
+        </fieldset>
+        <fieldset class="dq" data-q="ok"><legend>¡Recibido!</legend><p class="rtext">Gracias. Te escribo yo en cuanto lo lea.</p></fieldset>
+      </form>
+      <button type="button" class="back" id="dback" hidden>← Atrás</button>
     </div>
   </div>
 </section>
+<footer class="pie"><span>Mr. <em>Espejo</em> · Andrés Espejo · Córdoba</span><span>Papel cero.</span><a href="#" class="abrelegal">Aviso legal y privacidad</a><a href="https://www.linkedin.com/in/andres-espejo/" target="_blank" rel="noopener">LinkedIn</a></footer>
 
-<section id="servicios" class="band" style="padding-top:0">
-  <div class="in">
-    <p class="k">Servicios</p>
-    <h2>Qué hago <em>por tu empresa</em></h2>
-    <div class="svc">
-      <div><h3>El espejo <em style="font-size:.7em;color:var(--pink)">diagnóstico</em></h3><p class="mut">Te pongo tu empresa delante tal como funciona hoy: paso por cada departamento, veo cómo se trabaja de verdad y te digo qué cambiar primero y qué puede esperar.</p></div>
-      <div><h3>Apps a medida</h3><p class="mut">Herramientas hechas para tu forma de trabajar, no al revés.</p><ul><li>Pedidos de clientes</li><li>Producción y etiquetas</li><li>Reparto y apps para chóferes</li></ul></div>
-      <div><h3>ERP e integración</h3><p class="mut">Ventas, compras, almacén, producción y facturación en un único sistema, conectado con lo que ya tienes.</p></div>
-      <div><h3>Automatización</h3><p class="mut">Que las tareas repetitivas se hagan solas.</p><ul><li>Albaranes y facturas</li><li>Factura electrónica a la administración</li><li>Correos, avisos e informes</li></ul></div>
-      <div><h3>IA aplicada</h3><p class="mut">Asistentes de IA que leen documentos, cruzan datos y ayudan a tu equipo, con los pies en el suelo.</p></div>
-      <div><h3>Formación y acompañamiento</h3><p class="mut">Que tu equipo use lo nuevo con confianza y no vuelva al Excel a escondidas.</p></div>
-    </div>
-  </div>
-</section>
+<script>
+(()=>{
+const cv=document.getElementById('cv'),g=cv.getContext('2d');
+const steps=[...document.querySelectorAll('.step')],NS=steps.length;
+const meter=document.getElementById('meter'),mval=document.getElementById('mval'),mlab=document.getElementById('mlab'),hint=document.getElementById('hint');
+const dots=document.getElementById('dots');
+steps.forEach((s,i)=>{const a=document.createElement('a');a.href='#'+s.id;a.setAttribute('aria-label','Paso '+(i+1));dots.appendChild(a)});
+const dl=[...dots.children];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,DPR=1,MOB=false;
+function size(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0);MOB=W<820}
+size();addEventListener('resize',size);
+const R=Math.random,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),L=(a,b,t)=>a+(b-a)*t;
+const sm=t=>t*t*(3-2*t),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const PINK='#e0156f',INK='#efebe3',PEN='#2b2a33';
 
-<section id="caso" class="dark band">
-  <div class="in split">
-    <div>
-      <p class="k">Caso real</p>
-      <h2>Una cocina <em>que no para</em></h2>
-      <p class="lead" style="margin-top:22px">Una cocina central de Córdoba con más de cuarenta años. Cocina cada día para colegios, escuelas infantiles, centros de día, residencias y hospitales.</p>
-      <p class="mut">Allí dirijo la Administración y la Digitalización. Partíamos de pedidos por correo y teléfono, hojas de cálculo y un programa de gestión que no daba para más.</p>
-    </div>
-    <div>
-      <ol class="chain">
-        <li><b>Pedido</b><p>Cada centro pide desde su propia app y avisa de sus alérgicos.</p><em class="on">Funcionando</em></li>
-        <li><b>Cocina</b><p>Raciones calculadas y etiquetas con alérgenos al cerrar los pedidos.</p><em class="on">Funcionando</em></li>
-        <li><b>Reparto</b><p>Hojas de ruta, montaje y una app para quien reparte.</p><em class="on">Funcionando</em></li>
-        <li><b>Albaranes</b><p>Los albaranes de todo un día se generan en minutos.</p><em class="on">Funcionando</em></li>
-        <li><b>ERP y facturas</b><p>Todo en un único ERP, con factura electrónica automática a la administración.</p><em>En implantación</em></li>
-      </ol>
-    </div>
-  </div>
-</section>
+/* ---------- caos de fondo ---------- */
+const NOTES=['Excel_v7_FINAL(2).xlsx','RE: RE: RV: urgente','¿me lo reenvías?','lo apunto luego','llamar a Juan','post-it amarillo','¿quién tiene el stock?','albarán sin firmar','foto por WhatsApp','la versión buena (la otra)','factura duplicada','pedido en papel'];
+const P=[];for(let i=0;i<(innerWidth<820?160:340);i++)P.push({x:R(),y:R(),vx:(R()-.5)*.0006,vy:(R()-.5)*.0006,a:R()*6.3,va:(R()-.5)*.02,s:.6+R()*.8,lab:i<NOTES.length?i:-1});
+const LOSS=[['factura duplicada',340],['pedido perdido',85],['hora copiando datos',20],['envío repetido',45],['stock que caduca',120],['albarán sin cobrar',260],['error de precio',60],['llamada para preguntar',8]];
+const leaks=[];let lost=0,nextLeak=0;
 
-<section id="metodo" class="band">
-  <div class="in">
-    <p class="k">Método</p>
-    <h2>Cómo <em>trabajo</em></h2>
-    <div class="steps">
-      <div><span class="n">i</span><h3>Escuchar</h3><p>Antes de tocar nada, hablo con quien hace el trabajo: oficina, almacén, producción, reparto.</p></div>
-      <div><span class="n">ii</span><h3>Mejorar, no copiar</h3><p>Si hay una forma más lógica de hacerlo, se cambia la costumbre en lugar de digitalizar el desorden.</p></div>
-      <div><span class="n">iii</span><h3>Probar con días reales</h3><p>Cada cambio se comprueba con datos de días de verdad antes de darlo por bueno.</p></div>
-      <div><span class="n">iv</span><h3>Dejarlo andando</h3><p>Tu equipo aprende a usarlo y la herramienta queda documentada y en tus manos.</p></div>
-    </div>
-    <div class="tools" aria-label="Herramientas con las que trabajo">
-      <span>Odoo</span><span>Microsoft 365 y SharePoint</span><span>Power Automate</span><span>Azure</span><span>Apps propias</span><span>Asistentes de IA</span>
-    </div>
-  </div>
-</section>
+/* ---------- geometría del escenario ---------- */
+function stage(){ // centro y unidad del escenario
+  if(MOB)return{cx:W/2,cy:H*.33,u:Math.min(W*.95,H*.6)};
+  return{cx:W*.69,cy:H*.5,u:Math.min(W*.5,H*.86)};
+}
+/* estados del protagonista: x,y en unidades u respecto al centro; w,h en u; r en rad */
+const S=[
+ {x:.06,y:.02,w:.34,h:.44,r:-.16,kind:'paper'},
+ {x:-.04,y:.0,w:.38,h:.48,r:.07,kind:'paper'},
+ {x:0,y:0,w:.56,h:.38,r:0,kind:'card'},
+ {x:0,y:0,w:.62,h:.56,r:0,kind:'prod'},
+ {x:0,y:0,w:.5,h:.32,r:-.02,kind:'label'},
+ {x:0,y:0,w:.13,h:.09,r:0,kind:'box'},
+ {x:0,y:0,w:.48,h:.6,r:0,kind:'invoice'},
+ {x:0,y:0,w:.3,h:.2,r:0,kind:'card'},
+ {x:0,y:-.02,w:.2,h:.13,r:0,kind:'card'}
+];
+/* ruta (paso 5): puntos en unidades u */
+const ROUTE=[[-.46,.22],[-.3,-.05],[-.08,.12],[.08,-.2],[.27,-.02],[.44,-.24]];
+function routeAt(t){const n=ROUTE.length-1,f=cl(t,0,.9999)*n,i=Math.floor(f),k=f-i;return[L(ROUTE[i][0],ROUTE[i+1][0],k),L(ROUTE[i][1],ROUTE[i+1][1],k)]}
 
-<section id="formacion" class="band" style="padding-top:0">
-  <div class="in">
-    <p class="k">Formación</p>
-    <h2>Máster y <em>certificaciones</em></h2>
-    <div class="certs">
-      <div class="top"><small>Grupo IOE · Universidad Americana de Europa · 2026</small><h3>Máster en Digitalización de Empresas con IA</h3><p>600 horas, de marzo a mayo de 2026. Todo lo que hace falta para llevar una empresa de lo analógico a lo digital, con la inteligencia artificial como herramienta.</p>
-        <ul><li>Transformación digital</li><li>ERP y CRM</li><li>Automatización y RPA</li><li>Inteligencia artificial aplicada</li><li>Cloud y ciberseguridad</li><li>Gestión del cambio</li><li>Kit Digital</li></ul></div>
-      <div><small>Google · Coursera · 2024</small><h3>Google AI Essentials</h3><p>Uso práctico de la inteligencia artificial generativa en el trabajo.</p><a href="https://www.coursera.org/account/accomplishments/verify/5HB0ODI9TR7Z">Ver credencial</a></div>
-      <div><small>Google · Coursera · 2024</small><h3>Marketing digital y comercio electrónico</h3><p>Certificado profesional de siete cursos: atracción de clientes, analítica y medición, email marketing y creación y gestión de tiendas online.</p></div>
-      <div><small>Servicio Público de Empleo Estatal · 2025</small><h3>Análisis de datos con Excel y Power BI</h3><p>Power Query, Power Pivot y Power BI para convertir los datos de la empresa en informes.</p></div>
-    </div>
-  </div>
-</section>
+let TEX=null;
+function paperTex(){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#efebe3';x.fillRect(0,0,W,H);
+  const id=x.getImageData(0,0,W,H),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*14;d[i]+=n;d[i+1]+=n;d[i+2]+=n}x.putImageData(id,0,0);
+  for(let k=0;k<9;k++){const x0=Math.random()*W,y0=Math.random()*H,an=Math.random()*3.14,len=Math.max(W,H)*(.4+Math.random()*.6);
+    const gr=x.createLinearGradient(x0,y0,x0+Math.cos(an+1.57)*40,y0+Math.sin(an+1.57)*40);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,.35)');gr.addColorStop(.52,'rgba(120,100,80,.10)');gr.addColorStop(1,'rgba(255,255,255,0)');
+    x.save();x.translate(x0,y0);x.rotate(an);x.fillStyle=gr;x.fillRect(-len/2,-20,len,40);x.restore()}
+  const v=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(60,40,20,.12)');x.fillStyle=v;x.fillRect(0,0,W,H);
+  TEX=c}
+/* trazo a lápiz: polilíneas con temblor, reveladas en orden */
+function hash(n){const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
+function pencil(segs,rev,seed){
+  let tot=0;const lens=segs.map(sg=>{let l=0;for(let i=1;i<sg.length;i++)l+=Math.hypot(sg[i][0]-sg[i-1][0],sg[i][1]-sg[i-1][1]);tot+=l;return l});
+  let left=rev*tot;g.lineCap='round';g.lineJoin='round';
+  for(let pass=0;pass<2;pass++){let rem=left;g.strokeStyle=pass?'rgba(43,42,51,.35)':'rgba(43,42,51,.75)';g.lineWidth=pass?.8:1.3;
+    segs.forEach((sg,si)=>{if(rem<=0)return;g.beginPath();let acc=0;
+      for(let i=0;i<sg.length;i++){const j=(hash(seed+si*31+i*7+pass*101)-.5)*2.2,k=(hash(seed+si*17+i*13+pass*59)-.5)*2.2;
+        if(i===0){g.moveTo(sg[0][0]+j,sg[0][1]+k);continue}
+        const d=Math.hypot(sg[i][0]-sg[i-1][0],sg[i][1]-sg[i-1][1]);
+        if(acc+d>rem){const q=(rem-acc)/d;g.lineTo(L(sg[i-1][0],sg[i][0],q)+j,L(sg[i-1][1],sg[i][1],q)+k);acc=rem;break}
+        g.lineTo(sg[i][0]+j,sg[i][1]+k);acc+=d}
+      g.stroke();rem-=lens[si]})}
+}
+function lineSeg(x0,y0,x1,y1,n){const a=[];n=n||6;for(let i=0;i<=n;i++)a.push([L(x0,x1,i/n),L(y0,y1,i/n)]);return a}
+function rectSeg(x,y,w,h){return[[...lineSeg(x,y,x+w,y),...lineSeg(x+w,y,x+w,y+h).slice(1),...lineSeg(x+w,y+h,x,y+h).slice(1),...lineSeg(x,y+h,x,y+1.5).slice(1)]]}
+function sketchSegs(kind,w,h){
+  const S=[...rectSeg(0,0,w,h)];const p=w*.08;
+  const ln=(y,a,b)=>S.push(lineSeg(w*a,h*y,w*b,h*y));
+  if(kind==='card'){ln(.2,.08,.45);S.push(...rectSeg(w*.66,h*.1,w*.26,h*.13));for(let i=0;i<4;i++){ln(.42+i*.14,.08,.3);ln(.42+i*.14,.82,.92)}}
+  else if(kind==='prod'){ln(.12,.07,.6);ln(.2,.07,.35);for(let i=0;i<5;i++){ln(.34+i*.13,.07,.25);ln(.37+i*.13,.07,.93)}}
+  else if(kind==='label'){ln(.08,0,1);ln(.27,.07,.55);ln(.45,.07,.35);ln(.6,.07,.45);S.push(...rectSeg(w*.07,h*.7,w*.3,h*.15));for(let i=0;i<9;i++){const x=w*(.6+i*.036);S.push(lineSeg(x,h*.36,x,h*.8,3))}}
+  else if(kind==='box'){S.push(lineSeg(0,h*.35,w,h*.35,4));S.push(...rectSeg(w*.15,h*.48,w*.7,h*.38))}
+  else if(kind==='invoice'){ln(.12,.08,.5);ln(.19,.08,.6);for(let i=0;i<3;i++){ln(.34+i*.1,.08,.5);ln(.34+i*.1,.75,.92)}ln(.72,.08,.25);ln(.72,.6,.92)}
+  return S;
+}
+const SECT={
+ mantecados:{note:['Pedido de Mari (tienda)','240 cajas ?? (o 260)','12 sin gluten — creo','para el jueves. ¿O viernes?'],
+   card:[['Cliente','Tienda 118'],['Entrega','jueves'],['Surtido 1 kg','240 cajas'],['Sin gluten','12 cajas']],
+   prodSub:'para el jueves · 252 cajas',prod:[['Harina',180,'kg',.82],['Manteca',95,'kg',.6],['Azúcar',70,'kg',.48],['Almendra',38,'kg',.32],['Cajas y papel',252,'uds',.9]],
+   label:['MANTECADOS SURTIDOS 1 kg','Lote L-2341','Consumo pref. antes de 30-03','Sin gluten'],
+   inv:[['Surtido 1 kg ×240','2.160,00 €'],['Sin gluten ×12','132,00 €']],tot:'2.292,00 €',win:'+2.292 €',start:'Obrador · 07:00'},
+ alfareria:{note:['Pedido de la tienda de Sevilla','60 lebrillos ?? (o 80)','20 en verde — creo','para la feria. ¿Qué fecha era?'],
+   card:[['Cliente','Tienda 118'],['Entrega','viernes'],['Lebrillo 40 cm','60 uds'],['Esmalte verde','20 uds']],
+   prodSub:'para el viernes · 60 piezas',prod:[['Barro',420,'kg',.86],['Esmalte melado',18,'kg',.5],['Esmalte verde',7,'kg',.28],['Horas de horno',14,'h',.62],['Embalaje',60,'uds',.7]],
+   label:['LEBRILLO 40 cm · VERDE','Lote L-2341','Pieza artesanal · cocción 1.000 °C','Frágil'],
+   inv:[['Lebrillo 40 cm ×40','1.400,00 €'],['Lebrillo verde ×20','780,00 €']],tot:'2.180,00 €',win:'+2.180 €',start:'Taller · 08:00'},
+ forja:{note:['Obra de Paco (C/ Feria)','14 rejas ?? medidas en el móvil','¿galvanizadas o pintadas?','montar el lunes. ¿O martes?'],
+   card:[['Cliente','Obra 118'],['Montaje','lunes'],['Reja 120×90','14 uds'],['Galvanizado','sí']],
+   prodSub:'para el lunes · 14 rejas',prod:[['Pletina 40×8',126,'m',.84],['Cuadradillo 16',210,'m',.9],['Anclajes',56,'uds',.4],['Galvanizado',14,'uds',.55],['Horas de taller',38,'h',.7]],
+   label:['REJA R-07 · 120×90','Obra 118 · ventana 3','Galvanizada · montaje con 4 anclajes','Medidas OK'],
+   inv:[['Reja 120×90 ×14','3.290,00 €'],['Montaje en obra','420,00 €']],tot:'3.710,00 €',win:'+3.710 €',start:'Taller · 07:30'},
+ aceite:{note:['Pedido del súper de Lucena','300 garrafas 5 L ?? o 3 L','y 120 latas — creo','para el martes. ¿O miércoles?'],
+   card:[['Cliente','Súper 118'],['Entrega','martes'],['Garrafa 5 L','300 uds'],['Lata 2,5 L','120 uds']],
+   prodSub:'para el martes · 420 envases',prod:[['Aceite AOVE',1800,'L',.88],['Garrafas 5 L',300,'uds',.75],['Latas 2,5 L',120,'uds',.4],['Tapones',420,'uds',.8],['Cajas',95,'uds',.5]],
+   label:['AOVE · GARRAFA 5 L','Lote L-2341','Consumo pref. antes de 12-2027','Cosecha 26/27'],
+   inv:[['Garrafa 5 L ×300','10.500,00 €'],['Lata 2,5 L ×120','2.280,00 €']],tot:'12.780,00 €',win:'+12.780 €',start:'Almazara · 06:30'},
+ distribucion:{note:['Pedido del bar de Antonio','6 cajas de lo de siempre','+ lo nuevo que vio ¿?','antes del finde. ¿Jueves?'],
+   card:[['Cliente','Bar 118'],['Entrega','jueves'],['Referencias','14'],['Bultos','22']],
+   prodSub:'preparación · 22 bultos',prod:[['Pasillo A',6,'bultos',.5],['Pasillo B',9,'bultos',.75],['Cámara',4,'bultos',.35],['Promoción',3,'bultos',.25],['Palé',1,'uds',.9]],
+   label:['BULTO 7 de 22','Pedido 2341 · Bar 118','Ruta 3 · parada 5','Fresco'],
+   inv:[['Mercancía ×14 ref.','1.865,40 €'],['Portes','0,00 €']],tot:'1.865,40 €',win:'+1.865 €',start:'Almacén · 06:00'},
+ bodega:{note:['Pedido del restaurante de Córdoba','10 cajas de fino ?? o 12','y 4 de amontillado — creo','para el sábado. ¿Seguro?'],
+   card:[['Cliente','Restaurante 118'],['Entrega','sábado'],['Fino 75 cl','12 cajas'],['Amontillado','4 cajas']],
+   prodSub:'para el sábado · 96 botellas',prod:[['Fino (bota 3)',54,'L',.7],['Amontillado',18,'L',.4],['Botellas 75 cl',96,'uds',.85],['Etiquetas y cápsulas',96,'uds',.85],['Cajas de 6',16,'uds',.5]],
+   label:['FINO · 75 cl · 15 % vol.','Lote L-2341','D.O.P. · Contiene sulfitos','Embotellado 12-2026'],
+   inv:[['Fino 75 cl ×72','648,00 €'],['Amontillado 75 cl ×24','312,00 €']],tot:'960,00 €',win:'+960 €',start:'Bodega · 08:00'},
+ joyeria:{note:['Encargo de la joyería de Madrid','40 anillos plata ?? tallas','10 con circonita — creo','para San Valentín. ¿Llegamos?'],
+   card:[['Cliente','Joyería 118'],['Entrega','día 5'],['Anillo plata 925','40 uds'],['Con circonita','10 uds']],
+   prodSub:'para el día 5 · 50 piezas',prod:[['Plata 925',260,'g',.75],['Circonitas',10,'uds',.3],['Horas de banco',22,'h',.6],['Pulido y baño',50,'uds',.8],['Estuches',50,'uds',.8]],
+   label:['ANILLO A-118 · TALLA 14','Lote L-2341','Plata 925 · contraste del fabricante','Garantía 2 años'],
+   inv:[['Anillo plata ×40','1.520,00 €'],['Anillo circonita ×10','490,00 €']],tot:'2.010,00 €',win:'+2.010 €',start:'Taller · 08:30'},
+ muebles:{note:['Pedido de la tienda de Málaga','8 aparadores ?? en roble','¿con tiradores negros?','para fin de mes. ¿O antes?'],
+   card:[['Cliente','Tienda 118'],['Entrega','día 28'],['Aparador roble','8 uds'],['Tirador negro','sí']],
+   prodSub:'para el día 28 · 8 muebles',prod:[['Tablero roble',38,'m²',.8],['Herrajes',64,'uds',.55],['Barniz',12,'L',.4],['Horas de taller',56,'h',.7],['Embalaje',8,'uds',.5]],
+   label:['APARADOR AP-07 · ROBLE','Pedido 2341 · bulto 1 de 2','Montaje con 6 tornillos','Frágil · no apilar'],
+   inv:[['Aparador roble ×8','4.720,00 €'],['Transporte','180,00 €']],tot:'4.900,00 €',win:'+4.900 €',start:'Fábrica · 07:00'},
+ embutidos:{note:['Pedido de la charcutería','30 chorizos ?? o 40','y 10 lomos — creo','para el martes. ¿O el lunes?'],
+   card:[['Cliente','Charcutería 118'],['Entrega','martes'],['Chorizo ibérico','40 uds'],['Lomo ibérico','10 uds']],
+   prodSub:'para el martes · 50 piezas',prod:[['Magro ibérico',62,'kg',.85],['Pimentón',3,'kg',.3],['Tripa natural',40,'m',.55],['Días de secadero',60,'d',.9],['Envasado al vacío',50,'uds',.6]],
+   label:['CHORIZO IBÉRICO · 500 g','Lote L-2341','Consumo pref. antes de 30-06','Conservar en lugar fresco'],
+   inv:[['Chorizo ibérico ×40','520,00 €'],['Lomo ibérico ×10','390,00 €']],tot:'910,00 €',win:'+910 €',start:'Fábrica · 06:30'},
+ queseria:{note:['Pedido de la tienda gourmet','20 quesos curados ?? o 25','5 en aceite — creo','para el viernes. ¿Vale?'],
+   card:[['Cliente','Tienda 118'],['Entrega','viernes'],['Curado 1 kg','25 uds'],['En aceite','5 uds']],
+   prodSub:'para el viernes · 30 quesos',prod:[['Leche de cabra',190,'L',.85],['Cuajo y sal',4,'kg',.3],['Días de cava',90,'d',.9],['Aceite AOVE',6,'L',.35],['Envases',30,'uds',.6]],
+   label:['QUESO CURADO · 1 kg','Lote L-2341','Leche cruda de cabra · contiene leche','Consumo pref. antes de 30-05'],
+   inv:[['Curado 1 kg ×25','550,00 €'],['En aceite ×5','140,00 €']],tot:'690,00 €',win:'+690 €',start:'Quesería · 07:00'},
+ conservas:{note:['Pedido del distribuidor','600 tarros ?? pimientos','y 200 de alcachofa — creo','para el día 15. ¿O 20?'],
+   card:[['Cliente','Distribuidor 118'],['Entrega','día 15'],['Pimiento asado','600 tarros'],['Alcachofa','200 tarros']],
+   prodSub:'para el día 15 · 800 tarros',prod:[['Pimiento',480,'kg',.85],['Alcachofa',140,'kg',.45],['Tarros 370 g',800,'uds',.8],['Tapas',800,'uds',.8],['Esterilización',4,'tandas',.5]],
+   label:['PIMIENTO ASADO · 370 g','Lote L-2341','Consumo pref. antes de 12-2028','Una vez abierto, en nevera'],
+   inv:[['Pimiento asado ×600','1.860,00 €'],['Alcachofa ×200','780,00 €']],tot:'2.640,00 €',win:'+2.640 €',start:'Fábrica · 06:00'},
+ textil:{note:['Pedido del colegio','120 polos ?? tallas varias','con el escudo bordado','antes de septiembre. ¿Seguro?'],
+   card:[['Cliente','Colegio 118'],['Entrega','día 1'],['Polo bordado','120 uds'],['Tallas','6 a 16']],
+   prodSub:'para el día 1 · 120 prendas',prod:[['Tejido piqué',96,'m',.8],['Hilo de bordar',14,'conos',.35],['Horas de corte',12,'h',.4],['Horas de confección',48,'h',.75],['Bolsas',120,'uds',.6]],
+   label:['POLO P-12 · TALLA 10','Pedido 2341 · Colegio 118','100 % algodón · lavar a 30 °C','Hecho en Córdoba'],
+   inv:[['Polo bordado ×120','1.740,00 €'],['Bordado del escudo','0,00 €']],tot:'1.740,00 €',win:'+1.740 €',start:'Taller · 08:00'},
+ imprenta:{note:['Encargo del ayuntamiento','5.000 folletos ?? o 6.000','A4 doblado — creo','para la feria. ¿Qué día?'],
+   card:[['Cliente','Ayuntamiento 118'],['Entrega','día 10'],['Folleto A4','6.000 uds'],['Plegado','díptico']],
+   prodSub:'para el día 10 · 6.000 folletos',prod:[['Papel estucado',3,'resmas',.5],['Tinta CMYK',4,'kg',.4],['Planchas',8,'uds',.3],['Horas de máquina',6,'h',.6],['Plegado y cajas',12,'cajas',.7]],
+   label:['DÍPTICO FERIA · A4','Pedido 2341 · caja 7 de 12','500 uds por caja','Entrega en registro'],
+   inv:[['Folleto A4 ×6.000','1.140,00 €'],['Diseño','220,00 €']],tot:'1.360,00 €',win:'+1.360 €',start:'Imprenta · 07:30'},
+ marmol:{note:['Obra de la reforma (C/ Real)','3 encimeras ?? medidas en un papel','¿mármol o granito?','montar el jueves. ¿O viernes?'],
+   card:[['Cliente','Obra 118'],['Montaje','jueves'],['Encimera granito','3 uds'],['Hueco de placa','sí']],
+   prodSub:'para el jueves · 3 encimeras',prod:[['Granito negro',7,'m²',.6],['Cortes y huecos',9,'uds',.5],['Pulido de cantos',11,'m',.55],['Horas de taller',14,'h',.7],['Transporte',1,'viaje',.9]],
+   label:['ENCIMERA E-2 · 240×62','Obra 118 · cocina','Granito negro · 2 cm','Medidas OK'],
+   inv:[['Encimeras granito ×3','2.430,00 €'],['Montaje en obra','310,00 €']],tot:'2.740,00 €',win:'+2.740 €',start:'Taller · 07:30'}
+};
+let SEC=SECT.mantecados;
+document.querySelectorAll('#secs button').forEach(b=>b.addEventListener('click',()=>{SEC=SECT[b.dataset.s];document.querySelectorAll('#secs button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+/* ---------- rasgado ---------- */
+const TEAR_IMG=new Image();TEAR_IMG.src='img/real-1.jpg';
+function tearRect(){return MOB?{x:-10,y:H*.06,w:W+20,h:H*.52}:{x:W*.4,y:H*.1,w:W*.6+10,h:H*.8}}
+function jag(Rc,seed){const pts=[];const n=Math.max(18,Math.round(Rc.w/18));for(let i=0;i<=n;i++){const t=i/n;
+  const y=Rc.y+Rc.h*L(.42,.58,t)+(hash(seed+i*3.1)-.5)*Rc.h*.04+(i%2?3:-3);pts.push([Rc.x+Rc.w*t,y])}return pts}
+function drawTear(a,tp){
+  if(a<=0||tp<=.002)return;const Rc=tearRect();const J=jag(Rc,7);const gap=Rc.h*.62*sm(cl(tp,0,1));const tap=x=>{const t=(x-Rc.x)/Rc.w;return MOB?1:sm(cl(t/.35,0,1))*(.75+.25*hash(Math.round(x)))};
+  g.save();g.globalAlpha=a;g.beginPath();g.rect(Rc.x,Rc.y,Rc.w,Rc.h);g.clip();
+  /* lo real, detrás */
+  if(TEAR_IMG.complete&&TEAR_IMG.naturalWidth){const iw=TEAR_IMG.naturalWidth,ih=TEAR_IMG.naturalHeight,sc=Math.max(Rc.w/iw,Rc.h/ih);
+    g.drawImage(TEAR_IMG,Rc.x+(Rc.w-iw*sc)/2,Rc.y+(Rc.h-ih*sc)/2,iw*sc,ih*sc)}else{g.fillStyle='#2b2a33';g.fillRect(Rc.x,Rc.y,Rc.w,Rc.h)}
+  const sh=g.createLinearGradient(0,Rc.y,0,Rc.y+Rc.h);sh.addColorStop(0,'rgba(0,0,0,.35)');sh.addColorStop(.5,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(0,0,0,.35)');g.fillStyle=sh;g.fillRect(Rc.x,Rc.y,Rc.w,Rc.h);
+  /* dos mitades de papel que se separan */
+  for(const side of[-1,1]){const dy=side*gap/2,rot=side*.035*sm(cl(tp,0,1));
+    g.save();g.translate(Rc.x+Rc.w/2,Rc.y+Rc.h/2);g.rotate(rot);g.translate(-(Rc.x+Rc.w/2),-(Rc.y+Rc.h/2));
+    g.beginPath();
+    if(side<0){g.moveTo(Rc.x-40,Rc.y-400);g.lineTo(Rc.x+Rc.w+40,Rc.y-400);for(let i=J.length-1;i>=0;i--)g.lineTo(J[i][0],J[i][1]+dy*tap(J[i][0]));}
+    else{g.moveTo(Rc.x-40,Rc.y+Rc.h+400);g.lineTo(Rc.x+Rc.w+40,Rc.y+Rc.h+400);for(let i=J.length-1;i>=0;i--)g.lineTo(J[i][0],J[i][1]+dy*tap(J[i][0]));}
+    g.closePath();g.shadowColor='rgba(40,25,10,.35)';g.shadowBlur=18;g.shadowOffsetY=side*6;g.fillStyle='#efebe3';g.fill();g.shadowColor='transparent';
+    g.save();g.clip();g.drawImage(TEX,0,0);g.restore();
+    /* borde de fibras blancas */
+    g.beginPath();J.forEach((q,i)=>{const yy=q[1]+dy*tap(q[0])+side*2;i?g.lineTo(q[0],yy):g.moveTo(q[0],yy)});
+    g.strokeStyle='#fbf9f5';g.lineWidth=5;g.lineJoin='round';g.stroke();
+    g.strokeStyle='rgba(120,100,80,.25)';g.lineWidth=1;g.stroke();
+    g.restore()}
+  g.restore();
+  if(tp>.6){g.save();g.globalAlpha=a*cl((tp-.6)/.4,0,1);txt('imagen provisional',Math.min(W,Rc.x+Rc.w)-28,Rc.y+Rc.h/2+6,'600 18px Caveat, cursive','#ffffffd0','right');g.restore()}
+}
+function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function txt(s,x,y,f,c,al){g.font=f;g.fillStyle=c;g.textAlign=al||'left';g.fillText(s,x,y)}
 
-<section id="sobre-mi" class="about dark band">
-  <div class="in">
-    <div aria-hidden="true">
-      <div class="mono">M<em>E</em></div>
-      <div class="mono mirror">M<em>E</em></div>
-    </div>
-    <div>
-      <p class="k">Sobre mí</p>
-      <h2>Mr. <em>Espejo</em></h2>
-      <p class="lead" style="margin-top:20px">Soy Andrés Espejo, director de Administración y Digitalización en una empresa de catering con más de cuarenta años de historia, y máster en Digitalización de Empresas con IA.</p>
-      <p class="mut">No vengo de una consultora: vengo de la oficina, del día a día de una empresa que no puede parar. Por eso propongo soluciones que funcionan el lunes a las seis de la mañana, no solo en una presentación.</p>
-      <p class="mut"><a href="https://www.linkedin.com/in/andres-espejo/">Mi perfil en LinkedIn</a> cuenta mi trayectoria completa.</p>
-      <p class="mut">Mr. Espejo es mi nombre en redes y la idea con la que trabajo: antes de cambiar nada, enseñarte tu empresa como en un espejo, sin maquillaje. En Instagram, <a href="https://www.instagram.com/misterespejo/">@misterespejo</a>, cuento además moda y tecnología.</p>
-    </div>
-  </div>
-</section>
+/* ---------- contenidos (dibujados en coords locales: origen arriba-izq, w,h) ---------- */
+function bodyStyle(kind){return{paper:['#fff7cf','#e6d98f'],card:['#ffffff',PINK],prod:['#ffffff','#00000020'],label:['#ffffff','#00000020'],box:['#c9a46c','#a8834e'],invoice:['#ffffff','#00000020']}[kind]}
+function content(kind,w,h,k,sub){
+  const f=h/100; // escala
+  if(kind==='paper'){
+    g.save();g.globalAlpha*=1;
+    g.strokeStyle='#00000012';g.lineWidth=1;for(let i=1;i<9;i++){g.beginPath();g.moveTo(w*.06,h*i/9.5+h*.04);g.lineTo(w*.94,h*i/9.5+h*.04);g.stroke()}
+    const hf=`600 ${Math.max(9,f*7.4)}px Caveat, cursive`;
+    txt(SEC.note[0],w*.1,h*.17,`700 ${Math.max(10,f*8.4)}px Caveat, cursive`,'#2b2a33');
+    txt(SEC.note[1],w*.1,h*.33,hf,'#2b2a33');
+    txt(SEC.note[2],w*.1,h*.45,hf,'#2b2a33');
+    txt(SEC.note[3],w*.1,h*.57,hf,'#2b2a33');
+    txt('llamar para confirmar',w*.1,h*.69,hf,'#b0303a');
+    g.strokeStyle='#b0303a';g.lineWidth=Math.max(1,f*.8);g.beginPath();g.moveTo(w*.09,h*.72);g.quadraticCurveTo(w*.4,h*.76,w*.72,h*.71);g.stroke();
+    g.fillStyle='#f3d34a';g.save();g.translate(w*.72,h*.78);g.rotate(.18);g.fillRect(0,0,w*.24,h*.18);txt('¡URGENTE!',w*.02,h*.1,`700 ${Math.max(8,f*6)}px Caveat, cursive`,'#4a3b00');g.restore();
+    g.restore();return;
+  }
+  if(kind==='card'){
+    const p=w*.08;
+    txt('PEDIDO 2341',p,h*.2,`700 ${f*9.5}px Inter, sans-serif`,'#141319');
+    rr(w-p-w*.25,h*.1,w*.25,h*.13,h*.065);g.strokeStyle=PINK;g.lineWidth=1;g.stroke();txt('✓ Recibido',w-p-w*.125,h*.19,`600 ${f*6.2}px Inter, sans-serif`,PINK,'center');
+    const rows=SEC.card;
+    rows.forEach((r,i)=>{const y=h*(.42+i*.14);txt(r[0],p,y,`500 ${f*7}px Inter, sans-serif`,'#7a7682');txt(r[1],w-p,y,`600 ${f*7.4}px Inter, sans-serif`,'#141319','right');g.fillStyle='#00000012';g.fillRect(p,y+h*.04,w-2*p,1)});
+    return;
+  }
+  if(kind==='prod'){
+    const p=w*.07;
+    txt('ORDEN DE PRODUCCIÓN 118',p,h*.12,`700 ${f*5.6}px Inter, sans-serif`,'#141319');
+    txt(SEC.prodSub,p,h*.2,`500 ${f*4.6}px Inter, sans-serif`,'#7a7682');
+    const it=SEC.prod.map(r=>[r[0],r[1],r[3],r[2]]);
+    it.forEach((r,i)=>{const y=h*(.34+i*.13);txt(r[0],p,y,`500 ${f*4.8}px Inter, sans-serif`,'#3a3842');
+      txt(r[1].toLocaleString('es-ES')+' '+r[3],w-p,y,`600 ${f*4.8}px Inter, sans-serif`,'#141319','right');
+      g.fillStyle='#00000014';g.fillRect(p,y+h*.035,w-2*p,1);
+      const fill=cl(sub*1.6-i*.12,0,1)*r[2];g.fillStyle=PINK;g.fillRect(p,y+h*.03,(w-2*p)*fill,2)});
+    return;
+  }
+  if(kind==='label'){
+    const p=w*.07;
+    g.fillStyle=PINK;g.fillRect(w*.07,h*.1,w*.86,1.5);
+    txt(SEC.label[0],p,h*.27,`800 ${f*7.4}px Inter, sans-serif`,'#141319');
+    txt(SEC.label[1],p,h*.45,`600 ${f*6.4}px Inter, sans-serif`,'#3a3842');
+    txt(SEC.label[2],p,h*.6,`500 ${f*5}px Inter, sans-serif`,'#3a3842');
+    rr(p,h*.7,w*.3,h*.15,h*.075);g.strokeStyle='#1f7a49';g.lineWidth=1;g.stroke();txt(SEC.label[3],p+w*.15,h*.81,`700 ${f*5.6}px Inter, sans-serif`,'#1f7a49','center');
+    const bx=w*.6,bw=w*.33;let x=bx;let s=7;while(x<bx+bw){const ww=((s=(s*9301+49297)%233280)%3+1)*w*.006;g.fillStyle='#141319';g.fillRect(x,h*.36,ww,h*.44);x+=ww+w*.006}
+    return;
+  }
+  if(kind==='box'){
+    g.strokeStyle='#00000040';g.lineWidth=1;g.beginPath();g.moveTo(0,h*.35);g.lineTo(w,h*.35);g.stroke();
+    g.fillStyle='#f7f5f2';g.fillRect(w*.15,h*.48,w*.7,h*.38);g.fillStyle=PINK;g.fillRect(w*.15,h*.48,w*.7,1.2);
+    return;
+  }
+  if(kind==='invoice'){
+    const p=w*.08;
+    txt('FACTURA 0912',p,h*.12,`800 ${f*6.4}px Inter, sans-serif`,'#141319');
+    txt(SEC.card[0][1]+' · pedido 2341',p,h*.19,`500 ${f*4}px Inter, sans-serif`,'#6b6873');
+    const rows=[...SEC.inv,['Albarán 5520 · firmado','✓']];
+    rows.forEach((r,i)=>{const y=h*(.34+i*.1);txt(r[0],p,y,`500 ${f*4.2}px Inter, sans-serif`,'#3a3842');txt(r[1],w-p,y,`600 ${f*4.2}px Inter, sans-serif`,i===2?'#1f7a49':'#141319','right');g.fillStyle='#00000012';g.fillRect(p,y+h*.03,w-2*p,1)});
+    txt('Total',p,h*.72,`600 ${f*4.6}px Inter, sans-serif`,'#3a3842');txt('importe de ejemplo',p,h*.77,`500 ${f*3.4}px Inter, sans-serif`,'#8a857e');
+    txt(SEC.tot,w-p,h*.72,`800 ${f*7.4}px Inter, sans-serif`,'#141319','right');
+    const st=cl(sub*1.8,0,1);
+    g.save();g.translate(w*.66,h*.86);g.rotate(-.18);g.globalAlpha*=st;g.scale(L(1.6,1,st),L(1.6,1,st));
+    rr(-w*.2,-h*.055,w*.4,h*.11,h*.02);g.strokeStyle='#1f9d5a';g.lineWidth=Math.max(1.5,f*.7);g.stroke();
+    txt('EMITIDA',0,h*.025,`800 ${f*5.6}px Inter, sans-serif`,'#1f9d5a','center');g.restore();
+    return;
+  }
+}
+function drawSketch(st,rev,alpha){
+  if(rev<=0||alpha<=0)return;const {cx,cy,u}=stage();const w=st.w*u,h=st.h*u;
+  g.save();g.globalAlpha=alpha;g.translate(cx+st.x*u,cy+st.y*u);g.rotate(st.r);g.translate(-w/2,-h/2);
+  pencil(sketchSegs(st.kind,w,h),rev,st.kind.length*13);g.restore();
+}
+function drawReflection(st,alpha,sub){
+  if(alpha<=0||st.kind==='paper')return;const {cx,cy,u}=stage();const w=st.w*u,h=st.h*u;
+  const ox=cx+st.x*u,oy=cy+st.y*u+h/2;
+  g.save();g.beginPath();g.rect(ox-w,oy+4,w*2,h*.5);g.clip();
+  g.globalAlpha=alpha*.1;g.translate(ox,oy+6);g.scale(1,-1);g.translate(0,-h/2);g.rotate(-st.r);
+  const [fill]=bodyStyle(st.kind);rr(-w/2,-h/2,w,h,8);g.fillStyle=fill;g.fill();
+  g.translate(-w/2,-h/2);content(st.kind,w,h,0,sub);g.restore();
+  g.save();const fd=g.createLinearGradient(0,oy+4,0,oy+h*.5);fd.addColorStop(0,'rgba(239,235,227,0)');fd.addColorStop(1,'rgba(239,235,227,1)');g.fillStyle=fd;g.globalAlpha=alpha;g.fillRect(ox-w,oy+4,w*2,h*.5);g.restore();
+}
+function drawBody(st,alpha,sub){
+  const {cx,cy,u}=stage();const w=st.w*u,h=st.h*u;
+  if(alpha<=0)return;drawReflection(st,alpha,sub);
+  g.save();g.globalAlpha=alpha;g.translate(cx+st.x*u,cy+st.y*u);g.rotate(st.r);
+  const [fill,stroke]=bodyStyle(st.kind);
+  g.shadowColor='#3a2a1a33';g.shadowBlur=22;g.shadowOffsetY=10;
+  rr(-w/2,-h/2,w,h,st.kind==='paper'?3:st.kind==='box'?4:Math.min(14,u*.025));g.fillStyle=fill;g.fill();
+  g.shadowColor='transparent';g.lineWidth=st.kind==='card'?1.5:1;g.strokeStyle=stroke;g.stroke();
+  g.translate(-w/2,-h/2);rr(0,0,w,h,4);g.clip();content(st.kind,w,h,0,sub);
+  g.restore();
+}
 
-<section id="contacto" class="contact dark band" style="border-top:1px solid #ffffff22">
-  <div class="in">
-    <h2>¿Hablamos?</h2>
-    <p class="brand reflect" aria-hidden="true" style="font-size:clamp(52px,9vw,128px);font-style:italic;margin:0 0 -.5em">¿Hablamos?</p>
-    <p>Cuéntame cómo trabaja tu empresa hoy y te digo por dónde empezaría.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
-      <a class="btn p" href="mailto:andres.espejo@me.com?subject=Quiero%20digitalizar%20mi%20empresa">Escríbeme: andres.espejo@me.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/andres-espejo/">LinkedIn</a>
-      <a class="btn" href="https://www.instagram.com/misterespejo/">Instagram</a>
-    </div>
-  </div>
-</section>
+/* ---------- fondos de cada paso ---------- */
+function bgChaos(a,now){
+  if(a<=0)return;g.save();g.globalAlpha=a;
+  g.strokeStyle='rgba(43,42,51,.10)';g.lineWidth=1;g.beginPath();
+  for(let i=0;i<P.length;i+=2){const p=P[i],q=P[(i*7+3)%P.length];const dx=(p.x-q.x)*W,dy=(p.y-q.y)*H;if(dx*dx+dy*dy<160*160){g.moveTo(p.x*W,p.y*H);g.quadraticCurveTo((p.x+q.x)/2*W+20,(p.y+q.y)/2*H-20,q.x*W,q.y*H)}}
+  g.stroke();
+  for(const p of P){g.save();g.translate(p.x*W,p.y*H);g.rotate(p.a);g.fillStyle=p.s>1.2?'rgba(255,228,92,.55)':'rgba(255,255,255,.75)';g.fillRect(-5*p.s,-6*p.s,10*p.s,12*p.s);
+    g.strokeStyle='rgba(43,42,51,.35)';g.lineWidth=.8;g.strokeRect(-5*p.s,-6*p.s,10*p.s,12*p.s);g.beginPath();g.moveTo(-3*p.s,-2*p.s);g.lineTo(3*p.s,-2*p.s);g.moveTo(-3*p.s,1*p.s);g.lineTo(2*p.s,1*p.s);g.stroke();g.restore()}
+  g.font='600 19px Caveat, cursive';g.fillStyle='rgba(43,42,51,.55)';
+  for(const p of P)if(p.lab>=0)g.fillText(NOTES[p.lab],p.x*W+9,p.y*H+4);
+  g.restore();
+}
+function bgMirror(a,scale){
+  if(a<=0)return;const {cx,cy,u}=stage();const rx=u*.36*scale,ry=u*.5*scale;
+  g.save();g.globalAlpha=a;
+  const gr=g.createRadialGradient(cx,cy,0,cx,cy,ry);gr.addColorStop(0,'#1a1820');gr.addColorStop(1,'#0c0b0f');
+  g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,6.2832);g.fillStyle=gr;g.fill();
+  g.shadowColor=PINK;g.shadowBlur=30;g.strokeStyle=PINK;g.lineWidth=2;g.stroke();g.shadowBlur=0;
+  g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=1;g.beginPath();g.ellipse(cx,cy,rx+8,ry+8,0,0,6.2832);g.stroke();
+  g.restore();
+}
+function bgLanes(a,now){
+  if(a<=0)return;const {cx,cy,u}=stage();g.save();g.globalAlpha=a*.5;
+  for(let i=0;i<7;i++){const y=cy-u*.42+i*u*.14;g.strokeStyle='rgba(43,42,51,.12)';g.beginPath();g.moveTo(cx-u*.6,y);g.lineTo(cx+u*.6,y);g.stroke();
+    for(let k=0;k<6;k++){const x=cx-u*.6+((now*.00005*(1+i%3)+k/6+i*.13)%1)*u*1.2;g.fillStyle='rgba(224,21,111,.5)';g.fillRect(x,y-2,8,4)}}
+  g.restore();
+}
+function bgRoute(a,prog){
+  if(a<=0)return;const {cx,cy,u}=stage();g.save();g.globalAlpha=a;
+  g.setLineDash([6,8]);g.strokeStyle='rgba(43,42,51,.35)';g.lineWidth=2;g.beginPath();
+  ROUTE.forEach((p,i)=>{const x=cx+p[0]*u,y=cy+p[1]*u;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.setLineDash([]);
+  g.strokeStyle=PINK;g.lineWidth=1.6;g.beginPath();const n=40;for(let i=0;i<=n;i++){const t=prog*i/n,q=routeAt(t);const x=cx+q[0]*u,y=cy+q[1]*u;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+  ROUTE.forEach((p,i)=>{const x=cx+p[0]*u,y=cy+p[1]*u;const done=prog*(ROUTE.length-1)>=i-.02;
+    g.beginPath();g.arc(x,y,7,0,6.2832);g.fillStyle='#fff';g.fill();g.strokeStyle=done?PINK:PEN;g.lineWidth=done?2:1.2;g.stroke();
+    txt(i===0?SEC.start:'Parada '+i,x,y-14,'600 11px Inter, sans-serif',done?'#1b1a1f':'#8a857e','center')});
+  g.restore();
+}
+function bgPipeline(a){
+  if(a<=0)return;const {cx,cy,u}=stage();const names=['Pedido','Producción','Etiqueta','Ruta','Factura'];
+  g.save();g.globalAlpha=a;const r=u*.47;
+  names.forEach((nm,i)=>{const an=-Math.PI/2+i*2*Math.PI/5;const x=cx+Math.cos(an)*r,y=cy+Math.sin(an)*r*.9;
+    const an2=-Math.PI/2+(i+1)*2*Math.PI/5;const x2=cx+Math.cos(an2)*r,y2=cy+Math.sin(an2)*r*.9;
+    g.strokeStyle='rgba(224,21,111,.45)';g.lineWidth=1.5;g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();
+    g.beginPath();g.arc(x,y,u*.045,0,6.2832);g.fillStyle='#fff';g.fill();g.strokeStyle=PINK;g.stroke();
+    txt(String(i+1),x,y+u*.012,`700 ${u*.032}px Inter, sans-serif`,'#141319','center');
+    txt(nm,x,y+u*.085,`600 ${Math.max(11,u*.026)}px Inter, sans-serif`,'#3a3842','center')});
+  g.restore();
+}
 
-<footer>
-  <div class="in"><span>Mr. Espejo · Andrés Espejo · Córdoba</span><span><a href="mailto:andres.espejo@me.com">andres.espejo@me.com</a> · <a href="https://www.linkedin.com/in/andres-espejo/">LinkedIn</a> · <a href="https://www.instagram.com/misterespejo/">Instagram</a> · misterespejo.com</span></div>
-</footer>
+/* ---------- mezcla de estados ---------- */
+function lerpSt(a,b,t){return{x:L(a.x,b.x,t),y:L(a.y,b.y,t),w:L(a.w,b.w,t),h:L(a.h,b.h,t),r:L(a.r,b.r,t)}}
+function weights(f){ // f = posición continua 0..NS-1 ; peso por paso
+  return i=>cl(1-Math.abs(f-i),0,1);
+}
+let F=0,FS=0;
+function progress(){
+  const st=document.getElementById('story').getBoundingClientRect();
+  const vh=innerHeight;const raw=cl(-st.top/vh,0,NS-1);
+  const i=Math.floor(raw),fr=raw-i;const t=sm(cl((fr-.3)/.55,0,1));
+  return{f:i+t,i,fr};
+}
+/* ---------- trazo de rotulador que recorre las pantallas ---------- */
+const tz1=document.getElementById('tz1'),tz2=document.getElementById('tz2'),tzn=document.getElementById('tzn'),tsv=document.getElementById('trazo');
+let TZ=null;
+/* recorrido dibujado a mano: x en fracción del ancho, y en pantallas */
+const WAY=[[-.12,.58],[.12,.78],[.36,1.0],[.45,1.28],[.53,1.42],[.48,1.54],[.40,1.46],[.45,1.36],[.56,1.5],[.64,1.76],[.9,1.96],[1.18,2.12],
+  [1.25,2.6],[1.22,3.2],[.86,3.4],[.56,3.62],[.47,3.92],[.30,4.18],[.08,4.42],[-.2,4.58],
+  [-.25,5.2],[-.18,5.74],[.12,5.9],[.38,6.06],[.46,6.3],[.51,6.46],[.46,6.57],[.39,6.49],[.46,6.4],[.55,6.62],[.5,6.9],[.47,7.1],[.62,7.35],[.52,7.7],
+  [.40,7.92],[.30,8.2],[.40,8.36],[.52,8.44],[.47,8.56],[.40,8.48],[.50,8.46],[.62,8.6],[.75,8.9]];
+const NOTAS=[[.29,1.74,'aquí se escapa el dinero',-.06],[.2,3.86,'calculado, no adivinado ✓',.04],[.27,4.3,'lote, fecha y referencia',-.05],[.33,6.8,'¡cobrado!',-.08],[.25,8.48,'← tu turno',-.04]];
+function buildTrazo(){
+  const vh=innerHeight,ww=W||innerWidth;const pts=[],ymax=[];let ym=-1e9;
+  const P=WAY.map(q=>[q[0]*ww,q[1]*vh]);
+  for(let k=0;k<P.length-1;k++){const p0=P[Math.max(0,k-1)],p1=P[k],p2=P[k+1],p3=P[Math.min(P.length-1,k+2)];
+    for(let j=0;j<24;j++){const t=j/24,t2=t*t,t3=t2*t;
+      const x=.5*(2*p1[0]+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3);
+      const y=.5*(2*p1[1]+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3);
+      pts.push([x,y]);ym=Math.max(ym,y);ymax.push(ym)}}
+  TZ={pts,ymax,vh};
+}
+function idxAt(y){const a=TZ.ymax;let lo=0,hi=a.length-1;if(y<a[0])return -1;while(lo<hi){const m=(lo+hi+1)>>1;a[m]<=y?lo=m:hi=m-1}return lo}
+buildTrazo();addEventListener('resize',buildTrazo);
+function drawTrazo(){
+  if(!TZ)return;const top=document.getElementById('story').getBoundingClientRect().top;
+  const endY=-top+innerHeight*.62;const i=idxAt(endY);if(i<1)return;
+  const i0=Math.max(0,idxAt(-top-innerHeight*.4));
+  g.save();g.lineCap='round';g.lineJoin='round';
+  for(const [lw,col,dx,dy] of [[17,'rgba(224,21,111,.7)',0,0],[3,'rgba(150,8,70,.35)',3,3],[2,'rgba(255,255,255,.25)',-3,-4]]){
+    g.beginPath();for(let k=i0;k<=i;k++){const q=TZ.pts[k];k===i0?g.moveTo(q[0]+dx,q[1]+top+dy):g.lineTo(q[0]+dx,q[1]+top+dy)}
+    g.lineWidth=lw;g.strokeStyle=col;g.stroke()}
+  const q=TZ.pts[i];if(q[0]>-20&&q[0]<W+20){g.beginPath();g.arc(q[0],q[1]+top,10,0,6.2832);g.fillStyle='#e0156f';g.fill()}
+  /* notas manuscritas: aparecen cuando el trazo llega */
+  for(const n of NOTAS){const ny=n[1]*TZ.vh;const k=cl((endY-ny)/(TZ.vh*.12),0,1);if(k<=0)continue;const y=ny+top;if(y<-60||y>H+60)continue;
+    g.save();g.translate(n[0]*W,y);g.rotate(n[3]);g.globalAlpha=k;g.font='700 30px Caveat, cursive';g.fillStyle='#1b1a1f';
+    const t=n[2].slice(0,Math.ceil(n[2].length*k));g.fillText(t,0,0);g.restore()}
+  g.restore();
+}
+function frame(now){
+  const pr=progress();F=pr.f;FS=L(FS,F,reduce?1:.14);
+  const f=FS,i=Math.min(NS-2,Math.floor(f)),t=f-i,w=weights(f);
+  if(!TEX||TEX.width!==W||TEX.height!==H)paperTex();g.drawImage(TEX,0,0,W,H);
+  /* caos */
+  if(!reduce)for(const p of P){p.x+=p.vx;p.y+=p.vy;p.a+=p.va;if(p.x<-.02)p.x=1.02;if(p.x>1.02)p.x=-.02;if(p.y<-.02)p.y=1.02;if(p.y>1.02)p.y=-.02}
+  const chaosA=cl(1.6-f,0,1);
+  bgChaos(chaosA,now);
+  bgLanes(w(3),now);
+  drawTrazo();
+  const routeProg=f<4.5?0:f<5?0:cl(pr.i===5?pr.fr*1.6:f>5?1:0,0,1);
+  bgRoute(w(5),routeProg);
+  /* protagonista */
+  const A=S[i],B=S[i+1];let geo=lerpSt(A,B,t);
+  if(f>4.5&&f<5.5){const q=routeAt(routeProg);const k=1-Math.abs(f-5)*2;geo.x=L(geo.x,q[0],cl(k*1.6,0,1));geo.y=L(geo.y,q[1]-.05,cl(k*1.6,0,1))}
+  if(f<1.6&&!reduce){geo.r+=Math.sin(now*.0016)*.03*(1.6-f);geo.y+=Math.sin(now*.0011)*.01}
+  const sub=pr.fr;
+  const GA=Object.assign({},geo,{kind:A.kind}),GB=Object.assign({},geo,{kind:B.kind});
+  if(A.kind===B.kind||t<=0){drawBody(GA,1,sub)}
+  else{ /* se borra lo anterior, se dibuja el boceto y se construye */
+    drawBody(GA,1-cl(t/.3,0,1),sub);
+    drawSketch(GB,cl((t-.1)/.5,0,1),1-cl((t-.75)/.25,0,1));
+    drawBody(GB,cl((t-.5)/.4,0,1),sub);
+  }
+  /* escape de dinero */
+  const leaking=f<1.7;
+  if(leaking&&!reduce&&now>nextLeak){nextLeak=now+300+R()*450;const L0=LOSS[(R()*LOSS.length)|0];
+    const x=MOB?R()*W:L(W*.42,W*.96,R()),y=MOB?L(H*.08,H*.6,R()):L(H*.12,H*.9,R());leaks.push({x,y,t:L0[0],v:L0[1],life:1});lost+=L0[1]}
+  for(let k=leaks.length-1;k>=0;k--){const z=leaks[k];z.y-=.45;z.life-=.006;if(z.life<=0||!leaking&&z.life<.9){z.life-=.04}if(z.life<=0){leaks.splice(k,1);continue}
+    g.globalAlpha=Math.min(1,z.life*1.6)*chaosA;txt('−'+z.v+' €',z.x,z.y,'700 24px Caveat, cursive','#d6262f');txt(z.t,z.x,z.y+16,'600 16px Caveat, cursive','#b5484e')}
+  g.globalAlpha=1;
+  /* rasgado del papel con imagen real (paso 7) */
+  drawTear(1,cl((f-6.55)/.45,0,1)*(f<=7?1:cl(1-(f-7)*1.6,0,1)));
+  /* marcador */
+  if(f<1.7){meter.className='meter';mlab.textContent='Se escapa mientras miras';mval.textContent='−'+lost.toLocaleString('es-ES')+' €'}
+  else if(f<5.7){meter.className='meter ok';mlab.textContent='Se escapa ahora';mval.textContent='0 €'}
+  else{meter.className='meter win';mlab.textContent='Cobrado';mval.textContent=SEC.win}
+  /* texto y puntos */
+  const cur=Math.round(f);steps.forEach((s,k)=>s.classList.toggle('on',k===cur));dl.forEach((d,k)=>d.classList.toggle('on',k===cur));
+  hint.style.opacity=pr.f<.2?1:0;
+  {const fuera=document.getElementById('diagnostico').getBoundingClientRect().top<innerHeight*.7;meter.style.opacity=fuera?0:1;document.getElementById('dots').style.opacity=fuera?0:1;}
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 
+/* ---------- cifras reales: cuentan hacia arriba al aparecer ---------- */
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+  e.target.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n;if(!n)return;const t0=performance.now();
+    const tick=t=>{const k=Math.min(1,(t-t0)/1600),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=(b.dataset.pre||'')+v.toLocaleString('es-ES');if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}),{threshold:.4});
+  document.querySelectorAll('.cifras').forEach(c=>io.observe(c))}
+
+/* ---------- embudo: cuatro preguntas, primer paso y datos ---------- */
+{
+const F=document.getElementById('dform'),QS=[...F.querySelectorAll('.dq')],bar=document.getElementById('dbar'),back=document.getElementById('dback');
+const A={sector:'',tam:'',entrada:[],dolor:''};let qi=0;
+function show(i){qi=i;QS.forEach((q,k)=>q.classList.toggle('on',k===i));bar.style.width=Math.min(100,i/4*100)+'%';back.hidden=!(i>0&&i<5)}
+const PASO={
+ 'Copiar datos de un sitio a otro':'Que cada pedido entre <b>una sola vez</b> y llegue solo a quien lo necesita. Es lo que más horas devuelve y lo primero que se nota.',
+ 'Saber qué y cuánto fabricar':'Que la producción se calcule <b>a partir de los pedidos y del stock</b>: una orden clara cada día, sin cuentas a mano.',
+ 'Stock y almacén':'Saber <b>qué hay, dónde y de qué lote</b> en cada momento, para no comprar de más ni quedarte corto.',
+ 'Repartos y rutas':'Rutas ordenadas, carga por furgoneta y <b>albarán firmado en la tablet</b>: nadie llama para preguntar por dónde va lo suyo.',
+ 'Facturar y cobrar':'Que <b>lo entregado se facture solo</b>, sin imprimir nada, y ver de un vistazo qué falta por cobrar.'};
+function resultado(){let t=PASO[A.dolor]||'';
+  const ent=A.entrada;if(ent.some(x=>['WhatsApp','En papel','Teléfono','Correo'].includes(x))&&A.dolor!=='Copiar datos de un sitio a otro')t+=' Y, de paso, que los pedidos que hoy llegan por '+ent.filter(x=>x!=='Tienda online'&&x!=='Un programa de gestión').map(x=>x==='WhatsApp'?x:x.toLowerCase()).join(', ').replace(/, ([^,]*)$/,' o $1')+' <b>entren solos</b> en el sistema.';
+  document.getElementById('rtext').innerHTML=t}
+F.querySelectorAll('.opts').forEach(box=>{const multi=box.hasAttribute('data-multi');const key=box.closest('.dq').dataset.q;
+  box.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{
+    if(multi){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);A[key]=[...box.querySelectorAll('[aria-pressed=true]')].map(x=>x.textContent)}
+    else{box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));A[key]=b.textContent;
+      if(key==='dolor')resultado();setTimeout(()=>show(qi+1),220)}})})});
+F.querySelector('[data-next]').addEventListener('click',()=>show(qi+1));
+back.addEventListener('click',()=>show(Math.max(0,qi-1)));
+F.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(F));const err=document.getElementById('derr');
+  if(!d.nombre||!d.empresa||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo||'')){err.textContent='Falta tu nombre, la empresa o un correo válido.';return}
+  if(!d.acepto){err.textContent='Marca la casilla de privacidad para poder escribirte.';return}err.textContent='';
+  const datos={...A,entrada:A.entrada.join(', '),nombre:d.nombre,empresa:d.empresa,correo:d.correo,telefono:d.telefono||''};
+  /* PENDIENTE: enviar a un servicio de formularios (aún sin elegir). Mientras, se abre un correo ya rellenado. */
+  const cuerpo=Object.entries(datos).map(([k,v])=>k+': '+v).join('\n');
+  location.href='mailto:andres.espejo@me.com?subject='+encodeURIComponent('Mi primer paso · '+d.empresa)+'&body='+encodeURIComponent(cuerpo);
+  show(5)});
+document.querySelectorAll('.abrelegal').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('legal').showModal()}));
+show(0);
+}
+})();
+</script>
+<dialog id="legal" class="legal"><form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form>
+<h3>Aviso legal</h3>
+<p>Titular de esta web: Andrés Espejo («Mr. Espejo»). Contacto: <a href="mailto:andres.espejo@me.com">andres.espejo@me.com</a>.</p>
+<h3>Política de privacidad</h3>
+<p><b>Responsable:</b> Andrés Espejo · <a href="mailto:andres.espejo@me.com">andres.espejo@me.com</a>.</p>
+<p><b>Qué datos y para qué:</b> el nombre, la empresa, el correo, el teléfono (si lo das) y tus respuestas a las cuatro preguntas, solo para contestarte y prepararte una propuesta.</p>
+<p><b>Base legal:</b> tu consentimiento al marcar la casilla y, si me pides una propuesta, la aplicación de medidas precontractuales (art. 6.1.a y 6.1.b del RGPD).</p>
+<p><b>Cómo llegan:</b> el formulario no guarda nada en esta web; abre tu programa de correo con el mensaje ya escrito y eres tú quien lo envía.</p>
+<p><b>Cuánto tiempo:</b> lo necesario para atenderte; si no llegamos a trabajar juntos, los borro en un plazo máximo de un año.</p>
+<p><b>A quién se ceden:</b> a nadie. Los correos se reciben en el servicio de correo de Apple (iCloud) y la web está alojada en GitHub Pages, que registra datos técnicos de la visita como la IP.</p>
+<p><b>Tus derechos:</b> puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo al correo de arriba, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+<p><b>Cookies:</b> esta web no usa cookies ni herramientas de seguimiento, y las tipografías se sirven desde la propia web.</p>
+</dialog>
 </body>
 </html>
