@@ -190,7 +190,7 @@ html,body{overflow-x:clip}
 .svc .resp{margin-top:auto;padding-top:16px;font-family:Kalam,cursive;font-size:17px;color:#0d5f5b;line-height:1.15}
 .svc.fin{background:#0d5f5b;color:#fff;border-color:#0d5f5b}.svc.fin p{color:#e6f0ef}.svc.fin small{color:#bfe0dc}.svc.fin .btn{background:#fff;color:#0d5f5b;border-color:#fff;align-self:flex-start;margin-top:auto}
 .hzbar{position:absolute;left:clamp(22px,6vw,96px);right:clamp(22px,6vw,96px);bottom:5vh;height:2px;background:#1b1a1f14}.hzbar i{display:block;height:100%;width:0;background:#0d5f5b}
-.foto{margin:0 0 18px;width:clamp(96px,11vw,150px);background:#fff;padding:7px 7px 4px;box-shadow:0 10px 24px -14px #3a2a1a80;transform:rotate(-3deg);position:relative}
+.foto{margin:0 0 22px;width:clamp(170px,17vw,250px);background:#fff;padding:7px 7px 4px;box-shadow:0 10px 24px -14px #3a2a1a80;transform:rotate(-3deg);position:relative}
 .foto::before{content:"";position:absolute;left:50%;top:-10px;width:54px;height:18px;margin-left:-27px;background:#d9a52166;transform:rotate(2deg)}
 .foto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#e4ded3}
 .foto figcaption{font:700 14px Kalam,cursive;color:#2b2a33;text-align:center;padding-top:2px}
@@ -235,18 +235,17 @@ html,body{overflow-x:clip}
 .ficha .navf{font:600 12.5px "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;background:none;border:0;color:#1b1a1f;cursor:pointer;padding:8px 4px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:700px){.ficha .fcab{padding:30px 22px 20px}.ficha .fcuerpo{grid-template-columns:1fr;padding:22px 22px 28px}}
 
-/* albarán de contacto: se firma como en la tablet del reparto */
-.firma{margin:16px 0 4px;border:1.5px solid #1b1a1f;border-radius:4px;background:#fffdf8;max-width:520px}
-.firma .fcab2,.firma .fpie2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 12px;font:600 11.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#4a4650}
-.firma .fcab2{border-bottom:1px dashed #1b1a1f40}.firma .fpie2{border-top:1px dashed #1b1a1f40;text-transform:none;letter-spacing:0;font:500 13px "IBM Plex Sans",system-ui,sans-serif}
-.firma .fpie2 small{color:#7a7480}
-.firma canvas{display:block;width:100%;height:120px;touch-action:none;cursor:crosshair;background:linear-gradient(transparent 86px,#1b1a1f26 86px,#1b1a1f26 87px,transparent 87px)}
-.firma button{font:600 12px "IBM Plex Mono",ui-monospace,monospace;background:none;border:0;text-decoration:underline;cursor:pointer;color:#1b1a1f;padding:4px}
-.sello{position:relative;display:inline-block;margin:6px 0 14px;padding:12px 16px 10px;border:1.5px solid #1b1a1f;background:#fffdf8;border-radius:4px;max-width:340px}
-.sello img{display:block;width:240px;max-width:100%;height:auto}
-.sello small{display:block;font:600 11px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;color:#4a4650;text-transform:uppercase}
-.sello b{position:absolute;right:-14px;top:12px;transform:rotate(-12deg);font:700 15px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;color:#0d5f5b;border:2.5px solid #0d5f5b;border-radius:6px;padding:4px 9px;background:#fffdf8e6;animation:sellar .45s cubic-bezier(.2,1.6,.4,1) both .15s}
-@keyframes sellar{from{transform:rotate(-12deg) scale(2.2);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+/* encargo recibido, firmado por Andrés */
+.sello{position:relative;display:block;margin:6px 0 14px;padding:0;border:1.5px solid #1b1a1f;background:#fffdf8;border-radius:4px;max-width:420px}
+.sello .scab{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1px dashed #1b1a1f40;font:600 11.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.sello dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;padding:12px 14px 4px;font-size:14px}
+.sello dt{font:600 11px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#6d6862;padding-top:2px}
+.sello dd{margin:0;color:#1b1a1f;font-weight:500}
+.sello .sfirma{padding:2px 14px 12px}
+.sello canvas{display:block;width:280px;max-width:100%;height:75px;border-bottom:1px solid #1b1a1f40}
+.sello .sfirma span{display:block;font:500 12px "IBM Plex Sans",system-ui,sans-serif;color:#6d6862;margin-top:4px}
+.sello b{position:absolute;right:16px;bottom:34px;transform:rotate(-12deg) scale(1.6);opacity:0;font:700 15px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;color:#0d5f5b;border:2.5px solid #0d5f5b;border-radius:6px;padding:4px 10px;transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.sello.ya b{opacity:.9;transform:rotate(-12deg) scale(1)}
 
 /* ---------- móvil cuidado ---------- */
 @media (max-width:820px){
@@ -444,9 +443,6 @@ html,body{overflow-x:clip}
           </div>
           <label class="chk"><input type="checkbox" name="acepto" required> Acepto que Andrés Espejo use estos datos solo para responderme. <a href="#" id="privlink" class="abrelegal">Política de privacidad</a></label>
           <input type="checkbox" name="botcheck" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="firma" id="firma"><div class="fcab2"><span>Albarán de contacto</span><span id="ffecha"></span></div>
-            <canvas id="fpad" role="img" aria-label="Recuadro para firmar con el ratón o con el dedo (opcional)"></canvas>
-            <div class="fpie2"><span>Firma aquí, como en la tablet del reparto <small>(si no, firmo con tu nombre)</small></span><button type="button" id="fborrar">Borrar</button></div></div>
           <p class="err" id="derr" role="alert"></p>
           <button type="submit" class="btn send">Quiero el plano de mi pedido</button>
           <p class="fallback">Sin compromiso. ¿Prefieres escribirme tú? <a href="mailto:andres.espejo@me.com">andres.espejo@me.com</a><button type="button" class="copiar" data-copia="andres.espejo@me.com">Copiar</button></p>
@@ -1254,13 +1250,13 @@ back.addEventListener('click',()=>show(Math.max(0,qi-1)));
 F.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(F));const err=document.getElementById('derr');
   if(!d.nombre||!d.empresa||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo||'')){err.textContent='Falta tu nombre, la empresa o un correo válido.';return}
   if(!d.acepto){err.textContent='Marca la casilla de privacidad para poder escribirte.';return}err.textContent='';
-  const datos={...A,entrada:A.entrada.join(', '),nombre:d.nombre,empresa:d.empresa,correo:d.correo,telefono:d.telefono||'',firma:FIRMA.firmada()?'firmado a mano':'con su nombre'};
+  const datos={...A,entrada:A.entrada.join(', '),nombre:d.nombre,empresa:d.empresa,correo:d.correo,telefono:d.telefono||''};
   /* de dónde viene la visita (sin cookies): parámetros utm y web de origen */
   const q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign'].forEach(k=>{if(q.get(k))datos[k]=q.get(k)});
   if(document.referrer&&!document.referrer.includes(location.host))datos.origen=document.referrer;
   if(CALC.toque)datos.calculadora=CALC.euros.toLocaleString('es-ES')+' €/año ('+CALC.horas+' h)';
   const cuerpo=Object.entries(datos).map(([k,v])=>k+': '+v).join('\n');
-  const mail=()=>{window.lbMedir&&lbMedir('formulario_correo');location.href='mailto:andres.espejo@me.com?subject='+encodeURIComponent('Mi primer paso · '+d.empresa)+'&body='+encodeURIComponent(cuerpo);document.getElementById('okmail').hidden=false;FIRMA.sellar(d.nombre);show(5)};
+  const mail=()=>{window.lbMedir&&lbMedir('formulario_correo');location.href='mailto:andres.espejo@me.com?subject='+encodeURIComponent('Mi primer paso · '+d.empresa)+'&body='+encodeURIComponent(cuerpo);document.getElementById('okmail').hidden=false;FIRMA.sellar(d.nombre,d.empresa);show(5)};
   /* Envío por Web3Forms (web3forms.com). WEB3FORMS_KEY es la clave de acceso pública de Andrés:
      está hecha para ir en la página y solo sirve para enviarle formularios a su correo.
      Vacía = se abre un correo ya rellenado, como antes. */
@@ -1270,27 +1266,24 @@ F.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(ne
   const bt=F.querySelector('.send');bt.disabled=true;bt.textContent='Enviando…';
   fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
     body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Mi primer paso · '+d.empresa,from_name:'misterespejo.com',email:d.correo,...datos})})
-    .then(r=>r.json()).then(j=>{if(!j.success)throw 0;window.lbMedir&&lbMedir('formulario_enviado');FIRMA.sellar(d.nombre);show(5)}).catch(mail).finally(()=>{bt.disabled=false;bt.textContent='Quiero el plano de mi pedido'})});
+    .then(r=>r.json()).then(j=>{if(!j.success)throw 0;window.lbMedir&&lbMedir('formulario_enviado');FIRMA.sellar(d.nombre,d.empresa);show(5)}).catch(mail).finally(()=>{bt.disabled=false;bt.textContent='Quiero el plano de mi pedido'})});
 
-/* ---------- firma del albarán de contacto ---------- */
-const FIRMA=(()=>{const cv=document.getElementById('fpad'),cx=cv.getContext('2d');let tinta=0,ult=null;
-  const ajusta=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;const img=tinta?cv.toDataURL():null;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);
-    if(img){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,r.width,r.height);im.src=img}};
-  const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,e.pressure||.5]};
-  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ult=pos(e);e.preventDefault()});
-  cv.addEventListener('pointermove',e=>{if(!ult)return;const q=pos(e);cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#23305e';
-    const v=Math.hypot(q[0]-ult[0],q[1]-ult[1]);cx.lineWidth=Math.max(1.4,3.2-v*.08);cx.beginPath();cx.moveTo(ult[0],ult[1]);cx.lineTo(q[0],q[1]);cx.stroke();tinta+=v;ult=q});
-  const fin=()=>{if(ult&&tinta>40&&!FIRMA.medido){FIRMA.medido=1;window.lbMedir&&lbMedir('firma_albaran')}ult=null};
-  cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
-  document.getElementById('fborrar').addEventListener('click',()=>{const r=cv.getBoundingClientRect();cx.clearRect(0,0,r.width,r.height);tinta=0});
-  const f=new Date();document.getElementById('ffecha').textContent=f.toLocaleDateString('es-ES');
-  new ResizeObserver(ajusta).observe(cv);
-  return{firmada:()=>tinta>40,
-    conNombre(n){if(tinta>40)return;const r=cv.getBoundingClientRect();cx.clearRect(0,0,r.width,r.height);cx.fillStyle='#23305e';cx.font='700 34px Kalam, cursive';cx.fillText(n.slice(0,26),18,78)},
-    sellar(n){this.conNombre(n);const s=document.getElementById('sello');const h=new Date();
-      s.innerHTML='<small>Albarán firmado · '+h.toLocaleDateString('es-ES')+' · '+h.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'</small><img alt="Tu firma" src="'+cv.toDataURL()+'"><b>FIRMADO</b>';
-      s.hidden=false;document.getElementById('oktext').textContent='Como los más de 4.700 albaranes que ya se firman en la tablet, sin papel. Te escribo yo en cuanto lo lea.';
-      if(typeof SON!=='undefined'&&SON.on&&SON.ctx())SON.campana()}}})();
+/* ---------- encargo recibido, firmado por Andrés ---------- */
+const FIRMA={sellar(n,emp){const s=document.getElementById('sello');const h=new Date();
+  const num='ME-'+String(h.getFullYear()).slice(2)+String(h.getMonth()+1).padStart(2,'0')+'-'+String(Math.floor(1000+Math.random()*9000));
+  const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  s.innerHTML='<div class="scab"><span>Encargo recibido</span><span>'+num+'</span></div>'
+    +'<dl><dt>Cliente</dt><dd>'+esc(emp||n)+'</dd><dt>Encargo</dt><dd>El plano de tu pedido</dd><dt>Recibido</dt><dd>'+h.toLocaleDateString('es-ES')+' · '+h.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'</dd></dl>'
+    +'<div class="sfirma"><canvas width="560" height="150" aria-label="Firma de Andrés Espejo"></canvas><span>Andrés Espejo · Mr. Espejo</span></div><b>RECIBIDO</b>';
+  s.hidden=false;document.getElementById('oktext').textContent='Queda apuntado. Te escribo yo en cuanto lo lea, normalmente en un día laborable.';
+  const cv=s.querySelector('canvas'),cx=cv.getContext('2d');
+  const dibuja=k=>{cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,560,150);cx.save();cx.beginPath();cx.rect(0,0,560*Math.min(1,k*1.25),150);cx.clip();
+    cx.setTransform(2,0,-.5,2,30,0);cx.fillStyle='#23305e';cx.font='700 34px Kalam, cursive';cx.fillText('Andrés Espejo',14,46);cx.restore();
+    const u=Math.max(0,(k-.8)/.2);if(u>0){cx.save();cx.setTransform(2,0,0,2,0,0);cx.strokeStyle='#23305e';cx.lineWidth=1.8;cx.lineCap='round';cx.beginPath();
+      for(let i=0;i<=40*u;i++){const t=i/40,x=20+t*215,y=60-Math.sin(t*Math.PI*1.1)*6+t*2;i?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();cx.restore()}};
+  const t0=performance.now(),D=reduce?1:1400;const paso=now=>{const k=Math.min(1,(now-t0)/D);dibuja(k);if(k<1)requestAnimationFrame(paso);else s.classList.add('ya')};
+  (document.fonts?document.fonts.load('700 34px Kalam'):Promise.resolve()).then(()=>requestAnimationFrame(paso));
+  if(typeof SON!=='undefined'&&SON.on&&SON.ctx())setTimeout(()=>SON.campana(),D)}};
 document.querySelectorAll('.copiar').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copia).then(()=>{b.textContent='Copiado ✓'})}));
 document.querySelectorAll('.abrelegal').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('legal').showModal()}));
 show(0);
