@@ -150,6 +150,7 @@ html,body{overflow-x:clip}
   .mcta.on{transform:none}
   #s0 .btn,.hint{display:none}
 }
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 </style>
 </head>
 <body>
@@ -297,6 +298,7 @@ html,body{overflow-x:clip}
             <label>Teléfono <small>(opcional)</small><input name="telefono" type="tel" autocomplete="tel"></label>
           </div>
           <label class="chk"><input type="checkbox" name="acepto" required> Acepto que Andrés Espejo use estos datos solo para responderme. <a href="#" id="privlink" class="abrelegal">Política de privacidad</a></label>
+          <input type="checkbox" name="botcheck" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="err" id="derr" role="alert"></p>
           <button type="submit" class="btn send">Quiero que me escribas</button>
           <p class="fallback">Sin compromiso. ¿Prefieres escribirme tú? <a href="mailto:andres.espejo@me.com">andres.espejo@me.com</a><button type="button" class="copiar" data-copia="andres.espejo@me.com">Copiar</button></p>
@@ -784,12 +786,16 @@ F.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(ne
   if(CALC.toque)datos.calculadora=CALC.euros.toLocaleString('es-ES')+' €/año ('+CALC.horas+' h)';
   const cuerpo=Object.entries(datos).map(([k,v])=>k+': '+v).join('\n');
   const mail=()=>{location.href='mailto:andres.espejo@me.com?subject='+encodeURIComponent('Mi primer paso · '+d.empresa)+'&body='+encodeURIComponent(cuerpo);document.getElementById('okmail').hidden=false;show(5)};
-  /* FORM_ENDPOINT: dirección de un servicio de formularios (p. ej. Formspree o Web3Forms). Vacía = se abre un correo ya rellenado. */
-  const FORM_ENDPOINT='';
-  if(!FORM_ENDPOINT){mail();return}
+  /* Envío por Web3Forms (web3forms.com). WEB3FORMS_KEY es la clave de acceso pública de Andrés:
+     está hecha para ir en la página y solo sirve para enviarle formularios a su correo.
+     Vacía = se abre un correo ya rellenado, como antes. */
+  const WEB3FORMS_KEY='';
+  if(d.botcheck)return; /* casilla trampa: solo la rellenan los robots */
+  if(!WEB3FORMS_KEY){mail();return}
   const bt=F.querySelector('.send');bt.disabled=true;bt.textContent='Enviando…';
-  fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({...datos,_subject:'Mi primer paso · '+d.empresa})})
-    .then(r=>{if(!r.ok)throw 0;show(5)}).catch(mail).finally(()=>{bt.disabled=false;bt.textContent='Quiero que me escribas'})});
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Mi primer paso · '+d.empresa,from_name:'misterespejo.com',email:d.correo,...datos})})
+    .then(r=>r.json()).then(j=>{if(!j.success)throw 0;window.lbMedir&&lbMedir('Formulario enviado');show(5)}).catch(mail).finally(()=>{bt.disabled=false;bt.textContent='Quiero que me escribas'})});
 document.querySelectorAll('.copiar').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copia).then(()=>{b.textContent='Copiado ✓'})}));
 document.querySelectorAll('.abrelegal').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('legal').showModal()}));
 show(0);
@@ -803,9 +809,9 @@ show(0);
 <p><b>Responsable:</b> Andrés Espejo · <a href="mailto:andres.espejo@me.com">andres.espejo@me.com</a>.</p>
 <p><b>Qué datos y para qué:</b> el nombre, la empresa, el correo, el teléfono (si lo das) y tus respuestas a las cuatro preguntas, solo para contestarte y prepararte una propuesta.</p>
 <p><b>Base legal:</b> tu consentimiento al marcar la casilla y, si me pides una propuesta, la aplicación de medidas precontractuales (art. 6.1.a y 6.1.b del RGPD).</p>
-<p><b>Cómo llegan:</b> el formulario no guarda nada en esta web; abre tu programa de correo con el mensaje ya escrito y eres tú quien lo envía.</p>
+<p><b>Cómo llegan:</b> esta web no guarda nada. Al pulsar «Quiero que me escribas», tus datos viajan por Web3Forms, un servicio que solo los reenvía a mi correo. Si ese envío falla, se abre tu programa de correo con el mensaje ya escrito y eres tú quien lo envía.</p>
 <p><b>Cuánto tiempo:</b> lo necesario para atenderte; si no llegamos a trabajar juntos, los borro en un plazo máximo de un año.</p>
-<p><b>A quién se ceden:</b> a nadie. Los correos se reciben en el servicio de correo de Apple (iCloud) y la web está alojada en GitHub Pages, que registra datos técnicos de la visita como la IP.</p>
+<p><b>A quién se ceden:</b> a nadie. Me ayudan, como encargados del tratamiento: Web3Forms, que reenvía el formulario a mi correo; el servicio de correo de Apple (iCloud), donde lo recibo; y GitHub Pages, que aloja la web y registra datos técnicos de la visita como la IP.</p>
 <p><b>Tus derechos:</b> puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo al correo de arriba, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
 <p><b>Cookies:</b> esta web no usa cookies ni herramientas de seguimiento, y las tipografías se sirven desde la propia web.</p>
 </dialog>
