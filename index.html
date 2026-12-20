@@ -158,6 +158,24 @@ html,body{overflow-x:clip}
 .ckbtn{display:flex;gap:10px}
 .ckbtn button{flex:1;font:600 15px Inter,system-ui,sans-serif;padding:11px 14px;border-radius:999px;border:1.5px solid #1b1a1f;background:#efebe3;color:#1b1a1f;cursor:pointer}
 .ckbtn button:hover{background:#1b1a1f;color:#efebe3}
+
+/* ---------- tramo horizontal: servicios ---------- */
+.hz{position:relative;z-index:3;background:#efebe3}
+.hzpin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.hztrack{position:relative;display:flex;align-items:center;gap:clamp(18px,3vw,40px);padding:0 clamp(22px,6vw,96px);will-change:transform}
+.hzline{position:absolute;left:0;top:0;height:100%;pointer-events:none;overflow:visible}
+.hzline path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hzintro{position:relative;flex:none;width:min(440px,78vw)}
+.hzintro p{font-size:clamp(15px,1.25vw,18.5px);line-height:1.55;color:#4a4650;margin:0}
+.svc{flex:none;position:relative;width:min(340px,78vw);min-height:300px;background:#fff;border:1px solid #1b1a1f22;border-radius:14px;padding:26px 26px 22px;box-shadow:0 14px 40px -24px #3a2a1a66;display:flex;flex-direction:column}
+.svc:nth-child(odd){transform:translateY(-4vh) rotate(-.6deg)}.svc:nth-child(even){transform:translateY(5vh) rotate(.5deg)}
+.svc small{font:600 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0d5f5b}
+.svc h3{font-size:24px;letter-spacing:-.03em;line-height:1.1;margin:10px 0 10px}
+.svc p{margin:0;color:#4a4650;line-height:1.5;font-size:15.5px}
+.svc .resp{margin-top:auto;padding-top:16px;font-family:Caveat,cursive;font-size:21px;color:#0d5f5b;line-height:1.15}
+.svc.fin{background:#0d5f5b;color:#fff;border-color:#0d5f5b}.svc.fin p{color:#e6f0ef}.svc.fin small{color:#bfe0dc}.svc.fin .btn{background:#fff;color:#0d5f5b;border-color:#fff;align-self:flex-start;margin-top:auto}
+.hzbar{position:absolute;left:clamp(22px,6vw,96px);right:clamp(22px,6vw,96px);bottom:5vh;height:2px;background:#1b1a1f14}.hzbar i{display:block;height:100%;width:0;background:#0d5f5b}
+@media (prefers-reduced-motion:reduce){.svc:nth-child(n){transform:none}}
 </style>
 </head>
 <body>
@@ -244,6 +262,28 @@ html,body{overflow-x:clip}
     <a class="btn" href="#diagnostico">Cuéntame tu caso</a><a class="btn g" href="https://www.linkedin.com/in/andres-espejo/" target="_blank" rel="noopener">LinkedIn</a>
   </div></section>
 </main>
+
+<section class="hz" id="servicios" aria-labelledby="stit">
+  <div class="hzpin">
+    <div class="hztrack" id="hztrack">
+      <svg class="hzline" id="hzline" aria-hidden="true"><path id="hzp1"/><path id="hzp2"/></svg>
+      <div class="hzintro">
+        <p class="k">Lo que sé hacer</p>
+        <h2 id="stit">Todo lo que hace falta <em>para que funcione.</em></h2>
+        <p>No vengo de una consultora: vengo de la oficina. Esto es lo que pongo en cada proyecto, de principio a fin. Sigue deslizando →</p>
+      </div>
+      <article class="svc"><small>Programación</small><h3>Apps y webs a medida</h3><p>Aplicaciones para pedidos, producción o reparto, y webs como esta: diseñadas, programadas y publicadas por mí.</p><p class="resp">+4.700 albaranes firmados en una app hecha así</p></article>
+      <article class="svc"><small>Automatización</small><h3>Microsoft 365 y Power Platform</h3><p>Flujos que mueven los datos solos entre correo, SharePoint, Excel y tus programas. Sacar partido a lo que tu empresa ya paga.</p><p class="resp">De la oficina, no de la teoría</p></article>
+      <article class="svc"><small>Gestión</small><h3>ERP y procesos</h3><p>Pedidos, stock, producción y facturación en un solo sitio, con Odoo o con lo que ya uses. Primero el proceso, luego la herramienta.</p><p class="resp">Cada pedido entra una sola vez</p></article>
+      <article class="svc"><small>Inteligencia artificial</small><h3>IA aplicada al día a día</h3><p>Lectura automática de pedidos escritos a mano o por correo, y asistentes que quitan trabajo repetitivo.</p><p class="resp">Nadie vuelve a copiar un pedido</p></article>
+      <article class="svc"><small>Analítica</small><h3>Datos y cuadros de mando</h3><p>Saber qué se vende, qué se pierde y qué se cobra, en una pantalla y sin esperar a fin de mes.</p><p class="resp">Cifras reales, con fecha</p></article>
+      <article class="svc"><small>Marketing</small><h3>Marketing digital</h3><p>Web, buscadores, LinkedIn y medición de cada canal, para que los clientes te encuentren y sepas de dónde vienen.</p><p class="resp">Esta web es la primera prueba</p></article>
+      <article class="svc"><small>Personas</small><h3>Formación y equipos</h3><p>Que lo nuevo se use de verdad: formación práctica a quien lo va a usar cada día y acompañamiento hasta que funciona solo.</p><p class="resp">Lo dejo funcionando, no solo instalado</p></article>
+      <article class="svc fin"><small>Tu turno</small><h3>¿Por dónde empezamos?</h3><p>Cuéntame cómo funciona hoy tu empresa y te digo qué pieza movería primero.</p><a class="btn" href="#diagnostico">Cuéntame tu caso</a></article>
+    </div>
+    <div class="hzbar" aria-hidden="true"><i id="hzbar"></i></div>
+  </div>
+</section>
 
 <section class="blk" id="metodo" aria-labelledby="mtit">
   <div class="dwrap">
@@ -726,7 +766,7 @@ function frame(now){
   /* texto y puntos */
   const cur=Math.round(f);steps.forEach((s,k)=>s.classList.toggle('on',k===cur));dl.forEach((d,k)=>d.classList.toggle('on',k===cur));
   hint.style.opacity=pr.f<.2?1:0;
-  {const fuera=document.getElementById('metodo').getBoundingClientRect().top<innerHeight*.7;meter.style.opacity=fuera?0:1;document.getElementById('dots').style.opacity=fuera?0:1;
+  {const fuera=document.getElementById('servicios').getBoundingClientRect().top<innerHeight*.7;meter.style.opacity=fuera?0:1;document.getElementById('dots').style.opacity=fuera?0:1;
    mcta.classList.toggle('on',document.getElementById('diagnostico').getBoundingClientRect().top>innerHeight*.9&&document.getElementById('diagnostico').getBoundingClientRect().bottom>0)}
   requestAnimationFrame(frame);
 }
@@ -737,6 +777,23 @@ requestAnimationFrame(frame);
   e.target.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n;if(!n)return;const t0=performance.now();
     const tick=t=>{const k=Math.min(1,(t-t0)/1600),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=(b.dataset.pre||'')+String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.');if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}),{threshold:.4});
   document.querySelectorAll('.cifras').forEach(c=>io.observe(c))}
+
+
+/* ---------- tramo horizontal: la página se desliza de lado y el rotulador sigue ---------- */
+{const sec=document.getElementById('servicios'),tr=document.getElementById('hztrack'),sv=document.getElementById('hzline'),p1=document.getElementById('hzp1'),p2=document.getElementById('hzp2'),bar=document.getElementById('hzbar');
+ let dist=0,len=0;
+ function lay(){const w=tr.scrollWidth,h=innerHeight;dist=Math.max(0,w-innerWidth);sec.style.height=(h+dist)+'px';
+   sv.setAttribute('width',w);sv.setAttribute('height',h);sv.style.top=(-tr.getBoundingClientRect().top+sec.querySelector('.hzpin').getBoundingClientRect().top)+'px';
+   /* línea a mano alzada que cruza todas las tarjetas */
+   let d='M -40 '+(h*.5);const n=Math.ceil(w/260);for(let i=1;i<=n;i++){const x=i*260,y=h*(.5+(i%2?-.07:.08))+Math.sin(i*1.7)*h*.03;d+=' Q '+(x-130)+' '+(y+(i%2?-h*.05:h*.05))+' '+x+' '+y}
+   p1.setAttribute('d',d);p2.setAttribute('d',d);len=p1.getTotalLength();
+   for(const [q,c,wd,o] of [[p1,'#0d5f5b',10,.55],[p2,'#08403d',2.2,.35]]){q.style.stroke=c;q.style.strokeWidth=wd;q.style.opacity=o;q.style.strokeDasharray=len}
+   go()}
+ function go(){const r=sec.getBoundingClientRect();const k=dist?Math.min(1,Math.max(0,-r.top/dist)):0;
+   tr.style.transform='translateX('+(-k*dist)+'px)';const seen=(k*dist+innerWidth*.6)/(dist+innerWidth);
+   p1.style.strokeDashoffset=p2.style.strokeDashoffset=len*(1-Math.min(1,Math.max(0,seen)));bar.style.width=(k*100)+'%'}
+ addEventListener('scroll',go,{passive:true});addEventListener('resize',lay);
+ document.fonts&&document.fonts.ready.then(lay);lay()}
 
 /* ---------- calculadora de horas perdidas ---------- */
 const CALC={euros:0,horas:0,toque:false};
