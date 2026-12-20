@@ -909,14 +909,15 @@ function collageFoto(k,x,y,w,h,rot,a,pr){const im=CIMG[k];if(!im||!im.complete||
 /* recortes pegados sobre el lienzo: PNG con fondo transparente en img/recortes/ (se generan con recortar.py).
    [archivo, x, y (fracción de pantalla, centro), ancho (fracción del ancho), giro]; solo se cargan los de REC_HAY */
 const REC_HAY=[];
+const PAPELES=['#e3a92b','#0d5f5b','#e3a92b','#2f5d8a','#7a8f2a'];
 const RECORTES={
- 0:[['r0a',.88,.2,.15,-.12],['r0b',.07,.17,.11,.1]],
- 1:[['r1a',.9,.2,.14,.09],['r1b',.83,.84,.13,-.07]],
+ 0:[['r0a',.88,.3,.15,-.12],['r0b',.07,.17,.11,.1]],
+ 1:[['r1a',.9,.32,.14,.09],['r1b',.83,.84,.13,-.07]],
  2:[['r2a',.9,.78,.15,-.06],['r2b',.07,.15,.1,.08]],
- 3:[['r3a',.9,.2,.15,.07],['r3b',.86,.82,.12,-.1]],
+ 3:[['r3a',.9,.32,.15,.07],['r3b',.86,.82,.12,-.1]],
  4:[['r4a',.9,.8,.13,.11],['r4b',.07,.15,.1,-.06]],
- 5:[['r5a',.88,.17,.17,-.05],['r5b',.9,.84,.12,.08]],
- 6:[['r6a',.9,.2,.14,.08],['r6b',.07,.16,.11,-.09]]};
+ 5:[['r5a',.88,.3,.17,-.05],['r5b',.9,.84,.12,.08]],
+ 6:[['r6a',.9,.32,.14,.08],['r6b',.07,.16,.11,-.09]]};
 const RIMG={};REC_HAY.forEach(n=>{const im=new Image();im.src='img/recortes/'+n+'.png';RIMG[n]=im});
 function drawRecortes(f){if(!REC_HAY.length)return;
   for(const k in RECORTES){const d=f-k,a=cl(1-Math.abs(d)*2.2,0,1);if(a<=0)continue;
@@ -926,9 +927,13 @@ function drawRecortes(f){if(!REC_HAY.length)return;
       const ww=MOB?Math.min(W*.34,150):Math.max(130,Math.min(W*w,300)),hh=ww*im.naturalHeight/im.naturalWidth;
       const cx=MOB?W*.8:W*x,cy=MOB?H*.15:H*y;
       g.save();g.globalAlpha=a*cl(e*1.6,0,1);g.translate(cx,cy-(1-e)*40);g.rotate(rot+(1-e)*.25);const sc=1+(1-e)*.18;g.scale(sc,sc);
-      g.shadowColor='rgba(40,25,10,.3)';g.shadowBlur=14+(1-e)*24;g.shadowOffsetY=6+(1-e)*18;
-      g.drawImage(im,-ww/2,-hh/2,ww,hh);g.shadowColor='transparent';
-      if(j===0){g.translate(0,-hh/2+2);g.rotate(-rot*2);g.fillStyle='rgba(232,224,200,.72)';g.fillRect(-26,-8,52,16)}
+      /* papel de color cortado a tijera detrás de la foto en blanco y negro */
+      const sd=+k*7+j*3,nv=8+(sd%3),ox=-ww*.08,oy=hh*.05;g.beginPath();
+      for(let v=0;v<nv;v++){const an=v/nv*Math.PI*2+hash(sd+v)*.35,rr=1.1+hash(sd*3+v)*.14;
+        const X=ox+Math.cos(an)*ww/2*rr,Y=oy+Math.sin(an)*hh/2*rr;v?g.lineTo(X,Y):g.moveTo(X,Y)}g.closePath();
+      g.shadowColor='rgba(40,25,10,.28)';g.shadowBlur=12+(1-e)*24;g.shadowOffsetY=5+(1-e)*18;
+      g.fillStyle=PAPELES[(sd)%PAPELES.length];g.fill();g.shadowColor='transparent';
+      g.filter='grayscale(1) contrast(1.12) brightness(1.04)';g.drawImage(im,-ww/2,-hh/2,ww,hh);g.filter='none';
       g.restore()})}}
 function drawIlus(f){drawRecortes(f);
   for(const k in IL){const d=f-k;const a=cl(1-Math.abs(d)*2.4,0,1);if(a<=0)continue;
