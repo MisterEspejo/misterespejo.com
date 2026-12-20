@@ -7,7 +7,7 @@
 <meta name="description" content="Andrés Espejo (Mr. Espejo) digitaliza los procesos de empresas medianas que crecen: pedidos, producción, etiquetas, reparto y facturación en un solo sitio. Papel cero.">
 <meta property="og:title" content="Mr. Espejo · Del caos al orden">
 <meta property="og:description" content="Digitalización de procesos para empresas que crecen. Sigue un pedido de principio a fin.">
-<meta property="og:image" content="https://misterespejo.com/img/real-1.jpg">
+<meta property="og:image" content="https://misterespejo.com/img/real-2.jpg">
 <meta property="og:url" content="https://misterespejo.com/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://misterespejo.com/">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"ProfessionalService","@id":"https://misterespejo.com/#negocio","name":"Mr. Espejo · Digitalización de procesos","url":"https://misterespejo.com/","image":"https://misterespejo.com/img/real-1.jpg","description":"Digitalización de procesos para empresas que crecen: pedidos, producción, etiquetas, reparto y facturación en un solo sitio.","founder":{"@type":"Person","name":"Andrés Espejo","sameAs":["https://www.linkedin.com/in/andres-espejo/"]},"email":"andres.espejo@me.com","address":{"@type":"PostalAddress","addressLocality":"Córdoba","addressCountry":"ES"},"areaServed":{"@type":"Country","name":"España"},"knowsAbout":["Digitalización de procesos","Odoo","Microsoft 365","Trazabilidad","Planificación de rutas","Automatización de facturación"]},
+ {"@type":"ProfessionalService","@id":"https://misterespejo.com/#negocio","name":"Mr. Espejo · Digitalización de procesos","url":"https://misterespejo.com/","image":"https://misterespejo.com/img/real-2.jpg","description":"Digitalización de procesos para empresas que crecen: pedidos, producción, etiquetas, reparto y facturación en un solo sitio.","founder":{"@type":"Person","name":"Andrés Espejo","sameAs":["https://www.linkedin.com/in/andres-espejo/"]},"email":"andres.espejo@me.com","address":{"@type":"PostalAddress","addressLocality":"Córdoba","addressCountry":"ES"},"areaServed":{"@type":"Country","name":"España"},"knowsAbout":["Digitalización de procesos","Odoo","Microsoft 365","Trazabilidad","Planificación de rutas","Automatización de facturación"]},
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"¿Tengo que tirar los programas que ya uso?","acceptedAnswer":{"@type":"Answer","text":"No de entrada. Primero miramos lo que ya tienes y lo que funciona se queda. Solo se cambia lo que hace perder tiempo o dinero."}},
   {"@type":"Question","name":"¿Mi empresa es demasiado pequeña para esto?","acceptedAnswer":{"@type":"Answer","text":"Si llegan pedidos, se fabrica o se reparte y alguien copia datos a mano, ya hay algo que ordenar. Se empieza por la parte que más duele, a la medida de tu tamaño."}},
@@ -152,6 +152,12 @@ html,body{overflow-x:clip}
   #s0 .btn,.hint{display:none}
 }
 .trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ckb{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:560px;margin:0 auto;background:#efebe3;border:1px solid #1b1a1f;border-radius:6px;padding:16px 18px;box-shadow:0 18px 40px -18px #0006;font:400 14.5px/1.5 Inter,system-ui,sans-serif;color:#1b1a1f}
+.ckb[hidden]{display:none}
+.ckb p{margin:0 0 12px}.ckb a{color:#0d5f5b}
+.ckbtn{display:flex;gap:10px}
+.ckbtn button{flex:1;font:600 15px Inter,system-ui,sans-serif;padding:11px 14px;border-radius:999px;border:1.5px solid #1b1a1f;background:#efebe3;color:#1b1a1f;cursor:pointer}
+.ckbtn button:hover{background:#1b1a1f;color:#efebe3}
 </style>
 </head>
 <body>
@@ -321,7 +327,11 @@ html,body{overflow-x:clip}
     <a class="btn" href="#diagnostico">Cuéntame tu caso</a>
   </div>
 </section>
-<footer class="pie"><span>Mr. <em>Espejo</em> · Andrés Espejo · Córdoba</span><span>Papel cero.</span><a href="#" class="abrelegal">Aviso legal y privacidad</a><a href="https://www.linkedin.com/in/andres-espejo/" target="_blank" rel="noopener">LinkedIn</a></footer>
+<footer class="pie"><span>Mr. <em>Espejo</em> · Andrés Espejo · Córdoba</span><span>Papel cero.</span><a href="#" class="abrelegal">Aviso legal y privacidad</a><a href="#" class="abrecookies">Cookies</a><a href="https://www.linkedin.com/in/andres-espejo/" target="_blank" rel="noopener">LinkedIn</a></footer>
+<div class="ckb" id="ckb" role="dialog" aria-label="Cookies" hidden>
+  <p>Uso Google Analytics para saber cuántas visitas llegan y qué botones funcionan. Solo si lo aceptas. <a href="#" class="abrelegal">Más información</a></p>
+  <div class="ckbtn"><button type="button" data-ck="no">Rechazar</button><button type="button" data-ck="si">Aceptar</button></div>
+</div>
 
 <script>
 (()=>{
@@ -476,7 +486,7 @@ const SECT={
 let SEC=SECT.mantecados;
 document.querySelectorAll('#secs button').forEach(b=>b.addEventListener('click',()=>{SEC=SECT[b.dataset.s];document.querySelectorAll('#secs button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 /* ---------- rasgado ---------- */
-const TEAR_IMG=new Image();TEAR_IMG.src='img/real-1.jpg';
+const TEAR_IMG=new Image();TEAR_IMG.src='img/real-2.jpg';
 function tearRect(){return MOB?{x:-10,y:H*.06,w:W+20,h:H*.52}:{x:W*.4,y:H*.1,w:W*.6+10,h:H*.8}}
 function jag(Rc,seed){const pts=[];const n=Math.max(18,Math.round(Rc.w/18));for(let i=0;i<=n;i++){const t=i/n;
   const y=Rc.y+Rc.h*L(.42,.58,t)+(hash(seed+i*3.1)-.5)*Rc.h*.04+(i%2?3:-3);pts.push([Rc.x+Rc.w*t,y])}return pts}
@@ -485,7 +495,7 @@ function drawTear(a,tp){
   g.save();g.globalAlpha=a;g.beginPath();g.rect(Rc.x,Rc.y,Rc.w,Rc.h);g.clip();
   /* lo real, detrás */
   if(TEAR_IMG.complete&&TEAR_IMG.naturalWidth){const iw=TEAR_IMG.naturalWidth,ih=TEAR_IMG.naturalHeight,sc=Math.max(Rc.w/iw,Rc.h/ih);
-    g.drawImage(TEAR_IMG,Rc.x+(Rc.w-iw*sc)/2,Rc.y+(Rc.h-ih*sc)/2,iw*sc,ih*sc)}else{g.fillStyle='#2b2a33';g.fillRect(Rc.x,Rc.y,Rc.w,Rc.h)}
+    const FX=.66,FY=.42;g.drawImage(TEAR_IMG,Rc.x+cl(Rc.w/2-iw*sc*FX,Rc.w-iw*sc,0),Rc.y+Rc.h/2-ih*sc*FY,iw*sc,ih*sc)}else{g.fillStyle='#2b2a33';g.fillRect(Rc.x,Rc.y,Rc.w,Rc.h)}
   const sh=g.createLinearGradient(0,Rc.y,0,Rc.y+Rc.h);sh.addColorStop(0,'rgba(0,0,0,.35)');sh.addColorStop(.5,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(0,0,0,.35)');g.fillStyle=sh;g.fillRect(Rc.x,Rc.y,Rc.w,Rc.h);
   /* dos mitades de papel que se separan */
   for(const side of[-1,1]){const dy=side*gap/2,rot=side*.035*sm(cl(tp,0,1));
@@ -501,7 +511,7 @@ function drawTear(a,tp){
     g.strokeStyle='rgba(120,100,80,.25)';g.lineWidth=1;g.stroke();
     g.restore()}
   g.restore();
-  if(tp>.6){g.save();g.globalAlpha=a*cl((tp-.6)/.4,0,1);txt('imagen provisional',Math.min(W,Rc.x+Rc.w)-28,Rc.y+Rc.h/2+6,'600 18px Caveat, cursive','#ffffffd0','right');g.restore()}
+  if(tp>.6){g.save();g.globalAlpha=a*cl((tp-.6)/.4,0,1);txt('imagen ilustrativa',Math.min(W,Rc.x+Rc.w)-28,Rc.y+Rc.h/2+6,'600 18px Caveat, cursive','#ffffffd0','right');g.restore()}
 }
 function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function txt(s,x,y,f,c,al){g.font=f;g.fillStyle=c;g.textAlign=al||'left';g.fillText(s,x,y)}
@@ -786,7 +796,7 @@ F.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(ne
   if(document.referrer&&!document.referrer.includes(location.host))datos.origen=document.referrer;
   if(CALC.toque)datos.calculadora=CALC.euros.toLocaleString('es-ES')+' €/año ('+CALC.horas+' h)';
   const cuerpo=Object.entries(datos).map(([k,v])=>k+': '+v).join('\n');
-  const mail=()=>{location.href='mailto:andres.espejo@me.com?subject='+encodeURIComponent('Mi primer paso · '+d.empresa)+'&body='+encodeURIComponent(cuerpo);document.getElementById('okmail').hidden=false;show(5)};
+  const mail=()=>{window.lbMedir&&lbMedir('formulario_correo');location.href='mailto:andres.espejo@me.com?subject='+encodeURIComponent('Mi primer paso · '+d.empresa)+'&body='+encodeURIComponent(cuerpo);document.getElementById('okmail').hidden=false;show(5)};
   /* Envío por Web3Forms (web3forms.com). WEB3FORMS_KEY es la clave de acceso pública de Andrés:
      está hecha para ir en la página y solo sirve para enviarle formularios a su correo.
      Vacía = se abre un correo ya rellenado, como antes. */
@@ -796,7 +806,7 @@ F.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(ne
   const bt=F.querySelector('.send');bt.disabled=true;bt.textContent='Enviando…';
   fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
     body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Mi primer paso · '+d.empresa,from_name:'misterespejo.com',email:d.correo,...datos})})
-    .then(r=>r.json()).then(j=>{if(!j.success)throw 0;window.lbMedir&&lbMedir('Formulario enviado');show(5)}).catch(mail).finally(()=>{bt.disabled=false;bt.textContent='Quiero que me escribas'})});
+    .then(r=>r.json()).then(j=>{if(!j.success)throw 0;window.lbMedir&&lbMedir('formulario_enviado');show(5)}).catch(mail).finally(()=>{bt.disabled=false;bt.textContent='Quiero que me escribas'})});
 document.querySelectorAll('.copiar').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copia).then(()=>{b.textContent='Copiado ✓'})}));
 document.querySelectorAll('.abrelegal').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('legal').showModal()}));
 show(0);
@@ -814,7 +824,30 @@ show(0);
 <p><b>Cuánto tiempo:</b> lo necesario para atenderte; si no llegamos a trabajar juntos, los borro en un plazo máximo de un año.</p>
 <p><b>A quién se ceden:</b> a nadie. Me ayudan, como encargados del tratamiento: Web3Forms, que reenvía el formulario a mi correo; el servicio de correo de Apple (iCloud), donde lo recibo; y GitHub Pages, que aloja la web y registra datos técnicos de la visita como la IP.</p>
 <p><b>Tus derechos:</b> puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo al correo de arriba, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
-<p><b>Cookies:</b> esta web no usa cookies ni herramientas de seguimiento, y las tipografías se sirven desde la propia web.</p>
+<p><b>Cookies:</b> solo si las aceptas, uso Google Analytics (de Google Ireland Ltd.) para contar las visitas y saber qué botones se pulsan. Instala las cookies <code>_ga</code> y <code>_ga_…</code> durante un máximo de 13 meses. Google puede tratar esos datos en EE. UU., al amparo del Marco de Privacidad de Datos UE-EE. UU. Si las rechazas, no se carga nada de Google. Puedes cambiar de opinión cuando quieras en «Cookies», al pie de la página. Las tipografías se sirven desde la propia web.</p>
 </dialog>
+<script>
+/* Google Analytics 4 solo con consentimiento. GA_ID vacío = no se carga nada ni sale el aviso. */
+(()=>{const GA_ID='';const K='me_cookies',DIAS=395;
+const ckb=document.getElementById('ckb');
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+let on=false;
+const cargar=()=>{if(on||!GA_ID)return;on=true;gtag('js',new Date());gtag('config',GA_ID,{cookie_expires:DIAS*86400});
+  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s)};
+window.lbMedir=(ev,p)=>{if(on)gtag('event',ev,p||{})};
+const borrarGA=()=>{const dom=location.hostname.replace(/^www\./,'');document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>/^_ga/.test(n))
+  .forEach(n=>{document.cookie=n+'=;Max-Age=0;path=/';document.cookie=n+'=;Max-Age=0;path=/;domain=.'+dom})};
+const elegir=v=>{try{localStorage.setItem(K,v+'|'+Date.now())}catch(e){}ckb.hidden=true;
+  if(v==='si')cargar();else if(on){borrarGA();location.reload()}else borrarGA()};
+ckb.querySelectorAll('[data-ck]').forEach(b=>b.addEventListener('click',()=>elegir(b.dataset.ck)));
+document.querySelectorAll('.abrecookies').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(GA_ID)ckb.hidden=false;else document.getElementById('legal').showModal()}));
+let g=null;try{g=localStorage.getItem(K)}catch(e){}
+const vigente=!!g&&(Date.now()-(+g.split('|')[1]||0))<DIAS*864e5;
+if(GA_ID){if(vigente&&g.startsWith('si'))cargar();else if(!vigente)ckb.hidden=false}
+/* clics que llevan al contacto */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#diagnostico"],a[href^="mailto:"],.copiar');if(!a)return;
+  lbMedir('clic_contacto',{donde:a.classList.contains('mcta')?'boton_movil':a.classList.contains('hcta')?'cabecera':a.matches('[href^="mailto:"]')?'correo':a.classList.contains('copiar')?'copiar_correo':'boton'})});
+})();
+</script>
 </body>
 </html>
